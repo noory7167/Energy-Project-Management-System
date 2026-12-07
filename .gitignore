@@ -1,0 +1,25 @@
+# Maven
+target/
+*.class
+
+# NetBeans
+nbproject/private/
+nbactions-local.xml
+
+# Database credentials
+.env
+.env.*
+!.env.example
+db.properties
+config-local.properties
+
+# Database backups
+*.backup
+*.dump
+
+# Logs
+*.log
+
+# Operating system
+.DS_Store
+Thumbs.db
