@@ -25,6 +25,17 @@
     <artifactId>postgresql</artifactId>
     <version>42.7.8</version>
 </dependency>
+<dependency>
+    <groupId>org.kordamp.ikonli</groupId>
+    <artifactId>ikonli-javafx</artifactId>
+    <version>12.3.1</version>
+</dependency>
+
+<dependency>
+    <groupId>org.kordamp.ikonli</groupId>
+    <artifactId>ikonli-feather-pack</artifactId>
+    <version>12.3.1</version>
+</dependency>
     </dependencies>
     <build>
         <plugins>

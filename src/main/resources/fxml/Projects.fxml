@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.energy.pmu.controllers.ProjectsController"
+            fitToWidth="true"
+            hbarPolicy="NEVER"
+            vbarPolicy="AS_NEEDED"
+            styleClass="dashboard-scroll">
+
+    <content>
+        <VBox spacing="20" styleClass="dashboard-content">
+
+            <padding>
+                <Insets top="24" right="24" bottom="24" left="24"/>
+            </padding>
+
+            <!-- Page Header -->
+            <HBox alignment="CENTER_LEFT" spacing="16">
+
+                <VBox spacing="5">
+                    <Label text="All Projects"
+                           styleClass="projects-page-heading"/>
+
+                    <Label text="Manage registered energy projects"
+                           styleClass="section-subtitle"/>
+                </VBox>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Button fx:id="btnNewProject"
+                        text="New Project"
+                        prefHeight="40"
+                        styleClass="primary-button"/>
+
+            </HBox>
+
+            <!-- Statistics Cards -->
+            <HBox spacing="16">
+
+                <VBox spacing="10"
+                      HBox.hgrow="ALWAYS"
+                      maxWidth="Infinity"
+                      styleClass="project-stat-card">
+
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <Label fx:id="lblTotalIcon"/>
+                        <Label text="Total Projects"
+                               styleClass="project-stat-label"/>
+                    </HBox>
+
+                    <Label fx:id="lblTotalProjects"
+                           text="0"
+                           styleClass="project-stat-value"/>
+                </VBox>
+
+                <VBox spacing="10"
+                      HBox.hgrow="ALWAYS"
+                      maxWidth="Infinity"
+                      styleClass="project-stat-card">
+
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <Label fx:id="lblActiveIcon"/>
+                        <Label text="Active Projects"
+                               styleClass="project-stat-label"/>
+                    </HBox>
+
+                    <Label fx:id="lblActiveProjects"
+                           text="0"
+                           styleClass="project-stat-value"/>
+                </VBox>
+
+                <VBox spacing="10"
+                      HBox.hgrow="ALWAYS"
+                      maxWidth="Infinity"
+                      styleClass="project-stat-card">
+
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <Label fx:id="lblCompletedIcon"/>
+                        <Label text="Completed"
+                               styleClass="project-stat-label"/>
+                    </HBox>
+
+                    <Label fx:id="lblCompletedProjects"
+                           text="0"
+                           styleClass="project-stat-value"/>
+                </VBox>
+
+                <VBox spacing="10"
+                      HBox.hgrow="ALWAYS"
+                      maxWidth="Infinity"
+                      styleClass="project-stat-card">
+
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <Label fx:id="lblOverdueIcon"/>
+                        <Label text="Overdue"
+                               styleClass="project-stat-label"/>
+                    </HBox>
+
+                    <Label fx:id="lblOverdueProjects"
+                           text="0"
+                           styleClass="project-stat-overdue"/>
+                </VBox>
+
+            </HBox>
+
+            <!-- Projects Table Card -->
+            <VBox spacing="16" styleClass="chart-card">
+<padding>
+    <Insets top="20" right="20" bottom="20" left="20"/>
+</padding>
+                <HBox alignment="CENTER_LEFT" spacing="12">
+
+                    <VBox spacing="4">
+                        <Label text="Projects Directory"
+                               styleClass="section-title"/>
+
+                        <Label text="Search, filter and manage projects"
+                               styleClass="section-subtitle"/>
+                    </VBox>
+
+                    <Region HBox.hgrow="ALWAYS"/>
+
+                    <Button fx:id="btnExport"
+                            text="Export"
+                            prefHeight="38"
+                            styleClass="secondary-button"/>
+
+                </HBox>
+
+                <!-- Search and Filters -->
+                <HBox alignment="CENTER_LEFT" spacing="10">
+
+                    <TextField fx:id="txtSearch"
+                               promptText="Search projects..."
+                               prefHeight="40"
+                               HBox.hgrow="ALWAYS"
+                               styleClass="project-filter"/>
+
+                    <ComboBox fx:id="cmbStatus"
+                              promptText="All Statuses"
+                              prefWidth="160"
+                              prefHeight="40"
+                              styleClass="project-filter"/>
+
+                    <ComboBox fx:id="cmbArea"
+                              promptText="All Areas"
+                              prefWidth="125"
+                              prefHeight="40"
+                              styleClass="project-filter"/>
+
+                    <ComboBox fx:id="cmbType"
+                              promptText="All Types"
+                              prefWidth="125"
+                              prefHeight="40"
+                              styleClass="project-filter"/>
+
+                    <Button fx:id="btnResetFilters"
+                            text="Reset"
+                            prefHeight="40"
+                            styleClass="secondary-button"/>
+
+                </HBox>
+
+                <!-- Projects Table -->
+                <TableView fx:id="tblProjects"
+                           prefHeight="380"
+                           styleClass="projects-table">
+
+                    <columns>
+
+                        <TableColumn fx:id="colReference"
+                                     text="Reference"
+                                     prefWidth="100"/>
+
+                        <TableColumn fx:id="colProjectName"
+                                     text="Project Name"
+                                     prefWidth="210"/>
+
+                        <TableColumn fx:id="colArea"
+                                     text="Area"
+                                     prefWidth="100"/>
+
+                        <TableColumn fx:id="colBudget"
+                                     text="Budget"
+                                     prefWidth="130"/>
+
+                        <TableColumn fx:id="colStatus"
+                                     text="Status"
+                                     prefWidth="210"/>
+
+                        <TableColumn fx:id="colActions"
+             text="Actions"
+             minWidth="85"
+             prefWidth="85"
+             sortable="false"/>
+
+                    </columns>
+
+                    <placeholder>
+                        <Label text="No projects found"
+                               styleClass="section-subtitle"/>
+                    </placeholder>
+
+                </TableView>
+
+                <!-- Table Footer -->
+                <HBox alignment="CENTER_LEFT" spacing="12">
+
+                    <Label fx:id="lblProjectCount"
+                           text="Showing 0 projects"
+                           styleClass="section-subtitle"/>
+
+                    <Region HBox.hgrow="ALWAYS"/>
+
+                    <Button fx:id="btnRefresh"
+                            text="Refresh"
+                            prefHeight="36"
+                            styleClass="secondary-button"/>
+
+                </HBox>
+
+            </VBox>
+
+        </VBox>
+    </content>
+
+</ScrollPane>

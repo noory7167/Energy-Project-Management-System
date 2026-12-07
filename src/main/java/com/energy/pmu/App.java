@@ -17,8 +17,15 @@ public class App extends Application {
 
     @Override
     public void start(Stage stage) throws IOException {
-        scene = new Scene(loadFXML("primary"), 640, 480);
+        scene = new Scene(
+    FXMLLoader.load(getClass().getResource("/fxml/MainLayout.fxml")),
+    1200, 720
+);
         stage.setScene(scene);
+        stage.setTitle("Energy Project Management System");
+stage.setMinWidth(1000);
+stage.setMinHeight(650);
+stage.centerOnScreen();
         stage.show();
     }
 
