@@ -70,4 +70,88 @@ project.setFundingGap(rs.getBoolean("fundinggap"));
 
         return projects;
     }
+    
+public boolean createProject(
+        String reference,
+        String name,
+        String type,
+        String area,
+        String description,
+        LocalDate startDate,
+        LocalDate expectedDate,
+        BigDecimal budget,
+        String currency) throws SQLException {
+
+    String sql = "INSERT INTO public.project ("
+            + "projectreferencenumber, "
+            + "projectname, "
+            + "projecttype, "
+            + "area, "
+            + "description, "
+            + "startdate, "
+            + "expectedcompletiondate, "
+            + "initialestimatedbudget, "
+            + "budgetcurrency, "
+            + "projectstatus) "
+            + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+
+    try (Connection conn = DatabaseConnection.getConnection();
+         PreparedStatement ps = conn.prepareStatement(sql)) {
+
+        ps.setString(1, reference);
+        ps.setString(2, name);
+        ps.setString(3, type);
+        ps.setString(4, area);
+        ps.setString(5, description);
+        ps.setObject(6, startDate);
+        ps.setObject(7, expectedDate);
+        ps.setBigDecimal(8, budget);
+        ps.setString(9, currency);
+        ps.setString(10, "Registered");
+
+        return ps.executeUpdate() == 1;
+    }
+}
+public List<String> getProjectTypes() throws SQLException {
+
+    List<String> types = new ArrayList<>();
+
+    String sql = "SELECT DISTINCT projecttype "
+               + "FROM public.project "
+               + "WHERE projecttype IS NOT NULL "
+               + "AND TRIM(projecttype) <> '' "
+               + "ORDER BY projecttype";
+
+    try (Connection conn = DatabaseConnection.getConnection();
+         PreparedStatement ps = conn.prepareStatement(sql);
+         ResultSet rs = ps.executeQuery()) {
+
+        while (rs.next()) {
+            types.add(rs.getString("projecttype"));
+        }
+    }
+
+    return types;
+}
+public List<String> getProjectAreas() throws SQLException {
+
+    List<String> areas = new ArrayList<>();
+
+    String sql = "SELECT DISTINCT area "
+               + "FROM public.project "
+               + "WHERE area IS NOT NULL "
+               + "AND TRIM(area) <> '' "
+               + "ORDER BY area";
+
+    try (Connection conn = DatabaseConnection.getConnection();
+         PreparedStatement ps = conn.prepareStatement(sql);
+         ResultSet rs = ps.executeQuery()) {
+
+        while (rs.next()) {
+            areas.add(rs.getString("area"));
+        }
+    }
+
+    return areas;
+}
 }

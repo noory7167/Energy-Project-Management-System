@@ -130,6 +130,10 @@ btnViewAllProjects.setOnAction(event -> {
 });
 setupKpiActions();
 setupAlertActions();
+btnNewProject.setOnAction(event -> {
+    MainLayoutController.getInstance().openNewProject();
+   
+});
 }
     private void setKpiIcon(Label label, Feather icon, String color) {
 
@@ -439,4 +443,5 @@ colStatus.setPrefWidth(220);
                 .openFilteredProjects("Funding Gaps");
     });
 }
+  
 }

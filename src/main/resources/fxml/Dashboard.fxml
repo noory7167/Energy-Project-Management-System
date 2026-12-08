@@ -34,17 +34,17 @@
                         <Label styleClass="welcome-subtitle" text="Here's what's happening with your energy projects." />
                      </children>
                   </VBox>
-                  <Button fx:id="btnNewProject" alignment="CENTER" maxHeight="40.0" maxWidth="145.0" minHeight="40.0" minWidth="145.0" mnemonicParsing="false" prefHeight="40.0" prefWidth="145.0" styleClass="primary-button" text="New Project" />
+                  <Button fx:id="btnNewProject" alignment="CENTER" maxHeight="34.0" maxWidth="145.0" minHeight="34.0" minWidth="145.0" mnemonicParsing="false" prefHeight="34.0" prefWidth="145.0" styleClass="primary-button" text="New Project" />
                </children>
             </HBox>
             <HBox alignment="CENTER_LEFT" maxHeight="-Infinity" maxWidth="1.7976931348623157E308" spacing="16.0" VBox.vgrow="NEVER">
                <children>
-                  <VBox fx:id="cardTotalProjects" maxHeight="-Infinity" maxWidth="1.7976931348623157E308" minHeight="160.0" minWidth="0.0" prefHeight="160.0" prefWidth="220.0" spacing="8.0" styleClass="kpi-card" HBox.hgrow="ALWAYS">
+                  <VBox fx:id="cardTotalProjects" maxHeight="-Infinity" maxWidth="1.7976931348623157E308" minHeight="132.0" minWidth="0.0" prefHeight="132.0" prefWidth="220.0" spacing="5.0" styleClass="kpi-card" HBox.hgrow="ALWAYS">
                      <padding>
                         <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
                      </padding>
                      <children>
-                        <StackPane maxHeight="40.0" maxWidth="40.0" minHeight="40.0" minWidth="40.0" prefHeight="40.0" prefWidth="40.0">
+                        <StackPane maxHeight="32.0" maxWidth="32.0" minHeight="32.0" minWidth="32.0" prefHeight="32.0" prefWidth="32.0">
                            <styleClass>
                               <String fx:value="kpi-icon" />
                               <String fx:value="kpi-icon-blue" />
@@ -58,12 +58,12 @@
                         <Label styleClass="kpi-description" text="All registered projects" />
                      </children>
                   </VBox>
-                  <VBox fx:id="cardActiveProjects" maxHeight="-Infinity" maxWidth="1.7976931348623157E308" minHeight="160.0" minWidth="0.0" prefHeight="160.0" prefWidth="220.0" spacing="8.0" styleClass="kpi-card">
+                  <VBox fx:id="cardActiveProjects" maxHeight="-Infinity" maxWidth="1.7976931348623157E308" minHeight="132.0" minWidth="0.0" prefHeight="132.0" prefWidth="220.0" spacing="5.0" styleClass="kpi-card" HBox.hgrow="ALWAYS">
                      <padding>
                         <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
                      </padding>
                      <children>
-                        <StackPane maxHeight="40.0" maxWidth="40.0" minHeight="40.0" minWidth="40.0" prefHeight="40.0" prefWidth="40.0">
+                        <StackPane maxHeight="32.0" maxWidth="32.0" minHeight="32.0" minWidth="32.0" prefHeight="32.0" prefWidth="32.0">
                            <children>
                               <Label fx:id="lblActiveProjectsIcon" />
                            </children>
@@ -77,12 +77,12 @@
                         <Label styleClass="kpi-description" text="Currently in progress" />
                      </children>
                   </VBox>
-                  <VBox fx:id="cardCompletedProjects" maxHeight="-Infinity" maxWidth="1.7976931348623157E308" minHeight="160.0" minWidth="0.0" prefHeight="160.0" prefWidth="220.0" spacing="8.0" styleClass="kpi-card">
+                  <VBox fx:id="cardCompletedProjects" maxHeight="-Infinity" maxWidth="1.7976931348623157E308" minHeight="132.0" minWidth="0.0" prefHeight="132.0" prefWidth="220.0" spacing="5.0" styleClass="kpi-card" HBox.hgrow="ALWAYS">
                      <padding>
                         <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
                      </padding>
                      <children>
-                        <StackPane maxHeight="40.0" maxWidth="40.0" minHeight="40.0" minWidth="40.0" prefHeight="40.0" prefWidth="40.0">
+                        <StackPane maxHeight="32.0" maxWidth="32.0" minHeight="32.0" minWidth="32.0" prefHeight="32.0" prefWidth="32.0">
                            <styleClass>
                               <String fx:value="kpi-icon" />
                               <String fx:value="kpi-icon-green" />
@@ -96,12 +96,12 @@
                         <Label styleClass="kpi-description" text="Successfully closed" />
                      </children>
                   </VBox>
-                  <VBox fx:id="cardPendingTenders" maxHeight="-Infinity" maxWidth="1.7976931348623157E308" minHeight="160.0" minWidth="0.0" prefHeight="160.0" prefWidth="220.0" spacing="8.0" styleClass="kpi-card">
+                  <VBox fx:id="cardPendingTenders" maxHeight="-Infinity" maxWidth="1.7976931348623157E308" minHeight="132.0" minWidth="0.0" prefHeight="132.0" prefWidth="220.0" spacing="5.0" styleClass="kpi-card" HBox.hgrow="ALWAYS">
                      <padding>
                         <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
                      </padding>
                      <children>
-                        <StackPane maxHeight="40.0" maxWidth="40.0" minHeight="40.0" minWidth="40.0" prefHeight="40.0" prefWidth="40.0">
+                        <StackPane maxHeight="32.0" maxWidth="32.0" minHeight="32.0" minWidth="32.0" prefHeight="32.0" prefWidth="32.0">
                            <styleClass>
                               <String fx:value="kpi-icon" />
                               <String fx:value="kpi-icon-gold" />
@@ -119,14 +119,14 @@
             </HBox>
             <HBox maxHeight="-Infinity" maxWidth="1.7976931348623157E308" spacing="16.0" VBox.vgrow="NEVER">
                <children>
-                  <VBox maxHeight="-Infinity" maxWidth="1.7976931348623157E308" minHeight="300.0" minWidth="0.0" prefHeight="300.0" prefWidth="550.0" spacing="8.0" styleClass="chart-card" HBox.hgrow="ALWAYS">
+                  <VBox maxHeight="-Infinity" maxWidth="1.7976931348623157E308" minHeight="250.0" minWidth="0.0" prefHeight="250.0" prefWidth="550.0" spacing="8.0" styleClass="chart-card" HBox.hgrow="ALWAYS">
                      <padding>
                         <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
                      </padding>
                      <children>
                         <Label styleClass="section-title" text="Project Status Overview" />
                         <Label styleClass="section-subtitle" text="Projects by lifecycle stage" />
-                        <BarChart fx:id="chartProjectStatus" categoryGap="20.0" legendVisible="false" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="0.0" minWidth="0.0" prefHeight="210.0" styleClass="project-status-chart" verticalGridLinesVisible="false" VBox.vgrow="ALWAYS">
+                        <BarChart fx:id="chartProjectStatus" categoryGap="20.0" legendVisible="false" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="0.0" minWidth="0.0" prefHeight="170.0" styleClass="project-status-chart" verticalGridLinesVisible="false" VBox.vgrow="ALWAYS">
                            <xAxis>
                               <CategoryAxis side="BOTTOM" />
                            </xAxis>
@@ -136,7 +136,7 @@
                         </BarChart>
                      </children>
                   </VBox>
-                  <VBox maxHeight="-Infinity" maxWidth="1.7976931348623157E308" minHeight="300.0" minWidth="340.0" prefHeight="300.0" prefWidth="360.0" spacing="8.0" styleClass="chart-card" HBox.hgrow="ALWAYS">
+                  <VBox maxHeight="-Infinity" maxWidth="1.7976931348623157E308" minHeight="250.0" minWidth="340.0" prefHeight="250.0" prefWidth="360.0" spacing="8.0" styleClass="chart-card" HBox.hgrow="ALWAYS">
                      <children>
                         <HBox alignment="CENTER_LEFT" maxHeight="-Infinity" maxWidth="1.7976931348623157E308" spacing="10.0" VBox.vgrow="NEVER">
                            <children>
@@ -150,12 +150,12 @@
                               <ComboBox fx:id="cmbFundingCurrency" maxHeight="34.0" maxWidth="85.0" minHeight="34.0" minWidth="85.0" prefHeight="34.0" prefWidth="85.0" styleClass="currency-combo" />
                            </children>
                         </HBox>
-                        <StackPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="160.0" minWidth="0.0" prefHeight="180.0" VBox.vgrow="ALWAYS">
+                        <StackPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="130.0" minWidth="0.0" prefHeight="140.0" VBox.vgrow="ALWAYS">
                            <children>
                               <Group>
                                  <children>
-                                    <Circle fill="TRANSPARENT" layoutY="0.7999992370605469" radius="70.0" stroke="#e2e8f0" strokeWidth="20.0" />
-                                    <Arc fx:id="arcFundingProgress" fill="TRANSPARENT" layoutX="3.1999969482421875" length="244.8" radiusX="70.0" radiusY="70.0" startAngle="90.0" stroke="#168b70" strokeLineCap="ROUND" strokeWidth="20.0" />
+                                    <Circle fill="TRANSPARENT" radius="56.0" stroke="#e2e8f0" strokeWidth="14.0" />
+                                    <Arc fx:id="arcFundingProgress" fill="TRANSPARENT" length="244.8" radiusX="56.0" radiusY="56.0" startAngle="90.0" stroke="#168b70" strokeLineCap="ROUND" strokeWidth="14.0" />
                                  </children>
                               </Group>
                               <VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" spacing="2.0">
@@ -236,7 +236,7 @@
                         <Insets bottom="12.0" left="12.0" right="12.0" top="12.0" />
                      </padding>
                      <children>
-                        <StackPane maxHeight="40.0" maxWidth="40.0" minHeight="40.0" minWidth="40.0" prefHeight="40.0" prefWidth="40.0" styleClass="alert-icon-red">
+                        <StackPane maxHeight="32.0" maxWidth="32.0" minHeight="32.0" minWidth="32.0" prefHeight="32.0" prefWidth="32.0" styleClass="alert-icon-red">
                            <children>
                               <Label fx:id="lblOverdueIcon" />
                            </children>
@@ -256,7 +256,7 @@
                         <Insets bottom="12.0" left="12.0" right="12.0" top="12.0" />
                      </padding>
                      <children>
-                        <StackPane maxHeight="40.0" maxWidth="40.0" minHeight="40.0" minWidth="40.0" prefHeight="40.0" prefWidth="40.0" styleClass="alert-icon-yellow">
+                        <StackPane maxHeight="32.0" maxWidth="32.0" minHeight="32.0" minWidth="32.0" prefHeight="32.0" prefWidth="32.0" styleClass="alert-icon-yellow">
                            <children>
                               <Label fx:id="lblTenderAlertIcon" />
                            </children>
@@ -276,7 +276,7 @@
                         <Insets bottom="12.0" left="12.0" right="12.0" top="12.0" />
                      </padding>
                      <children>
-                        <StackPane maxHeight="40.0" maxWidth="40.0" minHeight="40.0" minWidth="40.0" prefHeight="40.0" prefWidth="40.0" styleClass="alert-icon-blue">
+                        <StackPane maxHeight="32.0" maxWidth="32.0" minHeight="32.0" minWidth="32.0" prefHeight="32.0" prefWidth="32.0" styleClass="alert-icon-blue">
                            <children>
                               <Label fx:id="lblFundingAlertIcon" />
                            </children>

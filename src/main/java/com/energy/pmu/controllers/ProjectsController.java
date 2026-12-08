@@ -75,6 +75,9 @@ private void initialize() {
         loadStatistics();
         loadProjects();
     });
+    btnNewProject.setOnAction(event -> {
+    MainLayoutController.getInstance().openNewProject();
+});
 }
 
     private void setupIcons() {

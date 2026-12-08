@@ -104,7 +104,9 @@ setupGlobalSearch();
 }
 public void loadPage(String page, String title,
                      String subtitle, Button activeButton) {
-
+if (!canLeaveCurrentPage()) {
+    return;
+}
     try {
         URL location = getClass().getResource(
                 "/fxml/" + page + ".fxml"
@@ -225,5 +227,26 @@ private void setupGlobalSearch() {
             txtGlobalSearch.clear();
         }
     });
+}
+public void openNewProject() {
+
+    loadPage(
+        "NewProject",
+        "Create New Project",
+        "Register a new energy project",
+        btnProjects
+    );
+}
+public boolean canLeaveCurrentPage() {
+
+    if (currentController instanceof NewProjectController) {
+
+        NewProjectController controller =
+                (NewProjectController) currentController;
+
+        return controller.confirmLeavePage();
+    }
+
+    return true;
 }
 }

@@ -1,0 +1,387 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.energy.pmu.controllers.NewProjectController"
+            fitToWidth="true"
+            hbarPolicy="NEVER"
+            styleClass="dashboard-scroll">
+
+    <content>
+        <VBox spacing="14" styleClass="dashboard-content">
+
+            <padding>
+                <Insets top="16" right="18" bottom="16" left="18"/>
+            </padding>
+
+            <!-- Wizard Progress -->
+            <HBox alignment="CENTER" spacing="16"
+                  styleClass="wizard-progress-card">
+
+                <VBox alignment="CENTER" spacing="5"
+                      HBox.hgrow="ALWAYS">
+                    <Label fx:id="lblStep1" text="1"
+                           styleClass="wizard-step-active"/>
+                    <Label text="Basic Information"
+                           styleClass="wizard-step-label"/>
+                </VBox>
+
+                <Region fx:id="lineStep1" HBox.hgrow="ALWAYS"
+                        styleClass="wizard-step-line"/>
+
+                <VBox alignment="CENTER" spacing="5"
+                      HBox.hgrow="ALWAYS">
+                    <Label fx:id="lblStep2" text="2"
+                           styleClass="wizard-step"/>
+                    <Label text="Budget &amp; Timeline"
+                           styleClass="wizard-step-label"/>
+                </VBox>
+
+                <Region fx:id="lineStep2" HBox.hgrow="ALWAYS"
+                        styleClass="wizard-step-line"/>
+
+                <VBox alignment="CENTER" spacing="5"
+                      HBox.hgrow="ALWAYS">
+                    <Label fx:id="lblStep3" text="3"
+                           styleClass="wizard-step"/>
+                    <Label text="Review &amp; Save"
+                           styleClass="wizard-step-label"/>
+                </VBox>
+
+            </HBox>
+
+            <!-- Wizard Form -->
+            <VBox spacing="14" styleClass="wizard-form-card">
+
+                <!-- Step 1 -->
+                <VBox fx:id="stepBasic" spacing="12">
+
+                    <VBox spacing="5">
+                        <Label text="Basic Information"
+                               styleClass="section-title"/>
+                        <Label text="Enter the main details of your project."
+                               styleClass="section-subtitle"/>
+                    </VBox>
+
+                    <Separator/>
+
+                    <HBox spacing="20">
+
+                        <VBox spacing="5" HBox.hgrow="ALWAYS">
+                            <Label text="Project Reference *"
+                                   styleClass="form-label"/>
+                            <TextField fx:id="txtReference"
+                                       promptText="e.g. REF-105"
+                                       styleClass="wizard-input"/>
+                            <Label fx:id="errReference"
+                                   styleClass="field-error"
+                                   wrapText="true"/>
+                        </VBox>
+
+                        <VBox spacing="5" HBox.hgrow="ALWAYS">
+                            <Label text="Project Name *"
+                                   styleClass="form-label"/>
+                            <TextField fx:id="txtProjectName"
+                                       promptText="Enter project name"
+                                       styleClass="wizard-input"/>
+                            <Label fx:id="errProjectName"
+                                   styleClass="field-error"
+                                   wrapText="true"/>
+                        </VBox>
+
+                    </HBox>
+
+                    <HBox spacing="20">
+
+                        <VBox spacing="5" HBox.hgrow="ALWAYS">
+                            <Label text="Project Type *"
+                                   styleClass="form-label"/>
+                            <ComboBox fx:id="cmbProjectType"
+                                      promptText="Select or enter project type"
+                                      editable="true"
+                                      maxWidth="Infinity"
+                                      styleClass="wizard-input"/>
+                            <Label fx:id="errProjectType"
+                                   styleClass="field-error"/>
+                        </VBox>
+
+                        <VBox spacing="5" HBox.hgrow="ALWAYS">
+                            <Label text="Area *"
+                                   styleClass="form-label"/>
+                            <ComboBox fx:id="cmbArea"
+                                      promptText="Select or enter area"
+                                      editable="true"
+                                      maxWidth="Infinity"
+                                      styleClass="wizard-input"/>
+                            <Label fx:id="errArea"
+                                   styleClass="field-error"/>
+                        </VBox>
+
+                    </HBox>
+
+                    <VBox spacing="5">
+                        <Label text="Project Description"
+                               styleClass="form-label"/>
+                        <TextArea fx:id="txtDescription"
+                                  promptText="Describe the project, its purpose and expected impact..."
+                                  prefRowCount="3"
+                                  wrapText="true"
+                                  styleClass="wizard-textarea"/>
+                        <Label fx:id="lblDescriptionCount"
+                               text="0 characters"
+                               styleClass="section-subtitle"/>
+                    </VBox>
+
+                </VBox>
+
+                <!-- Step 2 -->
+                <VBox fx:id="stepBudget" spacing="12"
+                      visible="false" managed="false">
+
+                    <VBox spacing="5">
+                        <Label text="Budget &amp; Timeline"
+                               styleClass="section-title"/>
+                        <Label text="Define the estimated cost and project schedule."
+                               styleClass="section-subtitle"/>
+                    </VBox>
+
+                    <Separator/>
+
+                    <HBox spacing="20">
+
+                        <VBox spacing="5" HBox.hgrow="ALWAYS">
+                            <Label text="Initial Estimated Budget *"
+                                   styleClass="form-label"/>
+                            <TextField fx:id="txtInitialBudget"
+                                       promptText="0.00"
+                                       styleClass="wizard-input"/>
+                            <Label fx:id="errBudget"
+                                   styleClass="field-error"/>
+                        </VBox>
+
+                        <VBox spacing="5" HBox.hgrow="ALWAYS">
+                            <Label text="Currency *"
+                                   styleClass="form-label"/>
+                            <ComboBox fx:id="cmbCurrency"
+                                      promptText="Select currency"
+                                      maxWidth="Infinity"
+                                      styleClass="wizard-input"/>
+                            <Label fx:id="errCurrency"
+                                   styleClass="field-error"/>
+                        </VBox>
+
+                    </HBox>
+
+                    <HBox spacing="20">
+
+                        <VBox spacing="5" HBox.hgrow="ALWAYS">
+                            <Label text="Start Date *"
+                                   styleClass="form-label"/>
+                            <DatePicker fx:id="dpStartDate"
+                                        promptText="Select start date"
+                                        maxWidth="Infinity"
+                                        styleClass="wizard-input"/>
+                            <Label fx:id="errStartDate"
+                                   styleClass="field-error"/>
+                        </VBox>
+
+                        <VBox spacing="5" HBox.hgrow="ALWAYS">
+                            <Label text="Expected Completion Date *"
+                                   styleClass="form-label"/>
+                            <DatePicker fx:id="dpExpectedDate"
+                                        promptText="Select completion date"
+                                        maxWidth="Infinity"
+                                        styleClass="wizard-input"/>
+                            <Label fx:id="errExpectedDate"
+                                   styleClass="field-error"/>
+                        </VBox>
+
+                    </HBox>
+
+                    <!-- Automatic Duration -->
+                    <HBox alignment="CENTER_LEFT" spacing="15"
+                          styleClass="wizard-info-box">
+
+                        <Label fx:id="lblDurationIcon"/>
+
+                        <VBox spacing="5">
+                            <Label text="Estimated Project Duration"
+                                   styleClass="form-label"/>
+                            <Label fx:id="lblDuration"
+                                   text="Select both dates to calculate duration"
+                                   styleClass="section-subtitle"/>
+                        </VBox>
+
+                    </HBox>
+
+                    <HBox alignment="CENTER_LEFT" spacing="12"
+                          styleClass="wizard-info-box">
+
+                        <Label fx:id="lblStatusIcon"/>
+
+                        <VBox spacing="5">
+                            <Label text="Initial Project Status"
+                                   styleClass="form-label"/>
+                            <Label text="New projects will be registered with the Registered status."
+                                   wrapText="true"
+                                   styleClass="section-subtitle"/>
+                        </VBox>
+
+                    </HBox>
+
+                </VBox>
+
+                <!-- Step 3 -->
+                <VBox fx:id="stepReview" spacing="12"
+                      visible="false" managed="false">
+
+                    <VBox spacing="5">
+                        <Label text="Review &amp; Save"
+                               styleClass="section-title"/>
+                        <Label text="Review your project details before registration."
+                               styleClass="section-subtitle"/>
+                    </VBox>
+
+                    <Separator/>
+
+                    <GridPane hgap="30" vgap="10">
+
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="35"/>
+                            <ColumnConstraints percentWidth="65"/>
+                        </columnConstraints>
+
+                        <Label text="Project Reference"
+                               styleClass="review-label"
+                               GridPane.rowIndex="0"/>
+                        <Label fx:id="reviewReference"
+                               styleClass="review-value"
+                               GridPane.columnIndex="1"
+                               GridPane.rowIndex="0"/>
+
+                        <Label text="Project Name"
+                               styleClass="review-label"
+                               GridPane.rowIndex="1"/>
+                        <Label fx:id="reviewName"
+                               wrapText="true"
+                               styleClass="review-value"
+                               GridPane.columnIndex="1"
+                               GridPane.rowIndex="1"/>
+
+                        <Label text="Project Type"
+                               styleClass="review-label"
+                               GridPane.rowIndex="2"/>
+                        <Label fx:id="reviewType"
+                               styleClass="review-value"
+                               GridPane.columnIndex="1"
+                               GridPane.rowIndex="2"/>
+
+                        <Label text="Area"
+                               styleClass="review-label"
+                               GridPane.rowIndex="3"/>
+                        <Label fx:id="reviewArea"
+                               styleClass="review-value"
+                               GridPane.columnIndex="1"
+                               GridPane.rowIndex="3"/>
+
+                        <Label text="Description"
+                               styleClass="review-label"
+                               GridPane.rowIndex="4"/>
+                        <Label fx:id="reviewDescription"
+                               wrapText="true"
+                               styleClass="review-value"
+                               GridPane.columnIndex="1"
+                               GridPane.rowIndex="4"/>
+
+                        <Label text="Estimated Budget"
+                               styleClass="review-label"
+                               GridPane.rowIndex="5"/>
+                        <Label fx:id="reviewBudget"
+                               styleClass="review-value"
+                               GridPane.columnIndex="1"
+                               GridPane.rowIndex="5"/>
+
+                        <Label text="Start Date"
+                               styleClass="review-label"
+                               GridPane.rowIndex="6"/>
+                        <Label fx:id="reviewStartDate"
+                               styleClass="review-value"
+                               GridPane.columnIndex="1"
+                               GridPane.rowIndex="6"/>
+
+                        <Label text="Expected Completion"
+                               styleClass="review-label"
+                               GridPane.rowIndex="7"/>
+                        <Label fx:id="reviewExpectedDate"
+                               styleClass="review-value"
+                               GridPane.columnIndex="1"
+                               GridPane.rowIndex="7"/>
+
+                        <Label text="Project Duration"
+                               styleClass="review-label"
+                               GridPane.rowIndex="8"/>
+                        <Label fx:id="reviewDuration"
+                               styleClass="review-value"
+                               GridPane.columnIndex="1"
+                               GridPane.rowIndex="8"/>
+
+                        <Label text="Initial Status"
+                               styleClass="review-label"
+                               GridPane.rowIndex="9"/>
+                        <Label text="Registered"
+                               styleClass="review-value"
+                               GridPane.columnIndex="1"
+                               GridPane.rowIndex="9"/>
+
+                    </GridPane>
+
+                    <Separator/>
+
+                    <CheckBox fx:id="chkConfirm"
+                              text="I confirm that the project information is correct."
+                              wrapText="true"/>
+
+                </VBox>
+
+                <!-- Navigation Buttons -->
+                <Separator/>
+
+                <HBox alignment="CENTER_LEFT" spacing="12">
+
+                    <Button fx:id="btnCancel"
+                            text="Cancel"
+                            prefHeight="34"
+                            styleClass="secondary-button"/>
+
+                    <Region HBox.hgrow="ALWAYS"/>
+
+                    <Button fx:id="btnBack"
+                            text="Back"
+                            prefHeight="34"
+                            visible="false"
+                            managed="false"
+                            styleClass="secondary-button"/>
+
+                    <Button fx:id="btnNext"
+                            text="Next Step"
+                            prefHeight="34"
+                            styleClass="primary-button"/>
+
+                    <Button fx:id="btnSave"
+                            text="Save Project"
+                            prefHeight="34"
+                            visible="false"
+                            managed="false"
+                            styleClass="primary-button"/>
+
+                </HBox>
+
+            </VBox>
+
+        </VBox>
+    </content>
+
+</ScrollPane>

@@ -925,3 +925,313 @@
 .project-action-button:hover {
     -fx-background-color: #E2E8F0;
 }
+
+/* =========================================
+   NEW PROJECT WIZARD
+   ========================================= */
+
+/* Progress Card */
+
+.wizard-progress-card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 12;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 12;
+    -fx-padding: 24;
+}
+
+.wizard-step,
+.wizard-step-active,
+.wizard-step-completed {
+    -fx-min-width: 42;
+    -fx-min-height: 42;
+    -fx-alignment: center;
+    -fx-background-radius: 50;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.wizard-step {
+    -fx-background-color: #E8EDF3;
+    -fx-text-fill: #64748B;
+}
+
+.wizard-step-active {
+    -fx-background-color: #168B70;
+    -fx-text-fill: white;
+    -fx-effect: dropshadow(gaussian, #168B7040, 10, 0, 0, 3);
+}
+
+.wizard-step-completed {
+    -fx-background-color: #DDF4EB;
+    -fx-text-fill: #168B70;
+}
+
+.wizard-step-label {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #475569;
+}
+
+.wizard-step-line {
+    -fx-background-color: #DCE4EC;
+    -fx-min-height: 2;
+    -fx-max-height: 2;
+}
+
+/* Form Card */
+
+.wizard-form-card {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 12;
+    -fx-padding: 28;
+}
+
+.form-label {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #142D49;
+}
+
+/* Input Fields */
+
+.wizard-input {
+    -fx-background-color: #F8FAFC;
+    -fx-background-radius: 8;
+    -fx-border-color: #DCE4EC;
+    -fx-border-radius: 8;
+    -fx-min-height: 44;
+    -fx-font-size: 13px;
+    -fx-text-fill: #142D49;
+}
+
+.wizard-input:hover {
+    -fx-border-color: #94A3B8;
+}
+
+.wizard-input:focused,
+.wizard-input:focus-within {
+    -fx-background-color: white;
+    -fx-border-color: #168B70;
+    -fx-effect: dropshadow(gaussian, #168B7020, 6, 0, 0, 0);
+}
+
+.wizard-input .text-field {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.wizard-input .arrow-button {
+    -fx-background-color: transparent;
+}
+
+.wizard-textarea {
+    -fx-background-color: #F8FAFC;
+    -fx-background-radius: 8;
+    -fx-border-color: #DCE4EC;
+    -fx-border-radius: 8;
+    -fx-font-size: 13px;
+}
+
+.wizard-textarea .content {
+    -fx-background-color: #F8FAFC;
+    -fx-background-radius: 8;
+}
+
+.wizard-textarea:focused {
+    -fx-border-color: #168B70;
+}
+
+/* Validation */
+
+.field-error {
+    -fx-text-fill: #DC2626;
+    -fx-font-size: 11px;
+}
+
+.wizard-input-error {
+    -fx-border-color: #DC2626;
+    -fx-background-color: #FFF7F7;
+}
+
+/* Smart Information Boxes */
+
+.wizard-info-box {
+    -fx-background-color: #EFF8F5;
+    -fx-background-radius: 10;
+    -fx-border-color: #C9E8DE;
+    -fx-border-radius: 10;
+    -fx-padding: 18;
+}
+
+/* Review Section */
+
+.review-label {
+    -fx-text-fill: #64748B;
+    -fx-font-size: 13px;
+}
+
+.review-value {
+    -fx-text-fill: #142D49;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.wizard-form-card .check-box {
+    -fx-text-fill: #142D49;
+    -fx-font-size: 13px;
+}
+
+.wizard-form-card .check-box .box {
+    -fx-background-color: white;
+    -fx-border-color: #CBD5E1;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+}
+
+.wizard-form-card .check-box:selected .box {
+    -fx-background-color: #168B70;
+    -fx-border-color: #168B70;
+}
+
+.wizard-form-card .check-box:selected .mark {
+    -fx-background-color: white;
+}
+
+/* ========================================
+   Compact Professional UI
+   ======================================== */
+
+.root {
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 13px;
+}
+
+/* Sidebar */
+.nav-button {
+    -fx-font-size: 13px;
+    -fx-padding: 7px 12px;
+    -fx-graphic-text-gap: 10px;
+    -fx-pref-height: 36px;
+}
+
+/* Page Titles */
+.projects-page-heading {
+    -fx-font-size: 22px;
+}
+
+.section-title {
+    -fx-font-size: 16px;
+}
+
+/* Main Content */
+.dashboard-content {
+    -fx-padding: 18px;
+    -fx-spacing: 16px;
+}
+
+/* Buttons */
+.primary-button,
+.secondary-button {
+    -fx-font-size: 12px;
+    -fx-min-height: 34px;
+    -fx-pref-height: 34px;
+    -fx-padding: 6px 14px;
+    -fx-graphic-text-gap: 7px;
+}
+
+/* Cards */
+.chart-card,
+.project-stat-card {
+    -fx-padding: 16px;
+    -fx-background-radius: 10px;
+    -fx-border-radius: 10px;
+}
+
+.project-stat-label {
+    -fx-font-size: 12px;
+}
+
+.project-stat-value {
+    -fx-font-size: 25px;
+}
+
+/* Input Fields */
+.wizard-input,
+.project-filter,
+.search-field {
+    -fx-min-height: 36px;
+    -fx-pref-height: 36px;
+    -fx-font-size: 13px;
+}
+
+.form-label {
+    -fx-font-size: 12px;
+}
+
+/* Wizard */
+.wizard-progress-card {
+    -fx-padding: 16px;
+}
+
+.wizard-form-card {
+    -fx-padding: 20px;
+    -fx-spacing: 18px;
+}
+
+.wizard-step,
+.wizard-step-active,
+.wizard-step-completed {
+    -fx-min-width: 30px;
+    -fx-min-height: 30px;
+    -fx-pref-width: 30px;
+    -fx-pref-height: 30px;
+    -fx-max-width: 30px;
+    -fx-max-height: 30px;
+    -fx-font-size: 13px;
+}
+
+.wizard-step-label {
+    -fx-font-size: 11px;
+}
+
+.wizard-info-box {
+    -fx-padding: 12px;
+}
+
+.review-label {
+    -fx-font-size: 12px;
+}
+
+.review-value {
+    -fx-font-size: 13px;
+}
+
+/* Tables */
+.table-view {
+    -fx-font-size: 12px;
+}
+
+.table-view .column-header {
+    -fx-pref-height: 36px;
+}
+
+.table-view .table-cell {
+    -fx-padding: 6px 10px;
+}
+
+/* Dashboard compact refinements */
+.welcome-title { -fx-font-size: 22px; }
+.kpi-card { -fx-padding: 12px; -fx-spacing: 5px; }
+.kpi-title { -fx-font-size: 12px; }
+.kpi-value { -fx-font-size: 25px; }
+.funding-percentage { -fx-font-size: 25px; }
+.project-stat-overdue { -fx-font-size: 25px; }
+.projects-table { -fx-fixed-cell-size: 38px; }
+.projects-table .column-header, .projects-table .filler { -fx-size: 36px; }
+.projects-table .table-cell { -fx-padding: 0 10px; }
+.kpi-icon .ikonli-font-icon, .alert-row .ikonli-font-icon { -fx-icon-size: 19px; }
+.nav-button .ikonli-font-icon { -fx-icon-size: 17px; }
+.primary-button .ikonli-font-icon, .secondary-button .ikonli-font-icon { -fx-icon-size: 14px; }
