@@ -1,6 +1,10 @@
 package com.energy.pmu.controllers;
 
 import javafx.fxml.FXML;
+import javafx.animation.*;
+import javafx.beans.property.SimpleDoubleProperty;
+import javafx.scene.Node;
+import javafx.util.Duration;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.paint.Color;
@@ -67,6 +71,7 @@ public class DashboardController {
 @FXML private HBox rowFundingGaps;
 
 private final DashboardDAO dashboardDAO = new DashboardDAO();
+    private Timeline fundingAnimation;
     @FXML
 private void initialize() {
 
@@ -96,6 +101,7 @@ private void initialize() {
     lblActiveProjects.setText("0");
     lblCompleted.setText("0");
     lblPendingTenders.setText("0");
+    chartProjectStatus.setAnimated(true);
     loadProjectStatusChart();
    cmbFundingCurrency.getItems().setAll("ILS", "USD", "EUR");
 
@@ -130,6 +136,7 @@ btnViewAllProjects.setOnAction(event -> {
 });
 setupKpiActions();
 setupAlertActions();
+    setupAnimations();
 btnNewProject.setOnAction(event -> {
     MainLayoutController.getInstance().openNewProject();
    
@@ -171,18 +178,23 @@ btnNewProject.setOnAction(event -> {
     }
 }
     private void updateFundingChart(double percentage) {
+        double target = Math.max(0, Math.min(100, percentage));
+        if (fundingAnimation != null) fundingAnimation.stop();
+        SimpleDoubleProperty value = new SimpleDoubleProperty(0);
+        arcFundingProgress.setLength(0);
+        arcFundingProgress.setVisible(false);
+        lblFundingPercentage.setText("0%");
+        value.addListener((obs, oldValue, newValue) -> {
+            double current = newValue.doubleValue();
+            arcFundingProgress.setLength(-current * 3.6);
+            arcFundingProgress.setVisible(current > 0);
+            lblFundingPercentage.setText(String.format("%.0f%%", current));
+        });
+        fundingAnimation = new Timeline(new KeyFrame(Duration.millis(850),
+                new KeyValue(value, target, Interpolator.EASE_BOTH)));
+        fundingAnimation.play();
+    }
 
-    percentage = Math.max(0, Math.min(100, percentage));
-
-    double angle = (percentage / 100.0) * 360;
-
-    arcFundingProgress.setLength(-angle);
-    arcFundingProgress.setVisible(percentage > 0);
-
-    lblFundingPercentage.setText(
-            String.format("%.0f%%", percentage)
-    );
-}
     private void setAlertIcon(Label label, Feather icon,
                           String color, int size) {
     FontIcon fontIcon = new FontIcon(icon);
@@ -194,21 +206,17 @@ btnNewProject.setOnAction(event -> {
 }
    private void loadDashboardData() {
     try {
-        lblTotalProjects.setText(
-            String.valueOf(dashboardDAO.getTotalProjects())
-        );
+        int total = dashboardDAO.getTotalProjects();
 
-        lblActiveProjects.setText(
-            String.valueOf(dashboardDAO.getActiveProjects())
-        );
+        int active = dashboardDAO.getActiveProjects();
 
-        lblCompleted.setText(
-            String.valueOf(dashboardDAO.getCompletedProjects())
-        );
+        int completed = dashboardDAO.getCompletedProjects();
 
-        lblPendingTenders.setText(
-            String.valueOf(dashboardDAO.getPendingTenders())
-        );
+        int pending = dashboardDAO.getPendingTenders();
+        animateCount(lblTotalProjects, total);
+        animateCount(lblActiveProjects, active);
+        animateCount(lblCompleted, completed);
+        animateCount(lblPendingTenders, pending);
 
     } catch (SQLException e) {
         lblTotalProjects.setText("—");
@@ -220,6 +228,7 @@ btnNewProject.setOnAction(event -> {
     }
 }
    private void loadFundingData() {
+    if (fundingAnimation != null) fundingAnimation.stop();
 
     try {
         String currency = cmbFundingCurrency.getValue();
@@ -444,4 +453,39 @@ colStatus.setPrefWidth(220);
     });
 }
   
+    private void animateCount(Label label, int target) {
+        SimpleDoubleProperty value = new SimpleDoubleProperty(0);
+        label.setText("0");
+        value.addListener((obs, oldValue, newValue) ->
+                label.setText(String.valueOf(Math.round(newValue.doubleValue()))));
+        Timeline animation = new Timeline(new KeyFrame(Duration.millis(650),
+                new KeyValue(value, target, Interpolator.EASE_OUT)));
+        animation.play();
+    }
+
+    private void setupAnimations() {
+        for (VBox card : new VBox[]{cardTotalProjects, cardActiveProjects,
+                cardCompletedProjects, cardPendingTenders}) {
+            addHoverAnimation(card);
+            FadeTransition fade = new FadeTransition(Duration.millis(450), card);
+            fade.setFromValue(0.35);
+            fade.setToValue(1);
+            fade.play();
+        }
+    }
+
+    private void addHoverAnimation(Node card) {
+        TranslateTransition movement = new TranslateTransition(Duration.millis(160), card);
+        movement.setInterpolator(Interpolator.EASE_BOTH);
+        card.setOnMouseEntered(event -> {
+            movement.stop();
+            movement.setToY(-3);
+            movement.playFromStart();
+        });
+        card.setOnMouseExited(event -> {
+            movement.stop();
+            movement.setToY(0);
+            movement.playFromStart();
+        });
+    }
 }

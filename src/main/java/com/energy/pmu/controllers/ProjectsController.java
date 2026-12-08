@@ -1,7 +1,13 @@
-
 package com.energy.pmu.controllers;
 
 import com.energy.pmu.dao.ProjectDAO;
+import com.energy.pmu.services.ReportService;
+import javafx.concurrent.Task;
+import javafx.stage.FileChooser;
+import java.io.File;
+import java.awt.Desktop;
+import java.time.LocalDate;
+import java.util.stream.Collectors;
 import com.energy.pmu.dao.DashboardDAO;
 import com.energy.pmu.models.ProjectSummary;
 
@@ -23,8 +29,6 @@ import java.util.Locale;
 import javafx.scene.control.TableCell;
 import javafx.scene.control.Button;
 import javafx.scene.control.Tooltip;
-import org.kordamp.ikonli.feather.Feather;
-import org.kordamp.ikonli.javafx.FontIcon;
 
 public class ProjectsController {
 
@@ -76,6 +80,7 @@ private void initialize() {
     loadStatistics();
     loadProjects();
     setupFilters();
+    btnExport.setOnAction(event -> exportProjects());
 
     btnRefresh.setOnAction(event -> {
         loadStatistics();
@@ -489,4 +494,72 @@ private void setupActionsColumn() {
     );
 }
 
+    private void exportProjects() {
+        List<Integer> ids = tblProjects.getItems().stream()
+                .map(ProjectSummary::getProjectId)
+                .collect(Collectors.toList());
+        if (ids.isEmpty()) {
+            new Alert(Alert.AlertType.INFORMATION,
+                    "No projects match the current filters.").showAndWait();
+            return;
+        }
+        FileChooser chooser = new FileChooser();
+        chooser.setTitle("Export Projects Report");
+        chooser.getExtensionFilters().add(
+                new FileChooser.ExtensionFilter("PDF document", "*.pdf"));
+        chooser.setInitialFileName("Projects-" + LocalDate.now() + ".pdf");
+        File selected = chooser.showSaveDialog(btnExport.getScene().getWindow());
+        if (selected == null) return;
+        final File output = selected.getName().toLowerCase(Locale.ROOT).endsWith(".pdf")
+                ? selected : new File(selected.getPath() + ".pdf");
+        if (!output.equals(selected) && output.exists()) {
+            Alert confirm = new Alert(Alert.AlertType.CONFIRMATION,
+                    "Replace the existing PDF?", ButtonType.YES, ButtonType.NO);
+            if (confirm.showAndWait().orElse(ButtonType.NO) != ButtonType.YES) return;
+        }
+        Task<Void> task = new Task<Void>() {
+            @Override protected Void call() throws Exception {
+                new ReportService().exportProjectsReport(output, ids);
+                return null;
+            }
+        };
+        String originalText = btnExport.getText();
+        javafx.scene.Node originalGraphic = btnExport.getGraphic();
+        ProgressIndicator progress = new ProgressIndicator();
+        progress.setPrefSize(16, 16);
+        progress.setMaxSize(16, 16);
+        btnExport.setGraphic(progress);
+        btnExport.setText("Exporting...");
+        btnExport.setDisable(true);
+        Runnable restore = () -> {
+            btnExport.setText(originalText);
+            btnExport.setGraphic(originalGraphic);
+            btnExport.setDisable(false);
+        };
+        task.setOnSucceeded(event -> {
+            restore.run();
+            ButtonType open = new ButtonType("Open PDF");
+            Alert alert = new Alert(Alert.AlertType.INFORMATION,
+                    "Saved to: " + output.getAbsolutePath(), open, ButtonType.OK);
+            alert.setHeaderText("Report exported successfully");
+            if (alert.showAndWait().orElse(ButtonType.OK) == open) {
+                try {
+                    if (!Desktop.isDesktopSupported() || !Desktop.getDesktop().isSupported(Desktop.Action.OPEN))
+                        throw new IllegalStateException("PDF opening is not supported.");
+                    Desktop.getDesktop().open(output);
+                } catch (Exception ex) {
+                    new Alert(Alert.AlertType.WARNING, "PDF saved. Open it manually: " + output).showAndWait();
+                }
+            }
+        });
+        task.setOnFailed(event -> {
+            restore.run();
+            Throwable error = task.getException();
+            error.printStackTrace();
+            new Alert(Alert.AlertType.ERROR, "Unable to export report: " + error.getMessage()).showAndWait();
+        });
+        Thread thread = new Thread(task, "projects-pdf-export");
+        thread.setDaemon(true);
+        thread.start();
+    }
 }

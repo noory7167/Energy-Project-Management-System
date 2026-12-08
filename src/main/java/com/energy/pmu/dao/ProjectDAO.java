@@ -2,11 +2,7 @@
 
 package com.energy.pmu.dao;
 
-import com.energy.pmu.database.DatabaseConnection;
 import com.energy.pmu.models.ProjectSummary;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -14,65 +10,92 @@ import java.util.ArrayList;
 import java.util.List;
 import com.energy.pmu.models.Project;
 import com.energy.pmu.models.FundingSummary;
-
+import com.energy.pmu.database.JPAUtil;
+import javax.persistence.EntityManager;
+import javax.persistence.PersistenceException;
+import javax.persistence.EntityTransaction;
+import com.energy.pmu.models.Funding;
 public class ProjectDAO {
 
     public List<ProjectSummary> getAllProjects()
-            throws SQLException {
+        throws SQLException {
 
-        List<ProjectSummary> projects = new ArrayList<>();
+    EntityManager em = null;
 
-        String sql = "SELECT p.projectid, "
-        + "p.projectreferencenumber, "
-        + "p.projectname, p.area, "
-        + "COALESCE(p.adjustedbudget, "
-        + "p.initialestimatedbudget) AS budget, "
-        + "p.budgetcurrency, p.projectstatus, "
-        + "p.projecttype, p.expectedcompletiondate, "
-        + "EXISTS (SELECT 1 FROM public.funding f "
-        + "WHERE f.projectid = p.projectid "
-        + "AND f.fundingstatus = 'Approved' "
-        + "AND f.currency = p.budgetcurrency "
-        + "AND COALESCE(p.adjustedbudget, "
-        + "p.initialestimatedbudget) > f.fundingamount "
-        + "AND p.projectstatus NOT IN "
-        + "('Closed', 'Cancelled', 'Rejected')) "
-        + "AS fundinggap "
-        + "FROM public.project p "
-        + "ORDER BY p.projectid DESC";
+    List<ProjectSummary> projects = new ArrayList<>();
 
-        try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement stmt = conn.prepareStatement(sql);
-             ResultSet rs = stmt.executeQuery()) {
+    try {
 
-            while (rs.next()) {
+        em = JPAUtil.getEntityManager();
 
-                BigDecimal amount = rs.getBigDecimal("budget");
+        List<Project> results = em.createNamedQuery(
+                "Project.findAll", Project.class)
+                .getResultList();
 
-                String budget = amount == null
-                        ? "N/A"
-                        : String.format("%,.2f", amount)
-                        + " " + rs.getString("budgetcurrency");
+        List<Integer> fundingGapIds = em.createQuery(
+                "SELECT f.project.projectId FROM Funding f "
+                + "WHERE f.fundingStatus = 'Approved' "
+                + "AND f.currency = f.project.budgetCurrency "
+                + "AND COALESCE(f.project.adjustedBudget, "
+                + "f.project.initialEstimatedBudget) "
+                + "> f.fundingAmount "
+                + "AND f.project.status NOT IN "
+                + "('Closed', 'Cancelled', 'Rejected')",
+                Integer.class
+        ).getResultList();
 
-                ProjectSummary project = new ProjectSummary(
-                        rs.getInt("projectid"),
-                        rs.getString("projectreferencenumber"),
-                        rs.getString("projectname"),
-                        rs.getString("area"),
-                        budget,
-                        rs.getString("projectstatus"),
-                        rs.getString("projecttype"),
-                        rs.getObject("expectedcompletiondate",
-                                     LocalDate.class)
+        for (Project project : results) {
+
+            BigDecimal budget = project.getEffectiveBudget();
+
+            String formattedBudget = "N/A";
+
+            if (budget != null) {
+
+                formattedBudget = String.format(
+                        java.util.Locale.US,
+                        "%,.2f", budget
                 );
-project.setFundingGap(rs.getBoolean("fundinggap"));
-                projects.add(project);
+
+                if (project.getBudgetCurrency() != null) {
+                    formattedBudget += " "
+                            + project.getBudgetCurrency();
+                }
             }
+
+            ProjectSummary summary = new ProjectSummary(
+                    project.getProjectId(),
+                    project.getReference(),
+                    project.getProjectName(),
+                    project.getArea(),
+                    formattedBudget,
+                    project.getStatus(),
+                    project.getProjectType(),
+                    project.getExpectedCompletionDate()
+            );
+
+            summary.setFundingGap(
+                    fundingGapIds.contains(
+                            project.getProjectId())
+            );
+
+            projects.add(summary);
         }
 
         return projects;
+
+    } catch (PersistenceException e) {
+
+        throw new SQLException(
+                "Unable to load projects.", e);
+
+    } finally {
+
+        if (em != null && em.isOpen()) {
+            em.close();
+        }
     }
-    
+}
 public boolean createProject(
         String reference,
         String name,
@@ -84,214 +107,234 @@ public boolean createProject(
         BigDecimal budget,
         String currency) throws SQLException {
 
-    String sql = "INSERT INTO public.project ("
-            + "projectreferencenumber, "
-            + "projectname, "
-            + "projecttype, "
-            + "area, "
-            + "description, "
-            + "startdate, "
-            + "expectedcompletiondate, "
-            + "initialestimatedbudget, "
-            + "budgetcurrency, "
-            + "projectstatus) "
-            + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+    EntityManager em = null;
+    EntityTransaction transaction = null;
 
-    try (Connection conn = DatabaseConnection.getConnection();
-         PreparedStatement ps = conn.prepareStatement(sql)) {
+    try {
 
-        ps.setString(1, reference);
-        ps.setString(2, name);
-        ps.setString(3, type);
-        ps.setString(4, area);
-        ps.setString(5, description);
-        ps.setObject(6, startDate);
-        ps.setObject(7, expectedDate);
-        ps.setBigDecimal(8, budget);
-        ps.setString(9, currency);
-        ps.setString(10, "Registered");
+        em = JPAUtil.getEntityManager();
 
-        return ps.executeUpdate() == 1;
+        transaction = em.getTransaction();
+        transaction.begin();
+
+        Project project = new Project(
+                0,
+                reference,
+                name,
+                type,
+                area,
+                description,
+                startDate,
+                expectedDate,
+                null,
+                budget,
+                null,
+                currency,
+                "Registered"
+        );
+
+        em.persist(project);
+
+        transaction.commit();
+
+        return true;
+
+    } catch (PersistenceException e) {
+
+        if (transaction != null && transaction.isActive()) {
+            transaction.rollback();
+        }
+
+        throw new SQLException("Unable to create project.", e);
+
+    } finally {
+
+        if (em != null && em.isOpen()) {
+            em.close();
+        }
     }
 }
 public List<String> getProjectTypes() throws SQLException {
 
-    List<String> types = new ArrayList<>();
+    EntityManager em = null;
 
-    String sql = "SELECT DISTINCT projecttype "
-               + "FROM public.project "
-               + "WHERE projecttype IS NOT NULL "
-               + "AND TRIM(projecttype) <> '' "
-               + "ORDER BY projecttype";
+    try {
 
-    try (Connection conn = DatabaseConnection.getConnection();
-         PreparedStatement ps = conn.prepareStatement(sql);
-         ResultSet rs = ps.executeQuery()) {
+        em = JPAUtil.getEntityManager();
 
-        while (rs.next()) {
-            types.add(rs.getString("projecttype"));
+        return em.createNamedQuery(
+                "Project.findTypes", String.class
+        ).getResultList();
+
+    } catch (PersistenceException e) {
+
+        throw new SQLException("Unable to load project types.", e);
+
+    } finally {
+
+        if (em != null && em.isOpen()) {
+            em.close();
         }
     }
-
-    return types;
 }
 public List<String> getProjectAreas() throws SQLException {
 
-    List<String> areas = new ArrayList<>();
+    EntityManager em = null;
 
-    String sql = "SELECT DISTINCT area "
-               + "FROM public.project "
-               + "WHERE area IS NOT NULL "
-               + "AND TRIM(area) <> '' "
-               + "ORDER BY area";
+    try {
 
-    try (Connection conn = DatabaseConnection.getConnection();
-         PreparedStatement ps = conn.prepareStatement(sql);
-         ResultSet rs = ps.executeQuery()) {
+        em = JPAUtil.getEntityManager();
 
-        while (rs.next()) {
-            areas.add(rs.getString("area"));
+        return em.createNamedQuery(
+                "Project.findAreas", String.class
+        ).getResultList();
+
+    } catch (PersistenceException e) {
+
+        throw new SQLException("Unable to load project areas.", e);
+
+    } finally {
+
+        if (em != null && em.isOpen()) {
+            em.close();
         }
     }
-
-    return areas;
 }
+public Project getProjectById(int projectId)
+        throws SQLException {
 
-public Project getProjectById(int projectId) throws SQLException {
+    EntityManager em = null;
 
-    String sql = "SELECT projectid, projectreferencenumber, "
-            + "projectname, projecttype, area, description, "
-            + "startdate, expectedcompletiondate, "
-            + "actualcompletiondate, initialestimatedbudget, "
-            + "adjustedbudget, budgetcurrency, projectstatus "
-            + "FROM public.project WHERE projectid = ?";
+    try {
 
-    try (Connection conn = DatabaseConnection.getConnection();
-         PreparedStatement ps = conn.prepareStatement(sql)) {
+        em = JPAUtil.getEntityManager();
 
-        ps.setInt(1, projectId);
+        return em.find(Project.class, projectId);
 
-        try (ResultSet rs = ps.executeQuery()) {
+    } catch (PersistenceException e) {
 
-            if (rs.next()) {
+        throw new SQLException("Unable to load project.", e);
 
-                return new Project(
-                        rs.getInt("projectid"),
-                        rs.getString("projectreferencenumber"),
-                        rs.getString("projectname"),
-                        rs.getString("projecttype"),
-                        rs.getString("area"),
-                        rs.getString("description"),
-                        rs.getObject("startdate", LocalDate.class),
-                        rs.getObject("expectedcompletiondate", LocalDate.class),
-                        rs.getObject("actualcompletiondate", LocalDate.class),
-                        rs.getBigDecimal("initialestimatedbudget"),
-                        rs.getBigDecimal("adjustedbudget"),
-                        rs.getString("budgetcurrency"),
-                        rs.getString("projectstatus")
-                );
-            }
+    } finally {
+
+        if (em != null && em.isOpen()) {
+            em.close();
         }
     }
-
-    return null;
 }
 
 public FundingSummary getProjectFunding(int projectId)
         throws SQLException {
 
-    String sql = "SELECT fundingamount, disbursedamount, "
-            + "currency, fundingstatus "
-            + "FROM public.funding "
-            + "WHERE projectid = ?";
+    EntityManager em = null;
 
-    try (Connection conn = DatabaseConnection.getConnection();
-         PreparedStatement ps = conn.prepareStatement(sql)) {
+    try {
 
-        ps.setInt(1, projectId);
+        em = JPAUtil.getEntityManager();
 
-        try (ResultSet rs = ps.executeQuery()) {
+        List<Funding> results = em.createNamedQuery(
+                "Funding.findByProject", Funding.class)
+                .setParameter("projectId", projectId)
+                .getResultList();
 
-            if (rs.next()) {
+        if (results.isEmpty()) {
+            return null;
+        }
 
-                return new FundingSummary(
-                        rs.getBigDecimal("fundingamount"),
-                        rs.getBigDecimal("disbursedamount"),
-                        rs.getString("currency"),
-                        rs.getString("fundingstatus")
-                );
-            }
+        Funding funding = results.get(0);
+
+        return new FundingSummary(
+                funding.getFundingAmount(),
+                funding.getDisbursedAmount(),
+                funding.getCurrency(),
+                funding.getFundingStatus()
+        );
+
+    } catch (PersistenceException e) {
+
+        throw new SQLException(
+                "Unable to load project funding.", e);
+
+    } finally {
+
+        if (em != null && em.isOpen()) {
+            em.close();
         }
     }
-
-    return null;
 }
 
 public boolean updateProject(Project project)
         throws SQLException {
 
-    String sql = "UPDATE public.project SET "
-            + "projectreferencenumber = ?, "
-            + "projectname = ?, "
-            + "projecttype = ?, "
-            + "area = ?, "
-            + "description = ?, "
-            + "startdate = ?, "
-            + "expectedcompletiondate = ?, "
-            + "actualcompletiondate = ?, "
-            + "initialestimatedbudget = ?, "
-            + "adjustedbudget = ?, "
-            + "budgetcurrency = ?, "
-            + "projectstatus = ? "
-            + "WHERE projectid = ?";
+    EntityManager em = null;
+    EntityTransaction transaction = null;
 
-    try (Connection conn = DatabaseConnection.getConnection();
-         PreparedStatement ps = conn.prepareStatement(sql)) {
+    try {
 
-        ps.setString(1, project.getReference());
+        em = JPAUtil.getEntityManager();
 
-        ps.setString(2, project.getProjectName());
+        transaction = em.getTransaction();
+        transaction.begin();
 
-        ps.setString(3, project.getProjectType());
+        Project existingProject = em.find(
+                Project.class,
+                project.getProjectId()
+        );
 
-        ps.setString(4, project.getArea());
+        if (existingProject == null) {
+            transaction.rollback();
+            return false;
+        }
 
-        ps.setString(5, project.getDescription());
+        em.merge(project);
 
-        ps.setObject(6, project.getStartDate());
+        transaction.commit();
 
-        ps.setObject(7, project.getExpectedCompletionDate());
+        return true;
 
-        ps.setObject(8, project.getActualCompletionDate());
+    } catch (PersistenceException e) {
 
-        ps.setBigDecimal(9, project.getInitialEstimatedBudget());
+        if (transaction != null && transaction.isActive()) {
+            transaction.rollback();
+        }
 
-        ps.setBigDecimal(10, project.getAdjustedBudget());
+        throw new SQLException("Unable to update project.", e);
 
-        ps.setString(11, project.getBudgetCurrency());
+    } finally {
 
-        ps.setString(12, project.getStatus());
-
-        ps.setInt(13, project.getProjectId());
-
-        return ps.executeUpdate() == 1;
+        if (em != null && em.isOpen()) {
+            em.close();
+        }
     }
 }
 public boolean hasConceptNote(int projectId)
         throws SQLException {
 
-    String sql = "SELECT EXISTS ("
-            + "SELECT 1 FROM public.conceptnote "
-            + "WHERE projectid = ?)";
+    EntityManager em = null;
 
-    try (Connection conn = DatabaseConnection.getConnection();
-         PreparedStatement ps = conn.prepareStatement(sql)) {
+    try {
 
-        ps.setInt(1, projectId);
+        em = JPAUtil.getEntityManager();
 
-        try (ResultSet rs = ps.executeQuery()) {
+        Long count = em.createQuery(
+                "SELECT COUNT(c) FROM ConceptNote c "
+                + "WHERE c.project.projectId = :projectId",
+                Long.class
+        )
+        .setParameter("projectId", projectId)
+        .getSingleResult();
 
-            return rs.next() && rs.getBoolean(1);
+        return count > 0;
+
+    } catch (PersistenceException e) {
+
+        throw new SQLException(
+                "Unable to check project concept note.", e);
+
+    } finally {
+
+        if (em != null && em.isOpen()) {
+            em.close();
         }
     }
 }

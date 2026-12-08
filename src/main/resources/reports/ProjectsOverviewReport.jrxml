@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport name="ProjectsOverviewReport" language="java" dpi="72" pageWidth="842" pageHeight="595" orientation="Landscape" whenNoDataType="AllSectionsNoDetail" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="cf451abd-1eee-4a51-a61a-39167fefffd3">
+    <property name="com.jaspersoft.studio.data.defaultdataadapter" value="Energy PMU Database" />
+    <style name="Body" forecolor="#142D49" fontName="SansSerif" fontSize="9.0" />
+    <style name="Header" forecolor="#FFFFFF" fontName="SansSerif" fontSize="9.0" bold="true" />
+    <style name="RowBackground" mode="Opaque" backcolor="#FFFFFF">
+        <conditionalStyle backcolor="#F1F6F5">
+            <conditionExpression><![CDATA[$V{REPORT_COUNT} % 2 == 0]]></conditionExpression>
+        </conditionalStyle>
+    </style>
+    <parameter name="BANNER_PATH" class="java.lang.String">
+        <defaultValueExpression><![CDATA["D:/Documents/NetBeansProjects/Energy-Project-Management-System/src/main/resources/reports/assets/energy-banner.jpg"]]></defaultValueExpression>
+    </parameter>
+    <parameter name="PROJECT_IDS" class="java.util.Collection" forPrompting="false"/>
+    <query language="SQL"><![CDATA[SELECT
+ COUNT(*) OVER () AS total_projects,
+ COUNT(*) FILTER (WHERE projectstatus NOT IN ('Closed','Rejected','Cancelled')) OVER () AS active_projects,
+ COUNT(*) FILTER (WHERE projectstatus = 'Closed') OVER () AS completed_projects,
+ COUNT(*) FILTER (WHERE expectedcompletiondate < CURRENT_DATE AND projectstatus NOT IN ('Closed','Rejected','Cancelled')) OVER () AS overdue_projects,
+
+            projectreferencenumber,
+
+            projectname,
+
+            projecttype,
+
+            area,
+
+            startdate,
+
+            expectedcompletiondate,
+
+            COALESCE(
+
+                adjustedbudget,
+
+                initialestimatedbudget
+
+            ) AS effectivebudget,
+
+            budgetcurrency,
+
+            projectstatus,
+
+            CASE
+
+                WHEN expectedcompletiondate < CURRENT_DATE
+
+                AND projectstatus NOT IN
+
+                ('Closed','Rejected','Cancelled')
+
+                THEN TRUE
+
+                ELSE FALSE
+
+            END AS overdue
+
+        FROM public.project
+        WHERE $X{IN, projectid, PROJECT_IDS, true}
+
+        ORDER BY projectid DESC]]></query>
+    <field name="projectreferencenumber" class="java.lang.String" />
+    <field name="projectname" class="java.lang.String" />
+    <field name="projecttype" class="java.lang.String" />
+    <field name="area" class="java.lang.String" />
+    <field name="startdate" class="java.sql.Date" />
+    <field name="expectedcompletiondate" class="java.sql.Date" />
+    <field name="effectivebudget" class="java.math.BigDecimal" />
+    <field name="budgetcurrency" class="java.lang.String" />
+    <field name="projectstatus" class="java.lang.String" />
+    <field name="overdue" class="java.lang.Boolean" />
+    <field name="total_projects" class="java.lang.Long" />
+    <field name="active_projects" class="java.lang.Long" />
+    <field name="completed_projects" class="java.lang.Long" />
+    <field name="overdue_projects" class="java.lang.Long" />
+    <title height="218" splitType="Prevent">
+        <element kind="rectangle" uuid="0062c733-000b-4c7e-8a94-8cf110a9e8eb" x="0" y="0" width="802" height="132" backcolor="#142D49" mode="Opaque">
+            <pen lineWidth="0.0" />
+        </element>
+        <element kind="image" uuid="8f26093d-6c60-4585-986a-100bd00d76da" x="420" y="0" width="382" height="132" scaleImage="FillFrame" onErrorType="Blank">
+            <expression><![CDATA[$P{BANNER_PATH}]]></expression>
+        </element>
+        <element kind="rectangle" uuid="2b83d857-e832-4960-b04c-71a364560c08" x="20" y="18" width="3" height="96" backcolor="#D7B36A" mode="Opaque">
+            <pen lineWidth="0.0" />
+        </element>
+        <element kind="staticText" uuid="136afe6b-4d23-4f17-841b-587f7780865b" x="35" y="17" width="375" height="17" forecolor="#9FC9BF" fontSize="9.0" bold="true" vTextAlign="Middle">
+            <text><![CDATA[MINISTRY OF ENERGY / PMU]]></text>
+        </element>
+        <element kind="staticText" uuid="8f92349b-a646-4474-8b42-2a7393591a61" x="35" y="36" width="375" height="38" forecolor="#FFFFFF" fontSize="29.0" bold="true" vTextAlign="Middle">
+            <text><![CDATA[Energy Portfolio]]></text>
+        </element>
+        <element kind="staticText" uuid="6e4813c3-8f72-42aa-997b-586575ea9e9a" x="35" y="74" width="375" height="28" forecolor="#FFFFFF" fontSize="20.0" vTextAlign="Middle">
+            <text><![CDATA[Projects Overview]]></text>
+        </element>
+        <element kind="textField" uuid="146148a6-3ca6-4323-8ed2-cf57d74cb63a" x="35" y="108" width="375" height="16" forecolor="#D0E1E5" fontSize="9.0">
+            <expression><![CDATA["REPORT ISSUED  /  " +
+
+                new java.text.SimpleDateFormat(
+
+                    "dd MMMM yyyy",
+
+                    java.util.Locale.ENGLISH
+
+                ).format(new java.util.Date())]]></expression>
+        </element>
+        <element kind="staticText" uuid="97b8da38-c237-4620-88be-4b07a460c532" x="0" y="141" width="802" height="16" forecolor="#168B70" fontSize="10.0" bold="true" vTextAlign="Middle">
+            <text><![CDATA[01  /  PORTFOLIO SNAPSHOT]]></text>
+        </element>
+        <element kind="textField" uuid="9a4057c7-2a9d-4832-8255-2f910523ac62" x="0" y="159" width="185" height="38" forecolor="#142D49" fontSize="24.0" bold="true" vTextAlign="Middle">
+            <expression><![CDATA[String.format("%02d", $F{total_projects} == null ? 0L : $F{total_projects})]]></expression>
+        </element>
+        <element kind="staticText" uuid="c3c58494-e45d-42b2-8d9b-94b2cef4f925" x="0" y="197" width="185" height="15" forecolor="#64748B" fontSize="10.0" vTextAlign="Middle">
+            <text><![CDATA[TOTAL PROJECTS]]></text>
+        </element>
+        <element kind="textField" uuid="0dbcc267-3393-44ed-896f-06226cd54707" x="205" y="159" width="185" height="38" forecolor="#168B70" fontSize="24.0" bold="true" vTextAlign="Middle">
+            <expression><![CDATA[String.format("%02d", $F{active_projects} == null ? 0L : $F{active_projects})]]></expression>
+        </element>
+        <element kind="staticText" uuid="a8278fbd-387a-47fd-9f2e-629c5d56cbd8" x="205" y="197" width="185" height="15" forecolor="#64748B" fontSize="10.0" vTextAlign="Middle">
+            <text><![CDATA[ACTIVE PROJECTS]]></text>
+        </element>
+        <element kind="textField" uuid="f6462491-ce2e-4891-824c-2bdd57ae2894" x="410" y="159" width="185" height="38" forecolor="#142D49" fontSize="24.0" bold="true" vTextAlign="Middle">
+            <expression><![CDATA[String.format("%02d", $F{completed_projects} == null ? 0L : $F{completed_projects})]]></expression>
+        </element>
+        <element kind="staticText" uuid="2063ae86-1998-4384-8ddf-adab01bdd5af" x="410" y="197" width="185" height="15" forecolor="#64748B" fontSize="10.0" vTextAlign="Middle">
+            <text><![CDATA[COMPLETED PROJECTS]]></text>
+        </element>
+        <element kind="textField" uuid="67b24eec-0675-40cf-9b8a-ffea03065571" x="615" y="159" width="187" height="38" forecolor="#B78639" fontSize="24.0" bold="true" vTextAlign="Middle">
+            <expression><![CDATA[String.format("%02d", $F{overdue_projects} == null ? 0L : $F{overdue_projects})]]></expression>
+        </element>
+        <element kind="staticText" uuid="3b78c4b2-91c4-407c-b534-93157fa82310" x="615" y="197" width="187" height="15" forecolor="#64748B" fontSize="10.0" vTextAlign="Middle">
+            <text><![CDATA[OVERDUE PROJECTS]]></text>
+        </element>
+    </title>
+    <columnHeader height="42">
+        <element kind="staticText" uuid="8cb2aba2-2784-41e5-9382-789046c0ca67" x="0" y="0" width="802" height="16" forecolor="#168B70" fontSize="10.0" bold="true" vTextAlign="Middle">
+            <text><![CDATA[02  /  PROJECT REGISTER]]></text>
+        </element>
+        <element kind="rectangle" uuid="2688fa01-bfe0-4bc6-af41-57cf316eb269" x="0" y="18" width="802" height="24" backcolor="#142D49" mode="Opaque">
+            <pen lineWidth="0.0" />
+        </element>
+        <element kind="staticText" uuid="6bb0daf7-644f-4c19-9361-abcfad0b0de7" x="8" y="18" width="192" height="24" vTextAlign="Middle" style="Header">
+            <text><![CDATA[PROJECT / REFERENCE]]></text>
+        </element>
+        <element kind="staticText" uuid="68d18492-9bb3-4516-9738-f3e572506924" x="210" y="18" width="95" height="24" vTextAlign="Middle" style="Header">
+            <text><![CDATA[SECTOR]]></text>
+        </element>
+        <element kind="staticText" uuid="1ea70879-c225-44dc-bc48-d9d08cfb1851" x="315" y="18" width="85" height="24" vTextAlign="Middle" style="Header">
+            <text><![CDATA[LOCATION]]></text>
+        </element>
+        <element kind="staticText" uuid="aa8d4b50-e0d4-4bd4-b1e8-110c245267ca" x="410" y="18" width="105" height="24" vTextAlign="Middle" style="Header">
+            <text><![CDATA[TIMELINE]]></text>
+        </element>
+        <element kind="staticText" uuid="6d7a54aa-7215-4575-a5e3-fcbfdf4bca02" x="525" y="18" width="120" height="24" vTextAlign="Middle" style="Header">
+            <text><![CDATA[BUDGET]]></text>
+        </element>
+        <element kind="staticText" uuid="d320685b-0db1-4d3b-b4bf-624bbc428f2e" x="655" y="18" width="139" height="24" vTextAlign="Middle" style="Header">
+            <text><![CDATA[PROJECT STATUS]]></text>
+        </element>
+    </columnHeader>
+    <detail>
+        <band height="42" splitType="Prevent">
+            <element kind="rectangle" uuid="1e70b730-c527-4d89-8787-d9d87d077760" x="0" y="0" width="802" height="42" style="RowBackground">
+                <pen lineWidth="0.0" />
+            </element>
+            <element kind="textField" uuid="1cd96092-84d3-4da9-80ca-9f5180404723" x="8" y="3" width="192" height="23" fontSize="10.0" textAdjust="ScaleFont" bold="true" style="Body">
+                <expression><![CDATA[$F{projectname}]]></expression>
+            </element>
+            <element kind="textField" uuid="bb04e313-7358-4351-960c-80a41ee3a1a2" x="8" y="27" width="192" height="12" forecolor="#64748B" fontSize="8.0" textAdjust="ScaleFont">
+                <expression><![CDATA[$F{projectreferencenumber} == null
+
+                    ? "No reference"
+
+                    : $F{projectreferencenumber}]]></expression>
+            </element>
+            <element kind="textField" uuid="3fbede63-f272-4b19-b39a-d97972a72753" x="210" y="3" width="95" height="36" textAdjust="ScaleFont" vTextAlign="Middle" style="Body">
+                <expression><![CDATA[$F{projecttype} == null
+
+                    ? "N/A"
+
+                    : $F{projecttype}]]></expression>
+            </element>
+            <element kind="textField" uuid="56303d23-8a9d-4dd5-84d9-69976fad6d65" x="315" y="3" width="85" height="36" textAdjust="ScaleFont" vTextAlign="Middle" style="Body">
+                <expression><![CDATA[$F{area} == null
+
+                    ? "N/A"
+
+                    : $F{area}]]></expression>
+            </element>
+            <element kind="textField" uuid="87aeba7d-4a08-4ec0-b70d-9df369e9fb8c" x="410" y="5" width="105" height="16" pattern="dd MMM yyyy" blankWhenNull="true" style="Body">
+                <expression><![CDATA[$F{startdate}]]></expression>
+            </element>
+            <element kind="textField" uuid="876dbec1-72d2-48a8-9794-cf96855a1bf0" x="410" y="23" width="105" height="15" forecolor="#64748B" fontSize="8.0">
+                <expression><![CDATA[$F{expectedcompletiondate} == null
+
+                    ? "Due: N/A"
+
+                    : "Due: " +
+
+                    new java.text.SimpleDateFormat(
+
+                        "dd MMM yyyy",
+
+                        java.util.Locale.ENGLISH
+
+                    ).format($F{expectedcompletiondate})]]></expression>
+            </element>
+            <element kind="textField" uuid="18f5cbed-02d8-4d7b-97cd-0f780c34995e" x="525" y="5" width="120" height="18" fontSize="10.0" pattern="#,##0.00" bold="true" blankWhenNull="true" style="Body">
+                <expression><![CDATA[$F{effectivebudget}]]></expression>
+            </element>
+            <element kind="textField" uuid="8c968cb7-9894-4d22-8c6e-a8b13179adcd" x="525" y="24" width="120" height="14" forecolor="#64748B" fontSize="8.0">
+                <expression><![CDATA[$F{effectivebudget} == null
+
+                    ? "Not provided"
+
+                    : ($F{budgetcurrency} == null
+
+                        ? "Currency unspecified"
+
+                        : $F{budgetcurrency})]]></expression>
+            </element>
+            <element kind="textField" uuid="3f94da78-16a6-4ac9-94db-c8cceecf6d1b" x="655" y="3" width="139" height="22" textAdjust="ScaleFont" bold="true" style="Body">
+                <expression><![CDATA[$F{projectstatus}]]></expression>
+            </element>
+            <element kind="textField" uuid="e769c78f-93e8-47de-8e72-22f0fae5bc7c" x="655" y="26" width="139" height="13" forecolor="#B45309" fontSize="8.0" bold="true">
+                <expression><![CDATA[Boolean.TRUE.equals($F{overdue})
+
+                    ? "TIMELINE REVIEW REQUIRED"
+
+                    : ""]]></expression>
+            </element>
+            <element kind="line" uuid="1e38e92d-526a-4f76-99a0-04d478dc9b40" x="0" y="41" width="802" height="1" forecolor="#DCE5E6">
+                <pen lineWidth="0.5" />
+            </element>
+        </band>
+    </detail>
+    <pageFooter height="35">
+        <element kind="line" uuid="e2201579-01bb-4c2a-81df-6b55de2be9eb" x="0" y="0" width="802" height="1" forecolor="#168B70">
+            <pen lineWidth="1.0" />
+        </element>
+        <element kind="staticText" uuid="46b20468-0916-4498-920e-ede754465bd6" x="0" y="6" width="430" height="14" forecolor="#142D49" fontSize="9.0" bold="true" vTextAlign="Middle">
+            <text><![CDATA[EPMS  /  PROJECT MANAGEMENT UNIT]]></text>
+        </element>
+        <element kind="staticText" uuid="f65db1ca-ee5b-4d53-8599-2f990e2785db" x="0" y="21" width="650" height="12" forecolor="#64748B" fontSize="8.0" vTextAlign="Middle">
+            <text><![CDATA[Financial amounts are presented in their original currencies.]]></text>
+        </element>
+        <element kind="textField" uuid="d8c45a1c-82a6-45ff-97ec-e308cd5a1215" x="675" y="6" width="80" height="20" forecolor="#142D49" fontSize="9.0" hTextAlign="Right">
+            <expression><![CDATA["PAGE " + $V{PAGE_NUMBER} + " / "]]></expression>
+        </element>
+        <element kind="textField" uuid="40eff40d-03b8-477e-919b-9b960d0e14b0" x="755" y="6" width="47" height="20" forecolor="#142D49" fontSize="9.0" evaluationTime="Report">
+            <expression><![CDATA[$V{PAGE_NUMBER}]]></expression>
+        </element>
+    </pageFooter>
+</jasperReport>

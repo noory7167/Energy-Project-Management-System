@@ -1543,3 +1543,24 @@
 .workspace-description {
     -fx-padding: 10px;
 }
+/* Dashboard visual upgrade — append to theme.css */
+.energy-hero {
+    -fx-background-image: url('../images/energy-banner-overlay.jpg');
+    -fx-background-color: #142D49;
+    -fx-background-size: 100% 100%;
+-fx-background-position: center center;
+    -fx-background-repeat: no-repeat;
+    -fx-background-radius: 14;
+    -fx-background-insets: 0;
+    -fx-effect: dropshadow(gaussian, rgba(20,45,73,0.15), 15, 0.1, 0, 4);
+}
+.energy-hero-eyebrow { -fx-text-fill: #A8E8D5; -fx-font-size: 11px; -fx-font-weight: bold; }
+.energy-hero-title { -fx-text-fill: white; -fx-font-size: 26px; -fx-font-weight: bold; }
+.energy-hero-subtitle { -fx-text-fill: #F1F5F9; -fx-font-size: 13px; }
+.energy-hero-button { -fx-background-color: #168B70; -fx-background-radius: 8; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand; }
+.energy-hero-button:hover { -fx-background-color: #10735C; }
+.energy-kpi-blue { -fx-background-color: #EDF4FF; -fx-border-color: #C9DDF8; }
+.energy-kpi-green { -fx-background-color: #EAF7F0; -fx-border-color: #C5E8D7; }
+.energy-kpi-teal { -fx-background-color: #EAF7F8; -fx-border-color: #C6E5E8; }
+.energy-kpi-gold { -fx-background-color: #FFF7E7; -fx-border-color: #F0DFB5; }
+.energy-kpi-blue:hover, .energy-kpi-green:hover, .energy-kpi-teal:hover, .energy-kpi-gold:hover { -fx-effect: dropshadow(gaussian, rgba(20,45,73,0.15), 12, 0.15, 0, 3); }

@@ -1,237 +1,364 @@
 package com.energy.pmu.dao;
 
-import com.energy.pmu.database.DatabaseConnection;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
+import com.energy.pmu.database.JPAUtil;
+import com.energy.pmu.models.Project;
+import com.energy.pmu.models.ProjectSummary;
+
+import javax.persistence.EntityManager;
+import javax.persistence.PersistenceException;
+
 import java.sql.SQLException;
 import java.util.Map;
 import java.util.LinkedHashMap;
-import com.energy.pmu.models.ProjectSummary;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.time.LocalDate;
 
 public class DashboardDAO {
 
+    // Total Projects
     public int getTotalProjects() throws SQLException {
 
-        String sql = "SELECT COUNT(*) FROM public.project";
-
-        try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement stmt = conn.prepareStatement(sql);
-             ResultSet rs = stmt.executeQuery()) {
-
-            if (rs.next()) {
-                return rs.getInt(1);
-            }
-        }
-
-        return 0;
+        return getCount(
+                "SELECT COUNT(p) FROM Project p"
+        );
     }
+
+    // Active Projects
     public int getActiveProjects() throws SQLException {
-    String sql = "SELECT COUNT(*) FROM public.project "
-            + "WHERE projectstatus NOT IN "
-            + "('Closed', 'Rejected', 'Cancelled')";
 
-    return getCount(sql);
-}
-
-public int getCompletedProjects() throws SQLException {
-    String sql = "SELECT COUNT(*) FROM public.project "
-            + "WHERE projectstatus = 'Closed'";
-
-    return getCount(sql);
-}
-
-private int getCount(String sql) throws SQLException {
-    try (Connection conn = DatabaseConnection.getConnection();
-         PreparedStatement stmt = conn.prepareStatement(sql);
-         ResultSet rs = stmt.executeQuery()) {
-
-        if (rs.next()) {
-            return rs.getInt(1);
-        }
+        return getCount(
+                "SELECT COUNT(p) FROM Project p "
+                + "WHERE p.status NOT IN "
+                + "('Closed', 'Rejected', 'Cancelled')"
+        );
     }
 
-    return 0;
-}
-public int getPendingTenders() throws SQLException {
-    String sql = "SELECT COUNT(*) FROM public.tender "
-            + "WHERE tenderstatus IN "
-            + "('Preparation', 'Published', 'Under Evaluation')";
+    // Completed Projects
+    public int getCompletedProjects() throws SQLException {
 
-    return getCount(sql);
-}
-public Map<String, Integer> getProjectStatusCounts()
-        throws SQLException {
-
-    Map<String, Integer> counts = new LinkedHashMap<>();
-
-    counts.put("Planning", 0);
-    counts.put("Funding", 0);
-    counts.put("Tendering", 0);
-    counts.put("Execution", 0);
-    counts.put("Closed", 0);
-    counts.put("Inactive", 0);
-
-    String sql = "SELECT CASE "
-        + "WHEN projectstatus IN ('Registered', "
-        + "'Concept Note Preparation', 'Technical Screening') "
-        + "THEN 'Planning' "
-        + "WHEN projectstatus IN ('Submitted to Funder', "
-        + "'Funding Approved') THEN 'Funding' "
-        + "WHEN projectstatus IN ('Tendering', "
-        + "'Contractor Selected') THEN 'Tendering' "
-        + "WHEN projectstatus IN ('Implementation', "
-        + "'Ready for Handover') THEN 'Execution' "
-        + "WHEN projectstatus = 'Closed' THEN 'Closed' "
-        + "ELSE 'Inactive' END AS category, "
-        + "COUNT(*) AS total "
-        + "FROM public.project GROUP BY 1";
-
-    try (Connection conn = DatabaseConnection.getConnection();
-         PreparedStatement stmt = conn.prepareStatement(sql);
-         ResultSet rs = stmt.executeQuery()) {
-
-        while (rs.next()) {
-            counts.put(
-                rs.getString("category"),
-                rs.getInt("total")
-            );
-        }
+        return getCount(
+                "SELECT COUNT(p) FROM Project p "
+                + "WHERE p.status = 'Closed'"
+        );
     }
 
-    return counts;
-}
-public double getFundingPercentage(String currency)
-        throws SQLException {
+    // Pending Tenders
+    public int getPendingTenders() throws SQLException {
 
-    String sql = "SELECT "
-        + "SUM(disbursedamount) * 100.0 / "
-        + "NULLIF(SUM(committedamount), 0) "
-        + "AS percentage "
-        + "FROM public.funding "
-        + "WHERE fundingstatus = 'Approved' "
-        + "AND currency = ?";
+        return getCount(
+                "SELECT COUNT(t) FROM Tender t "
+                + "WHERE t.tenderStatus IN "
+                + "('Preparation', 'Published', "
+                + "'Under Evaluation')"
+        );
+    }
 
-    try (Connection conn = DatabaseConnection.getConnection();
-         PreparedStatement stmt = conn.prepareStatement(sql)) {
+    // General Count Method
+    private int getCount(String jpql)
+            throws SQLException {
 
-        stmt.setString(1, currency);
+        EntityManager em = null;
 
-        try (ResultSet rs = stmt.executeQuery()) {
+        try {
 
-            if (rs.next()) {
-                double percentage = rs.getDouble("percentage");
+            em = JPAUtil.getEntityManager();
 
-                if (!rs.wasNull()) {
-                    return percentage;
-                }
+            Long count = em.createQuery(
+                    jpql, Long.class
+            ).getSingleResult();
+
+            return count.intValue();
+
+        } catch (PersistenceException e) {
+
+            throw new SQLException(
+                    "Unable to retrieve count.", e);
+
+        } finally {
+
+            if (em != null && em.isOpen()) {
+                em.close();
             }
         }
     }
 
-    return Double.NaN;
-}
-public List<ProjectSummary> getRecentProjects()
-        throws SQLException {
+    // Project Status Chart
+    public Map<String, Integer> getProjectStatusCounts()
+            throws SQLException {
 
-    List<ProjectSummary> projects = new ArrayList<>();
+        Map<String, Integer> counts =
+                new LinkedHashMap<>();
 
-    String sql = "SELECT projectid, projectreferencenumber, "
-            + "projectname, area, "
-            + "COALESCE(adjustedbudget, initialestimatedbudget) AS budget, "
-            + "budgetcurrency, projectstatus "
-            + "FROM public.project "
-            + "ORDER BY projectid DESC LIMIT 5";
+        counts.put("Planning", 0);
+        counts.put("Funding", 0);
+        counts.put("Tendering", 0);
+        counts.put("Execution", 0);
+        counts.put("Closed", 0);
+        counts.put("Inactive", 0);
 
-    try (Connection conn = DatabaseConnection.getConnection();
-         PreparedStatement stmt = conn.prepareStatement(sql);
-         ResultSet rs = stmt.executeQuery()) {
+        EntityManager em = null;
 
-        while (rs.next()) {
+        try {
 
-            BigDecimal amount = rs.getBigDecimal("budget");
-            String currency = rs.getString("budgetcurrency");
+            em = JPAUtil.getEntityManager();
 
-            String budget = amount == null ? "N/A"
-                    : String.format("%,.2f", amount)
-                    + (currency == null ? "" : " " + currency);
+            List<Object[]> results = em.createQuery(
+                    "SELECT p.status, COUNT(p) "
+                    + "FROM Project p "
+                    + "GROUP BY p.status",
+                    Object[].class
+            ).getResultList();
 
-            ProjectSummary project = new ProjectSummary(
-                    rs.getInt("projectid"),
-                    rs.getString("projectreferencenumber"),
-                    rs.getString("projectname"),
-                    rs.getString("area"),
-                    budget,
-                    rs.getString("projectstatus")
-            );
+            for (Object[] row : results) {
 
-            projects.add(project);
+                String status = (String) row[0];
+                int total = ((Number) row[1]).intValue();
+
+                String category;
+
+                switch (status) {
+
+                    case "Registered":
+                    case "Concept Note Preparation":
+                    case "Technical Screening":
+                        category = "Planning";
+                        break;
+
+                    case "Submitted to Funder":
+                    case "Funding Approved":
+                        category = "Funding";
+                        break;
+
+                    case "Tendering":
+                    case "Contractor Selected":
+                        category = "Tendering";
+                        break;
+
+                    case "Implementation":
+                    case "Ready for Handover":
+                        category = "Execution";
+                        break;
+
+                    case "Closed":
+                        category = "Closed";
+                        break;
+
+                    default:
+                        category = "Inactive";
+                        break;
+                }
+
+                counts.put(
+                        category,
+                        counts.get(category) + total
+                );
+            }
+
+            return counts;
+
+        } catch (PersistenceException e) {
+
+            throw new SQLException(
+                    "Unable to load project status counts.", e);
+
+        } finally {
+
+            if (em != null && em.isOpen()) {
+                em.close();
+            }
         }
     }
 
-    return projects;
-}
-public int getOverdueProjects() throws SQLException {
+    // Funding Disbursement Percentage
+    public double getFundingPercentage(String currency)
+            throws SQLException {
 
-    String sql = "SELECT COUNT(*) FROM public.project "
-            + "WHERE expectedcompletiondate < CURRENT_DATE "
-            + "AND projectstatus NOT IN "
-            + "('Closed', 'Cancelled', 'Rejected')";
+        EntityManager em = null;
 
-    try (Connection conn = DatabaseConnection.getConnection();
-         PreparedStatement stmt = conn.prepareStatement(sql);
-         ResultSet rs = stmt.executeQuery()) {
+        try {
 
-        if (rs.next()) {
-            return rs.getInt(1);
+            em = JPAUtil.getEntityManager();
+
+            Object[] result = em.createQuery(
+                    "SELECT SUM(f.disbursedAmount), "
+                    + "SUM(f.committedAmount) "
+                    + "FROM Funding f "
+                    + "WHERE f.fundingStatus = 'Approved' "
+                    + "AND f.currency = :currency",
+                    Object[].class
+            )
+            .setParameter("currency", currency)
+            .getSingleResult();
+
+            BigDecimal disbursed =
+                    (BigDecimal) result[0];
+
+            BigDecimal committed =
+                    (BigDecimal) result[1];
+
+            if (disbursed == null
+                    || committed == null
+                    || committed.signum() == 0) {
+
+                return Double.NaN;
+            }
+
+            return disbursed
+                    .multiply(BigDecimal.valueOf(100))
+                    .divide(
+                            committed,
+                            10,
+                            RoundingMode.HALF_UP
+                    )
+                    .doubleValue();
+
+        } catch (PersistenceException e) {
+
+            throw new SQLException(
+                    "Unable to calculate funding percentage.", e);
+
+        } finally {
+
+            if (em != null && em.isOpen()) {
+                em.close();
+            }
         }
     }
 
-    return 0;
-}
-public int getUpcomingTenderDeadlines() throws SQLException {
+    // Recent Projects
+    public List<ProjectSummary> getRecentProjects()
+            throws SQLException {
 
-    String sql = "SELECT COUNT(*) FROM public.tender "
-            + "WHERE tenderstatus = 'Published' "
-            + "AND submissiondeadline BETWEEN CURRENT_DATE "
-            + "AND CURRENT_DATE + 7";
+        List<ProjectSummary> projects =
+                new ArrayList<>();
 
-    try (Connection conn = DatabaseConnection.getConnection();
-         PreparedStatement stmt = conn.prepareStatement(sql);
-         ResultSet rs = stmt.executeQuery()) {
+        EntityManager em = null;
 
-        if (rs.next()) {
-            return rs.getInt(1);
+        try {
+
+            em = JPAUtil.getEntityManager();
+
+            List<Project> results = em.createNamedQuery(
+                    "Project.findAll", Project.class
+            )
+            .setMaxResults(5)
+            .getResultList();
+
+            for (Project project : results) {
+
+                BigDecimal amount =
+                        project.getEffectiveBudget();
+
+                String currency =
+                        project.getBudgetCurrency();
+
+                String budget = amount == null
+                        ? "N/A"
+                        : String.format(
+                                Locale.US,
+                                "%,.2f",
+                                amount
+                        )
+                        + (currency == null
+                                ? ""
+                                : " " + currency);
+
+                ProjectSummary summary =
+                        new ProjectSummary(
+                                project.getProjectId(),
+                                project.getReference(),
+                                project.getProjectName(),
+                                project.getArea(),
+                                budget,
+                                project.getStatus()
+                        );
+
+                projects.add(summary);
+            }
+
+            return projects;
+
+        } catch (PersistenceException e) {
+
+            throw new SQLException(
+                    "Unable to load recent projects.", e);
+
+        } finally {
+
+            if (em != null && em.isOpen()) {
+                em.close();
+            }
         }
     }
 
-    return 0;
-}
-public int getFundingGaps() throws SQLException {
+    // Overdue Projects
+    public int getOverdueProjects()
+            throws SQLException {
 
-    String sql = "SELECT COUNT(*) "
-            + "FROM public.project p "
-            + "JOIN public.funding f "
-            + "ON p.projectid = f.projectid "
-            + "WHERE f.fundingstatus = 'Approved' "
-            + "AND p.budgetcurrency = f.currency "
-            + "AND COALESCE(p.adjustedbudget, "
-            + "p.initialestimatedbudget) > f.fundingamount "
-            + "AND p.projectstatus NOT IN "
-            + "('Closed', 'Cancelled', 'Rejected')";
+        return getCount(
+                "SELECT COUNT(p) FROM Project p "
+                + "WHERE p.expectedCompletionDate "
+                + "< CURRENT_DATE "
+                + "AND p.status NOT IN "
+                + "('Closed', 'Cancelled', 'Rejected')"
+        );
+    }
 
-    try (Connection conn = DatabaseConnection.getConnection();
-         PreparedStatement stmt = conn.prepareStatement(sql);
-         ResultSet rs = stmt.executeQuery()) {
+    // Upcoming Tender Deadlines
+    public int getUpcomingTenderDeadlines()
+            throws SQLException {
 
-        if (rs.next()) {
-            return rs.getInt(1);
+        EntityManager em = null;
+
+        try {
+
+            em = JPAUtil.getEntityManager();
+
+            LocalDate today = LocalDate.now();
+
+            Long count = em.createQuery(
+                    "SELECT COUNT(t) FROM Tender t "
+                    + "WHERE t.tenderStatus = 'Published' "
+                    + "AND t.submissionDeadline "
+                    + "BETWEEN :startDate AND :endDate",
+                    Long.class
+            )
+            .setParameter("startDate", today)
+            .setParameter("endDate", today.plusDays(7))
+            .getSingleResult();
+
+            return count.intValue();
+
+        } catch (PersistenceException e) {
+
+            throw new SQLException(
+                    "Unable to load upcoming deadlines.", e);
+
+        } finally {
+
+            if (em != null && em.isOpen()) {
+                em.close();
+            }
         }
     }
 
-    return 0;
-}
+    // Funding Gaps
+    public int getFundingGaps()
+            throws SQLException {
+
+        return getCount(
+                "SELECT COUNT(f) FROM Funding f "
+                + "WHERE f.fundingStatus = 'Approved' "
+                + "AND f.project.budgetCurrency = f.currency "
+                + "AND COALESCE(f.project.adjustedBudget, "
+                + "f.project.initialEstimatedBudget) "
+                + "> f.fundingAmount "
+                + "AND f.project.status NOT IN "
+                + "('Closed', 'Cancelled', 'Rejected')"
+        );
+    }
 }

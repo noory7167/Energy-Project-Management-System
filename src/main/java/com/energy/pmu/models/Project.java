@@ -1,27 +1,84 @@
-
 package com.energy.pmu.models;
 
+import javax.persistence.*;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
+@Entity
+@Table(name = "project", schema = "public")
+
+@NamedQueries({
+    @NamedQuery(
+        name = "Project.findAll",
+        query = "SELECT p FROM Project p ORDER BY p.projectId DESC"
+    ),
+
+    @NamedQuery(
+        name = "Project.findTypes",
+        query = "SELECT DISTINCT p.projectType FROM Project p "
+              + "WHERE p.projectType IS NOT NULL "
+              + "AND TRIM(p.projectType) <> '' "
+              + "ORDER BY p.projectType"
+    ),
+
+    @NamedQuery(
+        name = "Project.findAreas",
+        query = "SELECT DISTINCT p.area FROM Project p "
+              + "WHERE p.area IS NOT NULL "
+              + "AND TRIM(p.area) <> '' "
+              + "ORDER BY p.area"
+    )
+})
+
 public class Project {
 
-    private final int projectId;
-    private final String reference;
-    private final String projectName;
-    private final String projectType;
-    private final String area;
-    private final String description;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "projectid")
+    private int projectId;
 
-    private final LocalDate startDate;
-    private final LocalDate expectedCompletionDate;
-    private final LocalDate actualCompletionDate;
+    @Column(name = "projectreferencenumber", length = 50)
+    private String reference;
 
-    private final BigDecimal initialEstimatedBudget;
-    private final BigDecimal adjustedBudget;
+    @Column(name = "projectname", nullable = false, length = 200)
+    private String projectName;
 
-    private final String budgetCurrency;
-    private final String status;
+    @Column(name = "projecttype", length = 100)
+    private String projectType;
+
+    @Column(name = "area", length = 150)
+    private String area;
+
+    @Column(name = "description", columnDefinition = "TEXT")
+    private String description;
+
+    @Column(name = "startdate")
+    private LocalDate startDate;
+
+    @Column(name = "expectedcompletiondate")
+    private LocalDate expectedCompletionDate;
+
+    @Column(name = "actualcompletiondate")
+    private LocalDate actualCompletionDate;
+
+    @Column(name = "initialestimatedbudget",
+            precision = 15, scale = 2)
+    private BigDecimal initialEstimatedBudget;
+
+    @Column(name = "adjustedbudget",
+            precision = 15, scale = 2)
+    private BigDecimal adjustedBudget;
+
+    @Column(name = "budgetcurrency", length = 10)
+    private String budgetCurrency;
+
+    @Column(name = "projectstatus",
+            nullable = false, length = 50)
+    private String status;
+
+    // Required by JPA
+    public Project() {
+    }
 
     public Project(
             int projectId,
@@ -108,6 +165,7 @@ public class Project {
         return status;
     }
 
+    @Transient
     public BigDecimal getEffectiveBudget() {
 
         if (adjustedBudget != null) {

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<persistence xmlns="http://xmlns.jcp.org/xml/ns/persistence"
+             version="2.2">
+
+    <persistence-unit name="EnergyPMU"
+                      transaction-type="RESOURCE_LOCAL">
+
+        <provider>
+            org.hibernate.jpa.HibernatePersistenceProvider
+        </provider>
+
+      <class>com.energy.pmu.models.Project</class>
+<class>com.energy.pmu.models.Organization</class>
+<class>com.energy.pmu.models.Funding</class>
+<class>com.energy.pmu.models.ConceptNote</class>
+<class>com.energy.pmu.models.Tender</class>
+<class>com.energy.pmu.models.TenderOffer</class>
+<class>com.energy.pmu.models.AppUser</class>
+<class>com.energy.pmu.models.ProjectActivity</class>
+<class>com.energy.pmu.models.ProjectBeneficiary</class>
+
+        <exclude-unlisted-classes>true</exclude-unlisted-classes>
+
+        <properties>
+
+            <property name="javax.persistence.jdbc.driver"
+                      value="org.postgresql.Driver"/>
+
+            <property name="javax.persistence.jdbc.url"
+                      value="jdbc:postgresql://localhost:5432/energy_pmu_db"/>
+
+            <property name="javax.persistence.jdbc.user"
+                      value="postgres"/>
+
+            <property name="hibernate.default_schema"
+                      value="public"/>
+
+            <property name="hibernate.hbm2ddl.auto"
+                      value="none"/>
+
+            <property name="hibernate.show_sql"
+                      value="true"/>
+
+            <property name="hibernate.format_sql"
+                      value="true"/>
+
+        </properties>
+
+    </persistence-unit>
+
+</persistence>
