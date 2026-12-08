@@ -1235,3 +1235,311 @@
 .kpi-icon .ikonli-font-icon, .alert-row .ikonli-font-icon { -fx-icon-size: 19px; }
 .nav-button .ikonli-font-icon { -fx-icon-size: 17px; }
 .primary-button .ikonli-font-icon, .secondary-button .ikonli-font-icon { -fx-icon-size: 14px; }
+
+/* =========================================
+   PROJECT WORKSPACE
+   ========================================= */
+
+/* Workspace Cards */
+
+.workspace-card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 12px;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 12px;
+    -fx-border-width: 1px;
+    -fx-padding: 16px;
+}
+
+/* Project Header */
+
+.workspace-reference {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #168B70;
+}
+
+.workspace-title {
+    -fx-font-size: 23px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #142D49;
+}
+
+.workspace-subtitle {
+    -fx-font-size: 12px;
+    -fx-text-fill: #64748B;
+}
+
+.workspace-status {
+    -fx-background-color: #E2E8F0;
+    -fx-background-radius: 20px;
+    -fx-padding: 5px 12px;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #475569;
+}
+
+/* Lifecycle Indicator */
+
+.lifecycle-step {
+    -fx-min-width: 30px;
+    -fx-min-height: 30px;
+    -fx-pref-width: 30px;
+    -fx-pref-height: 30px;
+    -fx-max-width: 30px;
+    -fx-max-height: 30px;
+    -fx-background-color: #E2E8F0;
+    -fx-background-radius: 50%;
+    -fx-alignment: CENTER;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #64748B;
+}
+
+.lifecycle-step-active {
+    -fx-background-color: #168B70;
+    -fx-text-fill: #FFFFFF;
+}
+
+.lifecycle-step-completed {
+    -fx-background-color: #DDF3EA;
+    -fx-text-fill: #168B70;
+}
+
+.lifecycle-label {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #64748B;
+}
+
+.lifecycle-line {
+    -fx-background-color: #DCE4EC;
+    -fx-min-height: 2px;
+    -fx-pref-height: 2px;
+    -fx-max-height: 2px;
+    -fx-min-width: 10px;
+    -fx-background-radius: 2px;
+    -fx-translate-y: -10px;
+}
+
+.lifecycle-line-completed {
+    -fx-background-color: #168B70;
+}
+
+/* Financial Statistics Cards */
+
+.workspace-stat-card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 12px;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 12px;
+    -fx-padding: 14px;
+    -fx-min-height: 105px;
+    -fx-min-width: 0;
+}
+
+.workspace-stat-label {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #64748B;
+}
+
+.workspace-stat-value {
+    -fx-font-size: 21px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #142D49;
+}
+
+/* Workspace Tabs */
+
+.workspace-tabs {
+    -fx-background-color: transparent;
+    -fx-tab-min-height: 34px;
+    -fx-tab-max-height: 34px;
+}
+
+.workspace-tabs .tab-header-area {
+    -fx-padding: 0;
+}
+
+.workspace-tabs .tab-header-background {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 10px 10px 0 0;
+}
+
+.workspace-tabs .tab {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 5px 14px;
+    -fx-border-color: transparent;
+    -fx-border-width: 0 0 3px 0;
+    -fx-cursor: hand;
+}
+
+.workspace-tabs .tab .tab-label {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #64748B;
+}
+
+.workspace-tabs .tab:selected {
+    -fx-border-color: #168B70;
+}
+
+.workspace-tabs .tab:selected .tab-label {
+    -fx-text-fill: #168B70;
+}
+
+.workspace-tabs .tab:hover .tab-label {
+    -fx-text-fill: #168B70;
+}
+
+.workspace-tabs .tab:selected .focus-indicator {
+    -fx-border-color: transparent;
+}
+
+.workspace-tab-content {
+    -fx-background-color: #F4F7FA;
+    -fx-padding: 14px 0 0 0;
+}
+
+/* Project Information Fields */
+
+.workspace-field-label {
+    -fx-font-size: 12px;
+    -fx-text-fill: #64748B;
+}
+
+.workspace-field-value {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #142D49;
+}
+
+.workspace-description {
+    -fx-font-size: 13px;
+    -fx-text-fill: #334155;
+    -fx-background-color: #F8FAFC;
+    -fx-background-radius: 8px;
+    -fx-padding: 12px;
+    -fx-line-spacing: 4px;
+}
+
+/* Funding Progress Bar */
+
+.workspace-progress {
+    -fx-pref-height: 9px;
+    -fx-min-height: 9px;
+    -fx-max-height: 9px;
+}
+
+.workspace-progress > .track {
+    -fx-background-color: #E2E8F0;
+    -fx-background-radius: 10px;
+    -fx-background-insets: 0;
+}
+
+.workspace-progress > .bar {
+    -fx-background-color: #168B70;
+    -fx-background-radius: 10px;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+/* Warning Messages */
+
+.workspace-warning {
+    -fx-background-color: #FFF8E8;
+    -fx-background-radius: 8px;
+    -fx-border-color: #FDE3A7;
+    -fx-border-radius: 8px;
+    -fx-padding: 10px 12px;
+}
+
+.workspace-warning .label {
+    -fx-text-fill: #92400E;
+    -fx-font-size: 12px;
+}
+
+/* Project Status Colors */
+
+.workspace-status-neutral {
+    -fx-background-color: #F1F5F9;
+    -fx-text-fill: #475569;
+}
+
+.workspace-status-blue {
+    -fx-background-color: #E8F0FE;
+    -fx-text-fill: #2563EB;
+}
+
+.workspace-status-green {
+    -fx-background-color: #DDF3EA;
+    -fx-text-fill: #168B70;
+}
+
+.workspace-status-gold {
+    -fx-background-color: #FFF4D6;
+    -fx-text-fill: #A16207;
+}
+
+.workspace-status-cyan {
+    -fx-background-color: #E0F2FE;
+    -fx-text-fill: #0369A1;
+}
+
+.workspace-status-red {
+    -fx-background-color: #FEE2E2;
+    -fx-text-fill: #DC2626;
+}
+/* Compact Project Workspace */
+
+.workspace-card {
+    -fx-padding: 12px;
+    -fx-spacing: 9px;
+}
+
+.workspace-title {
+    -fx-font-size: 20px;
+}
+
+.workspace-stat-card {
+    -fx-padding: 12px;
+    -fx-min-height: 85px;
+    -fx-spacing: 6px;
+}
+
+.workspace-stat-value {
+    -fx-font-size: 18px;
+}
+
+.workspace-stat-label {
+    -fx-font-size: 11px;
+}
+
+.lifecycle-step {
+    -fx-min-width: 26px;
+    -fx-min-height: 26px;
+    -fx-pref-width: 26px;
+    -fx-pref-height: 26px;
+    -fx-max-width: 26px;
+    -fx-max-height: 26px;
+    -fx-font-size: 11px;
+}
+
+.lifecycle-label {
+    -fx-font-size: 10px;
+}
+
+.lifecycle-line {
+    -fx-translate-y: -9px;
+}
+
+.workspace-tab-content {
+    -fx-spacing: 12px;
+    -fx-padding: 10px 0 0 0;
+}
+
+.workspace-description {
+    -fx-padding: 10px;
+}

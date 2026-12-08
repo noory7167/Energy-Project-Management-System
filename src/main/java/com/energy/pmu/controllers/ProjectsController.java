@@ -20,6 +20,11 @@ import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
 import java.util.Objects;
 import java.util.Locale;
+import javafx.scene.control.TableCell;
+import javafx.scene.control.Button;
+import javafx.scene.control.Tooltip;
+import org.kordamp.ikonli.feather.Feather;
+import org.kordamp.ikonli.javafx.FontIcon;
 
 public class ProjectsController {
 
@@ -67,6 +72,7 @@ private void initialize() {
 
     setupIcons();
     setupTable();
+    setupActionsColumn();
     loadStatistics();
     loadProjects();
     setupFilters();
@@ -417,4 +423,70 @@ boolean matchesStatus =
 
     applyFilters();
 }
+    
+private void setupActionsColumn() {
+
+    colActions.setCellFactory(column ->
+
+        new TableCell<ProjectSummary, Void>() {
+
+            private final Button btnView = new Button();
+
+            {
+                FontIcon icon = new FontIcon(Feather.EYE);
+
+                icon.setIconSize(16);
+
+                icon.setIconColor(
+                        javafx.scene.paint.Color.web("#168B70")
+                );
+
+                btnView.setGraphic(icon);
+
+                btnView.getStyleClass().add(
+                        "project-action-button"
+                );
+
+                btnView.setTooltip(
+                        new Tooltip("View Project")
+                );
+
+                btnView.setOnAction(event -> {
+
+                    ProjectSummary project =
+                            getTableRow().getItem();
+
+                    if (project != null) {
+
+                        MainLayoutController.getInstance()
+                                .openProjectWorkspace(
+                                        project.getProjectId()
+                                );
+                    }
+                });
+            }
+
+            @Override
+            protected void updateItem(
+                    Void item, boolean empty) {
+
+                super.updateItem(item, empty);
+
+                if (empty) {
+
+                    setGraphic(null);
+
+                } else {
+
+                    setGraphic(btnView);
+
+                    setAlignment(
+                            javafx.geometry.Pos.CENTER
+                    );
+                }
+            }
+        }
+    );
+}
+
 }

@@ -12,6 +12,8 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import com.energy.pmu.models.Project;
+import com.energy.pmu.models.FundingSummary;
 
 public class ProjectDAO {
 
@@ -153,5 +155,144 @@ public List<String> getProjectAreas() throws SQLException {
     }
 
     return areas;
+}
+
+public Project getProjectById(int projectId) throws SQLException {
+
+    String sql = "SELECT projectid, projectreferencenumber, "
+            + "projectname, projecttype, area, description, "
+            + "startdate, expectedcompletiondate, "
+            + "actualcompletiondate, initialestimatedbudget, "
+            + "adjustedbudget, budgetcurrency, projectstatus "
+            + "FROM public.project WHERE projectid = ?";
+
+    try (Connection conn = DatabaseConnection.getConnection();
+         PreparedStatement ps = conn.prepareStatement(sql)) {
+
+        ps.setInt(1, projectId);
+
+        try (ResultSet rs = ps.executeQuery()) {
+
+            if (rs.next()) {
+
+                return new Project(
+                        rs.getInt("projectid"),
+                        rs.getString("projectreferencenumber"),
+                        rs.getString("projectname"),
+                        rs.getString("projecttype"),
+                        rs.getString("area"),
+                        rs.getString("description"),
+                        rs.getObject("startdate", LocalDate.class),
+                        rs.getObject("expectedcompletiondate", LocalDate.class),
+                        rs.getObject("actualcompletiondate", LocalDate.class),
+                        rs.getBigDecimal("initialestimatedbudget"),
+                        rs.getBigDecimal("adjustedbudget"),
+                        rs.getString("budgetcurrency"),
+                        rs.getString("projectstatus")
+                );
+            }
+        }
+    }
+
+    return null;
+}
+
+public FundingSummary getProjectFunding(int projectId)
+        throws SQLException {
+
+    String sql = "SELECT fundingamount, disbursedamount, "
+            + "currency, fundingstatus "
+            + "FROM public.funding "
+            + "WHERE projectid = ?";
+
+    try (Connection conn = DatabaseConnection.getConnection();
+         PreparedStatement ps = conn.prepareStatement(sql)) {
+
+        ps.setInt(1, projectId);
+
+        try (ResultSet rs = ps.executeQuery()) {
+
+            if (rs.next()) {
+
+                return new FundingSummary(
+                        rs.getBigDecimal("fundingamount"),
+                        rs.getBigDecimal("disbursedamount"),
+                        rs.getString("currency"),
+                        rs.getString("fundingstatus")
+                );
+            }
+        }
+    }
+
+    return null;
+}
+
+public boolean updateProject(Project project)
+        throws SQLException {
+
+    String sql = "UPDATE public.project SET "
+            + "projectreferencenumber = ?, "
+            + "projectname = ?, "
+            + "projecttype = ?, "
+            + "area = ?, "
+            + "description = ?, "
+            + "startdate = ?, "
+            + "expectedcompletiondate = ?, "
+            + "actualcompletiondate = ?, "
+            + "initialestimatedbudget = ?, "
+            + "adjustedbudget = ?, "
+            + "budgetcurrency = ?, "
+            + "projectstatus = ? "
+            + "WHERE projectid = ?";
+
+    try (Connection conn = DatabaseConnection.getConnection();
+         PreparedStatement ps = conn.prepareStatement(sql)) {
+
+        ps.setString(1, project.getReference());
+
+        ps.setString(2, project.getProjectName());
+
+        ps.setString(3, project.getProjectType());
+
+        ps.setString(4, project.getArea());
+
+        ps.setString(5, project.getDescription());
+
+        ps.setObject(6, project.getStartDate());
+
+        ps.setObject(7, project.getExpectedCompletionDate());
+
+        ps.setObject(8, project.getActualCompletionDate());
+
+        ps.setBigDecimal(9, project.getInitialEstimatedBudget());
+
+        ps.setBigDecimal(10, project.getAdjustedBudget());
+
+        ps.setString(11, project.getBudgetCurrency());
+
+        ps.setString(12, project.getStatus());
+
+        ps.setInt(13, project.getProjectId());
+
+        return ps.executeUpdate() == 1;
+    }
+}
+public boolean hasConceptNote(int projectId)
+        throws SQLException {
+
+    String sql = "SELECT EXISTS ("
+            + "SELECT 1 FROM public.conceptnote "
+            + "WHERE projectid = ?)";
+
+    try (Connection conn = DatabaseConnection.getConnection();
+         PreparedStatement ps = conn.prepareStatement(sql)) {
+
+        ps.setInt(1, projectId);
+
+        try (ResultSet rs = ps.executeQuery()) {
+
+            return rs.next() && rs.getBoolean(1);
+        }
+    }
 }
 }

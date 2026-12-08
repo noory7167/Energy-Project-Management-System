@@ -247,6 +247,47 @@ public boolean canLeaveCurrentPage() {
         return controller.confirmLeavePage();
     }
 
+    if (currentController instanceof EditProjectController) {
+
+        EditProjectController controller =
+                (EditProjectController) currentController;
+
+        return controller.confirmLeavePage();
+    }
+
     return true;
+}
+
+public void openProjectWorkspace(int projectId) {
+
+    loadPage(
+            "ProjectWorkspace",
+            "Project Workspace",
+            "View and manage project details",
+            btnProjects
+    );
+
+    if (currentController instanceof ProjectWorkspaceController) {
+
+        ProjectWorkspaceController controller =
+                (ProjectWorkspaceController) currentController;
+
+        controller.loadProject(projectId);
+    }
+}
+public void openEditProject(int projectId) {
+
+    loadPage(
+            "EditProject",
+            "Edit Project",
+            "Update project information",
+            btnProjects
+    );
+
+    if (currentController instanceof EditProjectController) {
+
+        ((EditProjectController) currentController)
+                .loadProject(projectId);
+    }
 }
 }

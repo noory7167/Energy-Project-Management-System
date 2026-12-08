@@ -355,85 +355,108 @@ private boolean validateBasicInformation() {
 
 
     
+
 private boolean validateBudgetAndTimeline() {
 
     boolean valid = true;
 
-    try {
+    String budgetText = txtInitialBudget.getText().trim();
 
-        BigDecimal budget = new BigDecimal(
-                txtInitialBudget.getText().trim()
-        );
+    errBudget.setText("");
+    errCurrency.setText("");
+    errStartDate.setText("");
+    errExpectedDate.setText("");
 
-        BigDecimal maxBudget =
-                new BigDecimal("9999999999999.99");
+    // Budget validation
 
-        if (budget.compareTo(BigDecimal.ZERO) <= 0) {
+    if (!budgetText.isEmpty()) {
 
-            showError(txtInitialBudget, errBudget,
-                    "Budget must be greater than zero.");
+        try {
 
-            valid = false;
+            BigDecimal budget = new BigDecimal(budgetText);
 
-        } else if (budget.compareTo(maxBudget) > 0) {
+            BigDecimal maxBudget =
+                    new BigDecimal("9999999999999.99");
 
-            showError(txtInitialBudget, errBudget,
-                    "Budget exceeds the maximum allowed amount.");
+            if (budget.compareTo(BigDecimal.ZERO) < 0) {
 
-            valid = false;
+                errBudget.setText(
+                        "Budget cannot be negative."
+                );
 
-        } else if (budget.stripTrailingZeros().scale() > 2) {
+                valid = false;
 
-            showError(txtInitialBudget, errBudget,
-                    "Maximum two decimal places allowed.");
+            } else if (budget.compareTo(maxBudget) > 0) {
+
+                errBudget.setText(
+                        "Budget exceeds the allowed limit."
+                );
+
+                valid = false;
+
+            } else if (budget.stripTrailingZeros().scale() > 2) {
+
+                errBudget.setText(
+                        "Maximum two decimal places allowed."
+                );
+
+                valid = false;
+            }
+
+        } catch (NumberFormatException e) {
+
+            errBudget.setText(
+                    "Enter a valid budget amount."
+            );
 
             valid = false;
         }
 
-    } catch (NumberFormatException e) {
+        if (cmbCurrency.getValue() == null) {
 
-        showError(txtInitialBudget, errBudget,
-                "Enter a valid budget amount.");
+            errCurrency.setText(
+                    "Please select a currency."
+            );
 
-        valid = false;
+            valid = false;
+        }
     }
 
-    if (cmbCurrency.getValue() == null) {
-
-        showError(cmbCurrency, errCurrency,
-                "Please select a currency.");
-
-        valid = false;
-    }
+    // Timeline validation
 
     LocalDate start = dpStartDate.getValue();
-    LocalDate end = dpExpectedDate.getValue();
+
+    LocalDate expected = dpExpectedDate.getValue();
 
     if (start == null) {
 
-        showError(dpStartDate, errStartDate,
-                "Start date is required.");
+        errStartDate.setText(
+                "Start date is required."
+        );
 
         valid = false;
     }
 
-    if (end == null) {
+    if (expected == null) {
 
-        showError(dpExpectedDate, errExpectedDate,
-                "Completion date is required.");
+        errExpectedDate.setText(
+                "Expected completion date is required."
+        );
 
         valid = false;
 
-    } else if (start != null && end.isBefore(start)) {
+    } else if (start != null && expected.isBefore(start)) {
 
-        showError(dpExpectedDate, errExpectedDate,
-                "Completion date cannot be before start date.");
+        errExpectedDate.setText(
+                "Completion date cannot be before start date."
+        );
 
         valid = false;
     }
 
     return valid;
 }
+
 
 
     private void showError(Control field,
@@ -502,20 +525,26 @@ private boolean validateBudgetAndTimeline() {
                 description.isEmpty()
                         ? "Not provided" : description);
 
-        BigDecimal budget = new BigDecimal(
-                txtInitialBudget.getText().trim());
+        BigDecimal budget = getBudgetValue();
 
-        reviewBudget.setText(
-                String.format("%,.2f", budget)
-                        + " " + cmbCurrency.getValue());
+if (budget == null) {
 
-        reviewStartDate.setText(
-                dpStartDate.getValue().toString());
+    reviewBudget.setText("Not provided");
 
-        reviewExpectedDate.setText(
-                dpExpectedDate.getValue().toString());
+} else {
 
-        reviewDuration.setText(lblDuration.getText());
+    reviewBudget.setText(
+            String.format("%,.2f", budget)
+                    + " " + cmbCurrency.getValue());
+}
+
+reviewStartDate.setText(
+        dpStartDate.getValue().toString());
+
+reviewExpectedDate.setText(
+        dpExpectedDate.getValue().toString());
+
+reviewDuration.setText(lblDuration.getText());
     }
 
     private boolean hasUnsavedChanges() {
@@ -539,6 +568,7 @@ if (projectSaved) {
 
 }
     
+
 private void saveProject() {
 
     if (!validateBasicInformation()) {
@@ -567,12 +597,14 @@ private void saveProject() {
                 txtDescription.getText().trim(),
                 dpStartDate.getValue(),
                 dpExpectedDate.getValue(),
-                new BigDecimal(txtInitialBudget.getText().trim()),
+                getBudgetValue(),
                 cmbCurrency.getValue()
         );
 
         if (saved) {
-projectSaved = true;
+
+            projectSaved = true;
+
             Alert alert = new Alert(
                     Alert.AlertType.INFORMATION);
 
@@ -719,5 +751,15 @@ public boolean confirmLeavePage() {
 
     return alert.showAndWait().orElse(stay) == discard;
 }
+private BigDecimal getBudgetValue() {
 
+    String text = txtInitialBudget.getText().trim();
+
+    if (text.isEmpty()) {
+
+        return null;
+    }
+
+    return new BigDecimal(text);
+}
 }

@@ -153,17 +153,17 @@
                     <HBox spacing="20">
 
                         <VBox spacing="5" HBox.hgrow="ALWAYS">
-                            <Label text="Initial Estimated Budget *"
+                            <Label text="Initial Estimated Budget"
                                    styleClass="form-label"/>
                             <TextField fx:id="txtInitialBudget"
-                                       promptText="0.00"
+                                       promptText="Optional"
                                        styleClass="wizard-input"/>
                             <Label fx:id="errBudget"
                                    styleClass="field-error"/>
                         </VBox>
 
                         <VBox spacing="5" HBox.hgrow="ALWAYS">
-                            <Label text="Currency *"
+                            <Label text="Currency "
                                    styleClass="form-label"/>
                             <ComboBox fx:id="cmbCurrency"
                                       promptText="Select currency"

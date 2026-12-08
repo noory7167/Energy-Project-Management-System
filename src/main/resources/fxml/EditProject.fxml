@@ -1,0 +1,438 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.energy.pmu.controllers.EditProjectController"
+            fitToWidth="true"
+            hbarPolicy="NEVER"
+            vbarPolicy="AS_NEEDED"
+            styleClass="dashboard-scroll">
+
+    <content>
+
+        <VBox spacing="12"
+              styleClass="dashboard-content">
+
+            <padding>
+                <Insets top="20" right="20"
+                        bottom="20" left="20"/>
+            </padding>
+
+            <!-- Navigation -->
+
+            <HBox alignment="CENTER_LEFT"
+                  spacing="10">
+
+                <Button fx:id="btnBack"
+                        text="Back to Project"
+                        styleClass="secondary-button"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Label fx:id="lblEditReference"
+                       styleClass="workspace-reference"/>
+
+            </HBox>
+
+            <!-- Project Header -->
+
+            <VBox spacing="5"
+                  styleClass="workspace-card">
+
+                <Label fx:id="lblProjectTitle"
+                       wrapText="true"
+                       styleClass="workspace-title"/>
+
+                <Label text="Update project information and save your changes."
+                       wrapText="true"
+                       styleClass="workspace-subtitle"/>
+
+            </VBox>
+
+            <!-- Basic Information -->
+
+            <VBox spacing="12"
+                  styleClass="workspace-card">
+
+                <HBox alignment="CENTER_LEFT"
+                      spacing="8">
+
+                    <Label fx:id="lblBasicIcon"/>
+
+                    <Label text="Basic Information"
+                           styleClass="section-title"/>
+
+                </HBox>
+
+                <Separator/>
+
+                <GridPane hgap="16" vgap="12">
+
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="50"/>
+                        <ColumnConstraints percentWidth="50"/>
+                    </columnConstraints>
+
+                    <VBox spacing="5"
+                          GridPane.columnIndex="0"
+                          GridPane.rowIndex="0">
+
+                        <Label text="Project Reference"
+                               styleClass="form-label"/>
+
+                        <TextField fx:id="txtReference"
+                                   promptText="Enter project reference"
+                                   styleClass="wizard-input"/>
+
+                        <Label fx:id="errReference"
+                               wrapText="true"
+                               styleClass="field-error"/>
+
+                    </VBox>
+
+                    <VBox spacing="5"
+                          GridPane.columnIndex="1"
+                          GridPane.rowIndex="0">
+
+                        <Label text="Project Name *"
+                               styleClass="form-label"/>
+
+                        <TextField fx:id="txtProjectName"
+                                   promptText="Enter project name"
+                                   styleClass="wizard-input"/>
+
+                        <Label fx:id="errProjectName"
+                               wrapText="true"
+                               styleClass="field-error"/>
+
+                    </VBox>
+
+                    <VBox spacing="5"
+                          GridPane.columnIndex="0"
+                          GridPane.rowIndex="1">
+
+                        <Label text="Project Type"
+                               styleClass="form-label"/>
+
+                        <ComboBox fx:id="cmbProjectType"
+                                  editable="true"
+                                  maxWidth="Infinity"
+                                  promptText="Select or enter project type"
+                                  styleClass="wizard-input"/>
+
+                        <Label fx:id="errProjectType"
+                               wrapText="true"
+                               styleClass="field-error"/>
+
+                    </VBox>
+
+                    <VBox spacing="5"
+                          GridPane.columnIndex="1"
+                          GridPane.rowIndex="1">
+
+                        <Label text="Area"
+                               styleClass="form-label"/>
+
+                        <ComboBox fx:id="cmbArea"
+                                  editable="true"
+                                  maxWidth="Infinity"
+                                  promptText="Select or enter area"
+                                  styleClass="wizard-input"/>
+
+                        <Label fx:id="errArea"
+                               wrapText="true"
+                               styleClass="field-error"/>
+
+                    </VBox>
+
+                </GridPane>
+
+                <VBox spacing="5">
+
+                    <Label text="Project Description"
+                           styleClass="form-label"/>
+
+                    <TextArea fx:id="txtDescription"
+                              prefRowCount="3"
+                              wrapText="true"
+                              promptText="Enter project description"
+                              styleClass="wizard-textarea"/>
+
+                    <HBox alignment="CENTER_RIGHT">
+
+                        <Label fx:id="lblDescriptionCount"
+                               text="0 characters"
+                               styleClass="workspace-subtitle"/>
+
+                    </HBox>
+
+                </VBox>
+
+            </VBox>
+
+            <!-- Budget Information -->
+
+            <VBox spacing="12"
+                  styleClass="workspace-card">
+
+                <HBox alignment="CENTER_LEFT"
+                      spacing="8">
+
+                    <Label fx:id="lblBudgetIcon"/>
+
+                    <Label text="Budget Information"
+                           styleClass="section-title"/>
+
+                </HBox>
+
+                <Separator/>
+
+                <GridPane hgap="16" vgap="12">
+
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="35"/>
+                        <ColumnConstraints percentWidth="35"/>
+                        <ColumnConstraints percentWidth="30"/>
+                    </columnConstraints>
+
+                    <VBox spacing="5"
+                          GridPane.columnIndex="0"
+                          GridPane.rowIndex="0">
+
+                        <Label text="Initial Estimated Budget"
+                               styleClass="form-label"/>
+
+                        <TextField fx:id="txtInitialBudget"
+                                   promptText="0.00"
+                                   styleClass="wizard-input"/>
+
+                        <Label fx:id="errInitialBudget"
+                               wrapText="true"
+                               styleClass="field-error"/>
+
+                    </VBox>
+
+                    <VBox spacing="5"
+                          GridPane.columnIndex="1"
+                          GridPane.rowIndex="0">
+
+                        <Label text="Adjusted Budget"
+                               styleClass="form-label"/>
+
+                        <TextField fx:id="txtAdjustedBudget"
+                                   promptText="Optional"
+                                   styleClass="wizard-input"/>
+
+                        <Label fx:id="errAdjustedBudget"
+                               wrapText="true"
+                               styleClass="field-error"/>
+
+                    </VBox>
+
+                    <VBox spacing="5"
+                          GridPane.columnIndex="2"
+                          GridPane.rowIndex="0">
+
+                        <Label text="Budget Currency"
+                               styleClass="form-label"/>
+
+                        <ComboBox fx:id="cmbCurrency"
+                                  maxWidth="Infinity"
+                                  promptText="Select currency"
+                                  styleClass="wizard-input"/>
+
+                        <Label fx:id="errCurrency"
+                               wrapText="true"
+                               styleClass="field-error"/>
+
+                    </VBox>
+
+                </GridPane>
+
+                <!-- Effective Budget Preview -->
+
+                <HBox spacing="10"
+                      alignment="CENTER_LEFT"
+                      styleClass="wizard-info-box">
+
+                    <Label fx:id="lblEffectiveBudgetIcon"/>
+
+                    <VBox spacing="3">
+
+                        <Label text="Effective Budget"
+                               styleClass="form-label"/>
+
+                        <Label fx:id="lblEffectiveBudget"
+                               text="Not provided"
+                               styleClass="workspace-field-value"/>
+
+                    </VBox>
+
+                </HBox>
+
+            </VBox>
+
+            <!-- Timeline and Status -->
+
+            <VBox spacing="12"
+                  styleClass="workspace-card">
+
+                <HBox alignment="CENTER_LEFT"
+                      spacing="8">
+
+                    <Label fx:id="lblTimelineIcon"/>
+
+                    <Label text="Timeline &amp; Status"
+                           styleClass="section-title"/>
+
+                </HBox>
+
+                <Separator/>
+
+                <GridPane hgap="16" vgap="12">
+
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="50"/>
+                        <ColumnConstraints percentWidth="50"/>
+                    </columnConstraints>
+
+                    <VBox spacing="5"
+                          GridPane.columnIndex="0"
+                          GridPane.rowIndex="0">
+
+                        <Label text="Start Date"
+                               styleClass="form-label"/>
+
+                        <DatePicker fx:id="dpStartDate"
+                                    editable="false"
+                                    maxWidth="Infinity"
+                                    promptText="Select start date"
+                                    styleClass="wizard-input"/>
+
+                        <Label fx:id="errStartDate"
+                               wrapText="true"
+                               styleClass="field-error"/>
+
+                    </VBox>
+
+                    <VBox spacing="5"
+                          GridPane.columnIndex="1"
+                          GridPane.rowIndex="0">
+
+                        <Label text="Expected Completion Date"
+                               styleClass="form-label"/>
+
+                        <DatePicker fx:id="dpExpectedDate"
+                                    editable="false"
+                                    maxWidth="Infinity"
+                                    promptText="Select expected date"
+                                    styleClass="wizard-input"/>
+
+                        <Label fx:id="errExpectedDate"
+                               wrapText="true"
+                               styleClass="field-error"/>
+
+                    </VBox>
+
+                    <VBox spacing="5"
+                          GridPane.columnIndex="0"
+                          GridPane.rowIndex="1">
+
+                        <Label text="Actual Completion Date"
+                               styleClass="form-label"/>
+
+                        <HBox spacing="6"
+                              alignment="CENTER_LEFT">
+
+                            <DatePicker fx:id="dpActualDate"
+                                        editable="false"
+                                        maxWidth="Infinity"
+                                        HBox.hgrow="ALWAYS"
+                                        promptText="Optional"
+                                        styleClass="wizard-input"/>
+
+                            <Button fx:id="btnClearActualDate"
+                                    text="Clear"
+                                    styleClass="secondary-button"/>
+
+                        </HBox>
+
+                        <Label fx:id="errActualDate"
+                               wrapText="true"
+                               styleClass="field-error"/>
+
+                    </VBox>
+
+                    <VBox spacing="5"
+                          GridPane.columnIndex="1"
+                          GridPane.rowIndex="1">
+
+                        <Label text="Project Status *"
+                               styleClass="form-label"/>
+
+                        <ComboBox fx:id="cmbStatus"
+                                  maxWidth="Infinity"
+                                  promptText="Select project status"
+                                  styleClass="wizard-input"/>
+
+                        <Label fx:id="errStatus"
+                               wrapText="true"
+                               styleClass="field-error"/>
+
+                    </VBox>
+
+                </GridPane>
+
+                <!-- Duration Preview -->
+
+                <HBox spacing="10"
+                      alignment="CENTER_LEFT"
+                      styleClass="wizard-info-box">
+
+                    <Label fx:id="lblDurationIcon"/>
+
+                    <VBox spacing="3">
+
+                        <Label text="Planned Project Duration"
+                               styleClass="form-label"/>
+
+                        <Label fx:id="lblDuration"
+                               text="Not available"
+                               styleClass="workspace-field-value"/>
+
+                    </VBox>
+
+                </HBox>
+
+            </VBox>
+
+            <!-- Form Actions -->
+
+            <HBox alignment="CENTER_RIGHT"
+                  spacing="10"
+                  styleClass="workspace-card">
+
+                <Label text="* Required fields"
+                       styleClass="workspace-subtitle"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Button fx:id="btnCancel"
+                        text="Cancel"
+                        styleClass="secondary-button"/>
+
+                <Button fx:id="btnSave"
+                        text="Save Changes"
+                        styleClass="primary-button"/>
+
+            </HBox>
+
+        </VBox>
+
+    </content>
+
+</ScrollPane>
