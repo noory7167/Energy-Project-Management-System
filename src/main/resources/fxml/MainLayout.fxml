@@ -290,10 +290,12 @@
 
                         <!-- User Profile -->
 
-                        <HBox alignment="CENTER_LEFT"
-                              minWidth="-Infinity"
-                              spacing="8.0"
-                              styleClass="profile-box">
+                        <HBox fx:id="profileBox"
+                             alignment="CENTER_LEFT"
+                             minWidth="-Infinity"
+                             spacing="8.0"
+                               focusTraversable="true"
+                                styleClass="profile-box">
 
                             <children>
 

@@ -20,6 +20,15 @@ import org.kordamp.ikonli.feather.Feather;
 
 import java.io.IOException;
 import java.net.URL;
+import com.energy.pmu.App;
+import com.energy.pmu.model.User;
+import com.energy.pmu.security.UserSession;
+
+import javafx.scene.layout.HBox;
+import javafx.geometry.Side;
+import javafx.scene.input.KeyCode;
+import com.energy.pmu.services.NotificationService;
+import java.sql.SQLException;
 
 public class MainLayoutController {
 
@@ -47,32 +56,47 @@ public class MainLayoutController {
     @FXML private Label lblPageSubtitle;
 
     @FXML private TextField txtGlobalSearch;
+    @FXML private HBox profileBox;
+    @FXML private Label lblUserName;
+    @FXML private Label lblUserRole;
+
+    private ContextMenu accountMenu;  
 
     private static MainLayoutController instance;
 
     private Object currentController;
 
     private ParallelTransition pageAnimation;
+    private final NotificationService notificationService =
+        new NotificationService();
 
     @FXML
-    private void initialize() {
+private void initialize() {
 
-        instance = this;
+    instance = this;
 
-        setupIcons();
-
-        btnReports.setOnAction(
-                event -> openReports());
-
-        loadPage(
-                "Dashboard",
-                "Dashboard",
-                "Project Management Overview",
-                btnDashboard
-        );
-
-        setupGlobalSearch();
+    if (!UserSession.isLoggedIn()) {
+        throw new IllegalStateException(
+                "No authenticated user session.");
     }
+
+    setupIcons();
+
+    setupUserAccount();
+    setupNotifications();
+
+    btnReports.setOnAction(
+            event -> openReports());
+
+    loadPage(
+            "Dashboard",
+            "Dashboard",
+            "Project Management Overview",
+            btnDashboard
+    );
+
+    setupGlobalSearch();
+}
 
     // ==============================
     // ICONS
@@ -192,6 +216,7 @@ public class MainLayoutController {
             setActiveButton(activeButton);
 
             animatePage(view);
+            refreshNotificationCount();
 
             return true;
 
@@ -424,28 +449,35 @@ public class MainLayoutController {
 
     public boolean canLeaveCurrentPage() {
 
-        if (currentController
-                instanceof NewProjectController) {
+    if (currentController
+            instanceof MyProfileController) {
 
-            NewProjectController controller =
-                    (NewProjectController)
-                            currentController;
+        MyProfileController controller =
+                (MyProfileController) currentController;
 
-            return controller.confirmLeavePage();
-        }
-
-        if (currentController
-                instanceof EditProjectController) {
-
-            EditProjectController controller =
-                    (EditProjectController)
-                            currentController;
-
-            return controller.confirmLeavePage();
-        }
-
-        return true;
+        return controller.confirmLeavePage();
     }
+
+    if (currentController
+            instanceof NewProjectController) {
+
+        NewProjectController controller =
+                (NewProjectController) currentController;
+
+        return controller.confirmLeavePage();
+    }
+
+    if (currentController
+            instanceof EditProjectController) {
+
+        EditProjectController controller =
+                (EditProjectController) currentController;
+
+        return controller.confirmLeavePage();
+    }
+
+    return true;
+}
 
     // ==============================
     // ERROR HANDLING
@@ -480,9 +512,336 @@ public class MainLayoutController {
         alert.setResizable(true);
         alert.showAndWait();
     }
+    // ==============================
+// USER ACCOUNT
+// ==============================
+
+private void setupUserAccount() {
+
+    refreshUserInfo();
+
+    accountMenu = new ContextMenu();
+
+    accountMenu.getStyleClass().add(
+            "account-menu");
+
+    MenuItem profileItem =
+            new MenuItem("My Profile");
+
+    profileItem.setGraphic(
+            createAccountIcon(
+                    Feather.USER, "#168B70"));
+
+    MenuItem passwordItem =
+            new MenuItem("Change Password");
+
+    passwordItem.setGraphic(
+            createAccountIcon(
+                    Feather.LOCK, "#168B70"));
+
+    MenuItem logoutItem =
+            new MenuItem("Sign Out");
+
+    logoutItem.setGraphic(
+            createAccountIcon(
+                    Feather.LOG_OUT, "#DC2626"));
+
+    logoutItem.getStyleClass().add(
+            "account-logout");
+
+    profileItem.setOnAction(
+            event -> openMyProfile());
+
+    passwordItem.setOnAction(
+            event -> openChangePassword());
+
+    logoutItem.setOnAction(
+            event -> handleLogout());
+
+    accountMenu.getItems().addAll(
+            profileItem,
+            passwordItem,
+            new SeparatorMenuItem(),
+            logoutItem
+    );
+
+    profileBox.setOnMouseClicked(
+            event -> toggleAccountMenu());
+
+    profileBox.setOnKeyPressed(event -> {
+
+        if (event.getCode() == KeyCode.ENTER
+                || event.getCode() == KeyCode.SPACE) {
+
+            toggleAccountMenu();
+            event.consume();
+        }
+    });
+
+    accountMenu.setOnShowing(event ->
+            updateProfileArrow(true));
+
+    accountMenu.setOnHidden(event ->
+            updateProfileArrow(false));
+
+    btnProfile.setOnAction(
+            event -> openMyProfile());
+
+    btnLogout.setOnAction(
+            event -> handleLogout());
+}
+
+
+public void refreshUserInfo() {
+
+    User user = UserSession.getCurrentUser();
+
+    if (user != null) {
+
+        lblUserName.setText(
+                user.getFullName());
+
+        lblUserRole.setText(
+                user.getRole());
+    }
+}
+
+
+private FontIcon createAccountIcon(
+        Feather icon, String color) {
+
+    FontIcon fontIcon = new FontIcon(icon);
+
+    fontIcon.setIconSize(17);
+
+    fontIcon.setIconColor(
+            Color.web(color));
+
+    return fontIcon;
+}
+
+
+private void toggleAccountMenu() {
+
+    if (accountMenu.isShowing()) {
+
+        accountMenu.hide();
+
+    } else {
+
+        accountMenu.show(
+                profileBox,
+                Side.BOTTOM,
+                0,
+                8
+        );
+
+        double rightEdge = profileBox
+                .localToScreen(profileBox.getBoundsInLocal())
+                .getMaxX();
+
+        accountMenu.setX(
+                rightEdge - accountMenu.getWidth());
+    }
+}
+
+private void updateProfileArrow(
+        boolean expanded) {
+
+    FontIcon arrow = new FontIcon(
+            expanded
+            ? Feather.CHEVRON_UP
+            : Feather.CHEVRON_DOWN
+    );
+
+    arrow.setIconSize(16);
+
+    arrow.setIconColor(
+            Color.web("#64748B"));
+
+    lblProfileArrow.setGraphic(arrow);
+}
+
+
+// ==============================
+// MY PROFILE
+// ==============================
+
+private void openMyProfile() {
+
+    loadPage(
+            "MyProfile",
+            "My Profile",
+            "Manage your account information and security",
+            btnProfile
+    );
+}
+
+
+// ==============================
+// CHANGE PASSWORD
+// ==============================
+
+private void openChangePassword() {
+
+    boolean opened = navigateToPage(
+            "MyProfile",
+            "My Profile",
+            "Manage your account information and security",
+            btnProfile
+    );
+
+    if (opened
+            && currentController
+            instanceof MyProfileController) {
+
+        MyProfileController controller =
+                (MyProfileController) currentController;
+
+        controller.showPasswordForm();
+    }
+}
+
+
+// ==============================
+// LOGOUT
+// ==============================
+
+private void handleLogout() {
+
+    Alert alert =
+            new Alert(Alert.AlertType.CONFIRMATION);
+
+    alert.setTitle("Sign Out");
+
+    alert.setHeaderText(
+            "Sign out of your account?");
+
+    alert.setContentText(
+            "You will return to the login screen.");
+
+    ButtonType signOut = new ButtonType(
+            "Sign Out",
+            ButtonBar.ButtonData.OK_DONE
+    );
+
+    alert.getButtonTypes().setAll(
+            signOut,
+            ButtonType.CANCEL
+    );
+
+    if (alert.showAndWait()
+            .orElse(ButtonType.CANCEL) != signOut) {
+
+        return;
+    }
+
+    if (!canLeaveCurrentPage()) {
+        return;
+    }
+
+    try {
+
+        accountMenu.hide();
+
+        App.setRoot("login");
+
+        UserSession.logout();
+
+        if (pageAnimation != null) {
+            pageAnimation.stop();
+        }
+
+        currentController = null;
+        instance = null;
+
+    } catch (IOException e) {
+
+        showNavigationError(e);
+    }
+}
 
     public static MainLayoutController getInstance() {
 
         return instance;
     }
+    
+private void setupNotifications() {
+
+    btnNotifications.setOnAction(
+            e -> openNotifications());
+
+    btnTopNotifications.setOnAction(
+            e -> openNotifications());
+
+    refreshNotificationCount();
+}
+
+private void openNotifications() {
+
+    loadPage(
+            "Notifications",
+            "Notifications",
+            "Stay updated with important alerts",
+            btnNotifications
+    );
+}
+
+public void refreshNotificationCount() {
+
+    FontIcon bellIcon = new FontIcon(Feather.BELL);
+
+    bellIcon.setIconSize(21);
+
+    bellIcon.setIconColor(
+            Color.web("#142D49"));
+
+    StackPane graphic = new StackPane(bellIcon);
+
+    graphic.setMinSize(30, 30);
+
+    graphic.setPrefSize(30, 30);
+
+    try {
+
+        long count =
+                notificationService.getUnreadCount();
+
+        if (count > 0) {
+
+            Label badge = new Label(
+                    count > 99
+                    ? "99+"
+                    : String.valueOf(count));
+
+            badge.getStyleClass().add(
+                    "notification-badge");
+
+            StackPane.setAlignment(
+                    badge, Pos.TOP_RIGHT);
+
+            badge.setTranslateX(6);
+
+            badge.setTranslateY(-5);
+
+            graphic.getChildren().add(badge);
+        }
+
+        btnTopNotifications.setTooltip(
+                new Tooltip(
+                        count + " unread notifications"));
+
+    } catch (SQLException e) {
+
+        btnTopNotifications.setTooltip(
+                new Tooltip(
+                        "Unable to load notifications"));
+
+        e.printStackTrace();
+    }
+
+    btnTopNotifications.setGraphic(graphic);
+}
+
+    
 }
