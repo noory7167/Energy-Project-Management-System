@@ -2237,3 +2237,373 @@
 .report-builder-tabs .tab:selected .focus-indicator {
     -fx-border-color: transparent;
 }
+
+/* Partner Directory */
+.org-directory { -fx-background-color: #F4F7FA; }
+.org-role-filter { -fx-background-color: white; -fx-border-color: #DCE4EC; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 15 8; -fx-text-fill: #142D49; -fx-font-weight: bold; -fx-cursor: hand; }
+.org-role-filter:selected { -fx-background-color: #DCEFE9; -fx-border-color: #168B70; -fx-text-fill: #11745E; }
+.org-partner-card { -fx-background-color: white; -fx-background-radius: 10; -fx-border-color: #E2E8F0; -fx-border-radius: 10; -fx-padding: 14; }
+.org-partner-card:hover { -fx-border-color: #168B70; }
+.org-name { -fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #142D49; }
+
+/* =========================================
+   ORGANIZATIONS - PARTNER DIRECTORY
+   ========================================= */
+
+.org-role-filter {
+    -fx-graphic-text-gap: 10;
+    -fx-padding: 12 8;
+}
+
+.org-partner-card {
+    -fx-padding: 14;
+    -fx-spacing: 8;
+}
+
+.org-avatar {
+    -fx-background-color: #DCEFE9;
+    -fx-background-radius: 10;
+    -fx-padding: 12;
+}
+
+.org-divider {
+    -fx-background-color: #E2E8F0;
+    -fx-min-height: 1;
+    -fx-max-height: 1;
+}
+
+/* Organization Dialogs */
+
+.org-dialog {
+    -fx-background-color: #FFFFFF;
+    -fx-padding: 16;
+}
+
+.org-dialog .button-bar {
+    -fx-padding: 12 0 0 0;
+}
+
+.org-role-box {
+    -fx-background-color: #F4F7FA;
+    -fx-background-radius: 8;
+    -fx-padding: 14;
+}
+
+.org-dialog .check-box:selected .box {
+    -fx-background-color: #168B70;
+}
+
+.org-dialog .check-box:selected .mark {
+    -fx-background-color: white;
+}
+/* Organization Dialog - Final Refinements */
+
+.org-dialog .label {
+    -fx-text-fill: #142D49;
+}
+
+.org-dialog .small-text {
+    -fx-text-fill: #64748B;
+}
+
+.org-dialog .check-box {
+    -fx-text-fill: #142D49;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.org-dialog .check-box .box {
+    -fx-background-color: white;
+    -fx-border-color: #CBD5E1;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+}
+
+.org-dialog .check-box:selected .box {
+    -fx-background-color: #168B70;
+    -fx-border-color: #168B70;
+}
+
+.org-dialog .check-box:selected .mark {
+    -fx-background-color: white;
+}
+
+.org-dialog .text-field,
+.org-dialog .combo-box {
+    -fx-pref-height: 34px;
+    -fx-min-height: 34px;
+    -fx-font-size: 12px;
+}
+
+.org-dialog .combo-box .text-field {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.org-dialog .combo-box .arrow-button {
+    -fx-background-color: transparent;
+}
+
+.org-dialog .text-area {
+    -fx-font-size: 12px;
+}
+
+.org-dialog .section-title {
+    -fx-font-size: 15px;
+}
+
+.org-dialog .form-label {
+    -fx-font-size: 12px;
+}
+
+.org-dialog .field-error {
+    -fx-text-fill: #DC2626;
+}
+
+.org-dialog .org-role-box {
+    -fx-padding: 10;
+    -fx-spacing: 18;
+}
+
+.org-dialog .button-bar .button {
+    -fx-background-color: white;
+    -fx-border-color: #CBD5E1;
+    -fx-text-fill: #142D49;
+    -fx-font-weight: bold;
+    -fx-pref-height: 34px;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+}
+
+.org-dialog .button-bar .primary-button {
+    -fx-background-color: #168B70;
+    -fx-border-color: #168B70;
+    -fx-text-fill: white;
+}
+
+.org-dialog .button-bar .primary-button:hover {
+    -fx-background-color: #11765E;
+}
+
+.org-dialog .text-button {
+    -fx-pref-height: 32px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 4 8;
+}
+
+.org-dialog .scroll-pane {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+}
+/* Organizations Hero Banner */
+
+.organizations-hero {
+    -fx-background-color: #142D49;
+
+    -fx-background-image:
+        url("../images/organizations-banner.jpg");
+
+    -fx-background-size: cover;
+    -fx-background-position: center right;
+    -fx-background-repeat: no-repeat;
+
+    -fx-background-radius: 12;
+    -fx-padding: 18 24;
+}
+
+.org-hero-eyebrow {
+    -fx-text-fill: #DCEFE9;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+}
+
+.org-hero-title {
+    -fx-text-fill: white;
+    -fx-font-size: 25px;
+    -fx-font-weight: bold;
+}
+
+.org-hero-subtitle {
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+}
+
+/* Organization Profile Cover */
+
+.organization-profile-cover {
+    -fx-background-color: #142D49;
+
+    -fx-background-image:
+        url("../images/organization-cover.jpg");
+
+    -fx-background-size: cover;
+    -fx-background-position: center;
+    -fx-background-repeat: no-repeat;
+
+    -fx-background-radius: 10;
+}
+.organizations-hero {
+    -fx-background-size: 100% 100%;
+}
+
+.organization-profile-cover {
+    -fx-background-size: 100% 100%;
+}
+
+/* ========================================
+   FUNDING MANAGEMENT
+   ======================================== */
+
+.funding-hero {
+    -fx-background-color: #142D49;
+    -fx-background-image: url("../images/funding-banner.jpg");
+    -fx-background-size: cover;
+    -fx-background-position: center 75%;
+    -fx-background-repeat: no-repeat;
+    -fx-background-radius: 12;
+    -fx-padding: 20 24;
+}
+.funding-hero > .vbox {
+    -fx-background-color: rgba(20, 45, 73, 0.80);
+    -fx-background-radius: 8;
+    -fx-padding: 12 16;
+}
+
+.funding-eyebrow {
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #DCEFE9;
+}
+
+.funding-hero-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.funding-hero-subtitle {
+    -fx-font-size: 12px;
+    -fx-text-fill: #E2E8F0;
+}
+
+.funding-summary-panel {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 12;
+    -fx-padding: 18;
+}
+
+.funding-metric-label {
+    -fx-font-size: 13px;
+    -fx-text-fill: #64748B;
+}
+
+.funding-amount {
+    -fx-font-size: 19px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #142D49;
+}
+
+.funding-positive-amount {
+    -fx-font-size: 19px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #168B70;
+}
+
+.funding-progress-panel {
+    -fx-background-color: linear-gradient(
+        to bottom right, #142D49, #0B3028
+    );
+    -fx-background-radius: 12;
+    -fx-padding: 18;
+}
+
+.funding-progress-title {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.funding-progress-panel .funding-percentage {
+    -fx-font-size: 32px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.funding-progress-caption {
+    -fx-font-size: 12px;
+    -fx-text-fill: #CBD5E1;
+}
+
+.funding-remaining {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #E8B84D;
+}
+
+.funding-progress-bar {
+    -fx-pref-height: 10;
+}
+
+.funding-progress-bar > .track {
+    -fx-background-color: #FFFFFF30;
+    -fx-background-radius: 8;
+}
+
+.funding-progress-bar > .bar {
+    -fx-background-color: #43C6A5;
+    -fx-background-radius: 8;
+    -fx-background-insets: 0;
+    -fx-padding: 5;
+}
+
+.funding-register {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 12;
+    -fx-padding: 16;
+}
+
+.funding-table-progress {
+    -fx-pref-height: 8;
+    -fx-pref-width: 85;
+}
+
+.funding-table-progress > .track {
+    -fx-background-color: #E2E8F0;
+    -fx-background-radius: 6;
+}
+
+.funding-table-progress > .bar {
+    -fx-background-color: #168B70;
+    -fx-background-radius: 6;
+    -fx-background-insets: 0;
+    -fx-padding: 4;
+}
+.funding-hero {
+    -fx-background-size: cover;
+    -fx-background-position: center;
+}
+
+.funding-hero-content {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+.funding-dialog .separator .line {
+    -fx-border-color: #E2E8F0;
+    -fx-border-width: 1 0 0 0;
+}
+
+.funding-dialog .button-bar .button {
+    -fx-min-height: 34;
+    -fx-background-radius: 7;
+    -fx-font-size: 12px;
+}
+.funding-hero-title,
+.funding-hero-subtitle,
+.funding-eyebrow {
+    -fx-effect: dropshadow(gaussian, 
+        rgba(0, 0, 0, 0.95), 8, 0.6, 0, 1);
+}

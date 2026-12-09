@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.energy.pmu.controllers.OrganizationsController"
+      spacing="14"
+      styleClass="org-directory">
+
+    <padding>
+        <Insets top="18" right="18" bottom="18" left="18"/>
+    </padding>
+
+    <!-- HERO BANNER -->
+
+    <VBox spacing="8"
+          alignment="CENTER_LEFT"
+          styleClass="organizations-hero"
+          minHeight="140"
+          prefHeight="140">
+
+        <Label text="INSTITUTIONAL NETWORK"
+               styleClass="org-hero-eyebrow"/>
+
+        <Label text="Partners &amp; Organizations"
+               styleClass="org-hero-title"/>
+
+        <Label text="Building strong partnerships for a sustainable energy future."
+               styleClass="org-hero-subtitle"
+               wrapText="true"/>
+
+        <Button text="+ Add Organization"
+                onAction="#addOrganization"
+                styleClass="primary-button"/>
+
+    </VBox>
+
+    <!-- ROLE FILTERS -->
+
+    <HBox spacing="10">
+
+        <ToggleButton fx:id="all"
+                      maxWidth="Infinity"
+                      HBox.hgrow="ALWAYS"
+                      styleClass="org-role-filter"/>
+
+        <ToggleButton fx:id="donors"
+                      maxWidth="Infinity"
+                      HBox.hgrow="ALWAYS"
+                      styleClass="org-role-filter"/>
+
+        <ToggleButton fx:id="beneficiaries"
+                      maxWidth="Infinity"
+                      HBox.hgrow="ALWAYS"
+                      styleClass="org-role-filter"/>
+
+        <ToggleButton fx:id="contractors"
+                      maxWidth="Infinity"
+                      HBox.hgrow="ALWAYS"
+                      styleClass="org-role-filter"/>
+
+    </HBox>
+
+    <!-- SEARCH AND CATEGORY FILTER -->
+
+    <HBox spacing="10"
+          alignment="CENTER_LEFT">
+
+        <TextField fx:id="search"
+                   promptText="Find a partner..."
+                   HBox.hgrow="ALWAYS"/>
+
+        <ComboBox fx:id="category"
+                  prefWidth="180"
+                  styleClass="project-filter"/>
+
+        <Button text="Reset"
+                onAction="#reset"
+                styleClass="secondary-button"/>
+
+    </HBox>
+
+    <!-- RESULT COUNT -->
+
+    <Label fx:id="resultCount"
+           styleClass="section-subtitle"/>
+
+    <!-- ORGANIZATION CARDS -->
+
+    <ScrollPane fx:id="directoryScroll"
+                fitToWidth="true"
+                VBox.vgrow="ALWAYS"
+                hbarPolicy="NEVER">
+
+        <TilePane fx:id="cards"
+                  hgap="12"
+                  vgap="12"
+                  prefTileWidth="310"
+                  prefTileHeight="245"
+                  tileAlignment="TOP_LEFT"
+                  alignment="TOP_LEFT"/>
+
+    </ScrollPane>
+
+</VBox>

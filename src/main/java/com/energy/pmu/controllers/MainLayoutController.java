@@ -60,6 +60,8 @@ public class MainLayoutController {
         instance = this;
 
         setupIcons();
+        btnOrganizations.setOnAction(
+        event -> openOrganizations());
 
         btnReports.setOnAction(
                 event -> openReports());
@@ -72,6 +74,7 @@ public class MainLayoutController {
         );
 
         setupGlobalSearch();
+        btnFunding.setOnAction(event -> openFunding());
     }
 
     // ==============================
@@ -485,4 +488,24 @@ public class MainLayoutController {
 
         return instance;
     }
+    @FXML
+public void openOrganizations() {
+
+    loadPage(
+            "Organizations",
+            "Organizations",
+            "Manage partners and stakeholders",
+            btnOrganizations
+    );
+}
+@FXML
+public void openFunding() {
+
+    loadPage(
+        "Funding",
+        "Funding Management",
+        "Monitor project funding and disbursements",
+        btnFunding
+    );
+}
 }
