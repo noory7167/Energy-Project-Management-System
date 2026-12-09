@@ -1,4 +1,3 @@
-
 package com.energy.pmu.controllers;
 
 import com.energy.pmu.dao.ReportsDAO;
@@ -73,7 +72,94 @@ public class ReportsController {
     private List<Funding> currentFunding =
             new ArrayList<>();
 
+    @FXML private TabPane reportTabs;
+
     private boolean loading = false;
+    @FXML private ComboBox<String> cmbReportType;
+    @FXML private Label lblReportDescription, lblMatchCount, lblBuilderStatus;
+    @FXML private TableView<Project> tblReportPreview;
+    @FXML private TableColumn<Project, String> colProjectName, colArea, colStatus, colBudget;
+
+    // Size the tab pane to the selected content, not the tallest tab.
+    private void setupTabSizing() {
+        reportTabs.getSelectionModel().selectedItemProperty().addListener(
+                (obs, oldTab, newTab) -> javafx.application.Platform.runLater(this::resizeReportTabs));
+        reportTabs.widthProperty().addListener(
+                (obs, oldWidth, newWidth) -> javafx.application.Platform.runLater(this::resizeReportTabs));
+        javafx.application.Platform.runLater(this::resizeReportTabs);
+    }
+
+    private void resizeReportTabs() {
+        Tab selected = reportTabs.getSelectionModel().getSelectedItem();
+        if (selected == null || !(selected.getContent() instanceof javafx.scene.layout.Region)) return;
+        reportTabs.applyCss();
+        javafx.scene.layout.Region content = (javafx.scene.layout.Region) selected.getContent();
+        double width = reportTabs.getWidth();
+        if (width <= 0) return;
+        javafx.scene.Node header = reportTabs.lookup(".tab-header-area");
+        double headerHeight = header == null ? 50 : header.getLayoutBounds().getHeight();
+        if (headerHeight <= 0) headerHeight = 50;
+        double height = Math.ceil(content.prefHeight(width) + headerHeight
+                + reportTabs.getInsets().getTop() + reportTabs.getInsets().getBottom() + 4);
+        reportTabs.setMinHeight(height);
+        reportTabs.setPrefHeight(height);
+        reportTabs.setMaxHeight(height);
+    }
+
+    private void setupBuilder() {
+        cmbReportType.getItems().setAll("Projects Overview", "Financial Performance", "Project Status Report");
+        cmbReportType.setValue("Projects Overview");
+        colProjectName.setCellValueFactory(c -> new javafx.beans.property.ReadOnlyStringWrapper(display(c.getValue().getProjectName())));
+        colArea.setCellValueFactory(c -> new javafx.beans.property.ReadOnlyStringWrapper(display(c.getValue().getArea())));
+        colStatus.setCellValueFactory(c -> new javafx.beans.property.ReadOnlyStringWrapper(display(c.getValue().getStatus())));
+        colBudget.setCellValueFactory(c -> new javafx.beans.property.ReadOnlyStringWrapper(c.getValue().getEffectiveBudget() == null ? "N/A" : formatMoney(c.getValue().getEffectiveBudget(), c.getValue().getBudgetCurrency())));
+        tblReportPreview.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
+        cmbReportType.valueProperty().addListener((obs, before, after) -> updateBuilder());
+        reportTabs.getSelectionModel().selectedItemProperty().addListener((obs, before, after) -> {
+            if (after != null && "Analytics".equals(after.getText()) && "All Currencies".equals(cmbCurrency.getValue())) cmbCurrency.setValue("ILS");
+        });
+    }
+    private boolean reportBusy = false;
+    private List<Project> getReportProjects() {
+        if ("All Currencies".equals(cmbCurrency.getValue()) && "Financial Performance".equals(cmbReportType.getValue())) return Collections.emptyList();
+        if (!"Financial Performance".equals(cmbReportType.getValue())) {
+            String currency = cmbCurrency.getValue();
+            return currentProjects.stream()
+                    .filter(p -> "All Currencies".equals(currency) || Objects.equals(currency, p.getBudgetCurrency()))
+                    .collect(Collectors.toList());
+        }
+        String currency = cmbCurrency.getValue();
+        Set<Integer> fundedIds = currentFunding.stream()
+                .filter(f -> "Approved".equals(f.getFundingStatus()))
+                .filter(f -> Objects.equals(currency, f.getCurrency()))
+                .map(f -> f.getProject().getProjectId())
+                .collect(Collectors.toSet());
+        return currentProjects.stream()
+                .filter(p -> Objects.equals(currency, p.getBudgetCurrency())
+                        || fundedIds.contains(p.getProjectId()))
+                .collect(Collectors.toList());
+    }
+
+    private void updateBuilder() {
+        boolean overview = "Projects Overview".equals(cmbReportType.getValue());
+        boolean financial = "Financial Performance".equals(cmbReportType.getValue());
+        boolean supported = overview || financial || "Project Status Report".equals(cmbReportType.getValue());
+        boolean validCurrency = !financial || !"All Currencies".equals(cmbCurrency.getValue());
+        List<Project> projects = getReportProjects();
+        lblReportDescription.setText(overview ? "Project information, budgets and current status."
+                : financial ? "Funding, disbursements and funding gaps."
+                : "Project stages, schedules and latest progress indicators.");
+        lblMatchCount.setText(projects.size() + " matching projects");
+        tblReportPreview.getItems().setAll(projects);
+        lblBuilderStatus.setText(reportBusy ? "Generating report..."
+                : !supported ? "PDF template integration pending."
+                : !validCurrency ? "Select ILS, USD or EUR for the financial report."
+                : projects.isEmpty() ? "No projects match the selected filters."
+                : financial ? "Ready to generate a report in " + cmbCurrency.getValue() + "."
+                : "Ready to generate a report.");
+        btnPreviewOverview.setDisable(!supported || !validCurrency || reportBusy || projects.isEmpty());
+        btnExportOverview.setDisable(!supported || !validCurrency || reportBusy || projects.isEmpty());
+    }
 
     @FXML
     private void initialize() {
@@ -81,7 +167,9 @@ public class ReportsController {
         setupIcons();
         setupFilters();
         setupActions();
+        setupBuilder();
         refreshAnalytics();
+        setupTabSizing();
     }
 
     // ==============================
@@ -160,13 +248,13 @@ public class ReportsController {
             );
 
             cmbCurrency.getItems().setAll(
-                    "ILS", "USD", "EUR"
+                    "All Currencies", "ILS", "USD", "EUR"
             );
 
             cmbArea.setValue("All Areas");
             cmbSector.setValue("All Sectors");
             cmbStatus.setValue("All Statuses");
-            cmbCurrency.setValue("ILS");
+            cmbCurrency.setValue("All Currencies");
 
         } catch (SQLException e) {
 
@@ -190,8 +278,11 @@ public class ReportsController {
                         refreshAnalytics());
 
         cmbCurrency.valueProperty().addListener(
-                (obs, oldValue, newValue) ->
-                        refreshAnalytics());
+                (obs, oldValue, newValue) -> {
+                    if ("All Currencies".equals(newValue) && reportTabs.getSelectionModel().getSelectedItem() != null && "Analytics".equals(reportTabs.getSelectionModel().getSelectedItem().getText())) {
+                        cmbCurrency.setValue("ILS");
+                    } else refreshAnalytics();
+                });
     }
 
     private void resetFilters() {
@@ -201,7 +292,7 @@ public class ReportsController {
         cmbArea.setValue("All Areas");
         cmbSector.setValue("All Sectors");
         cmbStatus.setValue("All Statuses");
-        cmbCurrency.setValue("ILS");
+        cmbCurrency.setValue(reportTabs.getSelectionModel().getSelectedItem() != null && "Analytics".equals(reportTabs.getSelectionModel().getSelectedItem().getText()) ? "ILS" : "All Currencies");
 
         loading = false;
 
@@ -241,6 +332,7 @@ public class ReportsController {
             updateLifecycleChart();
             updateAreaChart();
             updateManagementAttention();
+            updateBuilder();
 
         } catch (SQLException e) {
 
@@ -252,9 +344,13 @@ public class ReportsController {
     // FINANCIAL KPIs
     // ==============================
 
+    private String analyticsCurrency() {
+        return "All Currencies".equals(cmbCurrency.getValue()) ? "ILS" : cmbCurrency.getValue();
+    }
+
     private void updateFinancialKPIs() {
 
-        String currency = cmbCurrency.getValue();
+        String currency = analyticsCurrency();
 
         BigDecimal budget = BigDecimal.ZERO;
         BigDecimal approved = BigDecimal.ZERO;
@@ -350,7 +446,7 @@ public class ReportsController {
 
     private void updateFinancialChart() {
 
-        String currency = cmbCurrency.getValue();
+        String currency = analyticsCurrency();
 
         Map<String, BigDecimal> budgets =
                 new TreeMap<>();
@@ -705,8 +801,8 @@ public class ReportsController {
         btnGenerateReport.setDisable(true);
         btnExportOverview.setDisable(false);
         btnPreviewOverview.setDisable(false);
-        btnExportOverview.setOnAction(event -> runOverviewReport(false));
-        btnPreviewOverview.setOnAction(event -> runOverviewReport(true));
+        btnExportOverview.setOnAction(event -> runSelectedReport(false));
+        btnPreviewOverview.setOnAction(event -> runSelectedReport(true));
         btnExportFinancial.setDisable(true);
         btnExportPortfolio.setDisable(true);
     }
@@ -715,8 +811,14 @@ public class ReportsController {
     // HELPER METHODS
     // ==============================
 
-    private void runOverviewReport(boolean preview) {
-        List<Integer> ids = currentProjects.stream()
+    private void runSelectedReport(boolean preview) {
+        if (reportBusy) return;
+        final boolean financial = "Financial Performance".equals(cmbReportType.getValue());
+        final boolean status = "Project Status Report".equals(cmbReportType.getValue());
+        if (!financial && !status && !"Projects Overview".equals(cmbReportType.getValue())) return;
+        final String currency = cmbCurrency.getValue();
+        if (financial && "All Currencies".equals(currency)) return;
+        List<Integer> ids = getReportProjects().stream()
                 .map(Project::getProjectId).collect(Collectors.toList());
         if (ids.isEmpty()) {
             new Alert(Alert.AlertType.WARNING, "No projects match the selected filters.").showAndWait();
@@ -725,9 +827,9 @@ public class ReportsController {
         File destination = null;
         if (!preview) {
             FileChooser chooser = new FileChooser();
-            chooser.setTitle("Export Projects Overview");
+            chooser.setTitle(financial ? "Export Financial Performance" : status ? "Export Project Status" : "Export Projects Overview");
             chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("PDF files", "*.pdf"));
-            chooser.setInitialFileName("Projects-" + LocalDate.now() + ".pdf");
+            chooser.setInitialFileName((financial ? "Financial-" + currency + "-" : status ? "Project-Status-" : "Projects-") + LocalDate.now() + ".pdf");
             destination = chooser.showSaveDialog(btnExportOverview.getScene().getWindow());
             if (destination == null) return;
             if (!destination.getName().toLowerCase(Locale.ROOT).endsWith(".pdf")) {
@@ -735,19 +837,22 @@ public class ReportsController {
             }
         }
         final File output = destination;
-        btnPreviewOverview.setDisable(true);
-        btnExportOverview.setDisable(true);
+        reportBusy = true;
+        updateBuilder();
         Task<File> task = new Task<File>() {
             @Override protected File call() throws Exception {
-                File file = preview ? Files.createTempFile("energy-projects-", ".pdf").toFile() : output;
+                File file = preview ? Files.createTempFile(financial ? "energy-financial-" : status ? "energy-status-" : "energy-projects-", ".pdf").toFile() : output;
                 if (preview) file.deleteOnExit();
-                new ReportService().exportProjectsReport(file, ids);
+                ReportService service = new ReportService();
+                if (financial) service.exportFinancialReport(file, ids, currency);
+                else if (status) service.exportStatusReport(file, ids);
+                else service.exportProjectsReport(file, ids);
                 return file;
             }
         };
         task.setOnSucceeded(event -> {
-            btnPreviewOverview.setDisable(false);
-            btnExportOverview.setDisable(false);
+            reportBusy = false;
+            updateBuilder();
             File file = task.getValue();
             if (preview) {
                 openReportFile(file);
@@ -759,11 +864,11 @@ public class ReportsController {
             }
         });
         task.setOnFailed(event -> {
-            btnPreviewOverview.setDisable(false);
-            btnExportOverview.setDisable(false);
+            reportBusy = false;
+            updateBuilder();
             new Alert(Alert.AlertType.ERROR, "Report generation failed: " + task.getException()).showAndWait();
         });
-        Thread worker = new Thread(task, "overview-report");
+        Thread worker = new Thread(task, "pdf-report");
         worker.setDaemon(true);
         worker.start();
     }

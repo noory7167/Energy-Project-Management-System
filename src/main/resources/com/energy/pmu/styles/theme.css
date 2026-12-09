@@ -1548,7 +1548,7 @@
     -fx-background-image: url('../images/energy-banner-overlay.jpg');
     -fx-background-color: #142D49;
     -fx-background-size: 100% 100%;
--fx-background-position: center center;
+-fx-background-position: center bottom;
     -fx-background-repeat: no-repeat;
     -fx-background-radius: 14;
     -fx-background-insets: 0;
@@ -2176,4 +2176,64 @@
         20, 0.08, 0, 6
     );
 }
+/* Report Builder Banner */
+.report-builder-hero {
+    -fx-background-color: #142D49;
+    -fx-background-image: url("../images/energy-banner-overlay.jpg");
+    -fx-background-size: 100% 100%;
+    -fx-background-position: center;
+    -fx-background-repeat: no-repeat;
+    -fx-background-radius: 10;
+    -fx-background-insets: 0;
+}
+/* =========================
+   Compact Reports Analytics
+   ========================= */
 
+.report-chart-card {
+    -fx-padding: 10;
+}
+
+.report-chart-card .chart {
+    -fx-padding: 4;
+    -fx-background-color: transparent;
+}
+
+.report-chart-card .axis {
+    -fx-tick-label-fill: #475569;
+    -fx-tick-label-font-size: 10px;
+}
+
+.report-chart-card .chart-legend {
+    -fx-background-color: transparent;
+    -fx-padding: 4;
+}
+
+.report-chart-card .chart-legend-item {
+    -fx-text-fill: #475569;
+    -fx-font-size: 10px;
+}
+
+.report-chart-card .chart-horizontal-grid-lines {
+    -fx-stroke: #E2E8F0;
+}
+
+.report-chart-card .chart-vertical-grid-lines {
+    -fx-stroke: transparent;
+}
+
+.report-analytics-content .report-metric {
+    -fx-padding: 6 12;
+}
+
+.report-analytics-content .report-metrics {
+    -fx-padding: 6 0;
+}
+
+.report-review-card {
+    -fx-padding: 10;
+}
+
+.report-builder-tabs .tab:selected .focus-indicator {
+    -fx-border-color: transparent;
+}

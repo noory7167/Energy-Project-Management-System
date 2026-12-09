@@ -1,0 +1,139 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<jasperReport name="FinancialPerformanceReport" language="java" dpi="72" pageWidth="842" pageHeight="595" orientation="Landscape" whenNoDataType="AllSectionsNoDetail" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="e527c3db-9216-45de-bfad-16e06a1e8226" summaryNewPage="true" summaryWithPageHeaderAndFooter="true">
+  <property name="com.jaspersoft.studio.data.defaultdataadapter" value="Energy PMU Database"/>
+  <style name="Body" forecolor="#142D49" fontName="SansSerif" fontSize="9.0"/>
+  <style name="Header" forecolor="#FFFFFF" fontName="SansSerif" fontSize="9.0" bold="true"/>
+  <style name="RowBackground" mode="Opaque" backcolor="#FFFFFF">
+    </style>
+  <parameter name="BANNER_PATH" class="java.lang.String">
+    <defaultValueExpression>"D:/Documents/NetBeansProjects/Energy-Project-Management-System/src/main/resources/reports/assets/energy-banner.jpg"</defaultValueExpression>
+  </parameter>
+  <parameter name="PROJECT_IDS" class="java.util.Collection"/>
+  <parameter name="REPORT_CURRENCY" class="java.lang.String">
+    <defaultValueExpression>"ILS"</defaultValueExpression>
+  </parameter>
+  <query language="SQL">WITH financial AS (
+SELECT p.projectid, p.projectname, p.projectreferencenumber, p.area, o.organizationname AS donor_name,
+CASE WHEN p.budgetcurrency = $P{REPORT_CURRENCY} THEN COALESCE(p.adjustedbudget,p.initialestimatedbudget) END AS budget,
+CASE WHEN f.currency = $P{REPORT_CURRENCY} AND f.fundingstatus = 'Approved' THEN f.fundingamount END AS approved,
+CASE WHEN f.currency = $P{REPORT_CURRENCY} AND f.fundingstatus = 'Approved' THEN f.committedamount END AS committed,
+CASE WHEN f.currency = $P{REPORT_CURRENCY} AND f.fundingstatus = 'Approved' THEN f.disbursedamount END AS disbursed,
+CASE WHEN f.currency = $P{REPORT_CURRENCY} AND p.budgetcurrency = f.currency AND f.fundingstatus = 'Approved' AND p.projectstatus NOT IN ('Closed','Rejected','Cancelled') AND COALESCE(p.adjustedbudget,p.initialestimatedbudget) IS NOT NULL AND f.fundingamount IS NOT NULL THEN GREATEST(COALESCE(p.adjustedbudget,p.initialestimatedbudget)-f.fundingamount,0) END AS gap
+FROM public.project p LEFT JOIN public.funding f ON p.projectid=f.projectid LEFT JOIN public.organization o ON f.orgid=o.orgid
+WHERE $X{IN,p.projectid,PROJECT_IDS,true} AND (p.budgetcurrency=$P{REPORT_CURRENCY} OR (f.currency=$P{REPORT_CURRENCY} AND f.fundingstatus='Approved'))
+), regional AS (
+SELECT COALESCE(area,'Not specified') AS region, COALESCE(SUM(budget),0) AS b, COALESCE(SUM(approved),0) AS a, COALESCE(SUM(disbursed),0) AS d FROM financial GROUP BY COALESCE(area,'Not specified')
+), analysis AS (
+SELECT string_agg(replace(replace(region, chr(9), ' '), chr(10), ' ') || chr(9) || b::text || chr(9) || a::text || chr(9) || d::text, chr(10) ORDER BY region) AS regional_chart FROM regional
+)
+SELECT *, (SELECT string_agg(COALESCE(budget,0)::text || chr(9) || COALESCE(approved,0)::text || chr(9) || COALESCE(disbursed,0)::text, chr(10) ORDER BY projectid DESC) FROM financial) AS regional_chart, (SELECT regional_chart FROM analysis) AS region_breakdown, (SELECT string_agg(projectname || ' — ' || to_char(gap,'FM999,999,999,999,990.00'), E'\n' ORDER BY gap DESC) FROM financial WHERE gap&gt;0) AS gap_list, SUM(committed) OVER () AS total_committed, (SELECT COUNT(*) FROM financial WHERE gap &gt; 0) AS gap_count, SUM(budget) OVER () AS total_budget, SUM(approved) OVER () AS total_approved, SUM(disbursed) OVER () AS total_disbursed, SUM(gap) OVER () AS total_gap, ROUND(100*COALESCE(SUM(disbursed) OVER (),0)/NULLIF(SUM(committed) OVER (),0),1) AS total_rate FROM financial ORDER BY projectid DESC</query>
+  <field name="projectname" class="java.lang.String"/>
+  <field name="projectreferencenumber" class="java.lang.String"/>
+  <field name="area" class="java.lang.String"/>
+  <field name="donor_name" class="java.lang.String"/>
+  <field name="budget" class="java.math.BigDecimal"/>
+  <field name="approved" class="java.math.BigDecimal"/>
+  <field name="committed" class="java.math.BigDecimal"/>
+  <field name="disbursed" class="java.math.BigDecimal"/>
+  <field name="gap" class="java.math.BigDecimal"/>
+  <field name="total_budget" class="java.math.BigDecimal"/>
+  <field name="total_approved" class="java.math.BigDecimal"/>
+  <field name="total_disbursed" class="java.math.BigDecimal"/>
+  <field name="total_gap" class="java.math.BigDecimal"/>
+  <field name="total_rate" class="java.math.BigDecimal"/>
+  <field name="regional_chart" class="java.lang.String"/>
+  <field name="gap_list" class="java.lang.String"/>
+  <field class="java.math.BigDecimal" name="total_committed"/>
+  <field class="java.lang.Long" name="gap_count"/>
+  <field name="region_breakdown" class="java.lang.String"/><group name="PortfolioTotals"><expression>"Portfolio"</expression><groupFooter><band height="28"><element kind="line" uuid="76c3394b-4f6b-43b6-a6fe-1d3d3ec07de1" x="0" y="0" width="802" height="1" forecolor="#245B78"/><element kind="staticText" uuid="e3c8c16e-379a-4aef-a559-2f44102e334f" x="4" y="4" width="310" height="22" bold="true" forecolor="#245B78" fontSize="10"><text>TOTAL</text></element><element kind="textField" uuid="329c145d-8e31-4ea5-ac1f-72fb58a61611" x="326" y="4" width="88" height="22" bold="true" hTextAlign="Right" textAdjust="ScaleFont" fontSize="9" forecolor="#245B78"><expression>$F{total_budget} == null ? "—" : String.format(java.util.Locale.US,"%,.2f",$F{total_budget})</expression></element><element kind="textField" uuid="90078d1b-61a3-4e1c-827c-50795d6c2fd7" x="422" y="4" width="88" height="22" bold="true" hTextAlign="Right" textAdjust="ScaleFont" fontSize="9" forecolor="#245B78"><expression>$F{total_approved} == null ? "—" : String.format(java.util.Locale.US,"%,.2f",$F{total_approved})</expression></element><element kind="textField" uuid="7dbd9361-2181-4a8d-8474-84b05dba2e1a" x="518" y="4" width="88" height="22" bold="true" hTextAlign="Right" textAdjust="ScaleFont" fontSize="9" forecolor="#245B78"><expression>$F{total_committed} == null ? "—" : String.format(java.util.Locale.US,"%,.2f",$F{total_committed})</expression></element><element kind="textField" uuid="6d5e9abf-ad73-4505-9067-7a7f84c5c23f" x="614" y="4" width="88" height="22" bold="true" hTextAlign="Right" textAdjust="ScaleFont" fontSize="9" forecolor="#245B78"><expression>$F{total_disbursed} == null ? "—" : String.format(java.util.Locale.US,"%,.2f",$F{total_disbursed})</expression></element><element kind="textField" uuid="3a18e857-9e5a-44d8-a3f4-484ecdbd4f70" x="710" y="4" width="88" height="22" bold="true" hTextAlign="Right" textAdjust="ScaleFont" fontSize="9" forecolor="#245B78"><expression>$F{total_gap} == null ? "—" : String.format(java.util.Locale.US,"%,.2f",$F{total_gap})</expression></element></band></groupFooter></group><title height="164" splitType="Prevent"><element kind="image" uuid="9a691660-599b-40c5-be8b-20006bb636cc" x="402" y="5" width="400" height="90" scaleImage="FillFrame" onErrorType="Blank"><expression>$P{BANNER_PATH}.replace("energy-banner.jpg", "report-solar-fade.jpg")</expression></element>
+<element kind="rectangle" uuid="85ea6a69-02bf-400b-bc85-bd64ba59a066" x="0" y="0" width="802" height="5" backcolor="#245B78" mode="Opaque"><pen lineWidth="0.0"/></element><element kind="rectangle" uuid="d212493b-33a4-428d-8905-dcfd31ca74da" x="0" y="5" width="5" height="91" backcolor="#79A64A" mode="Opaque"><pen lineWidth="0.0"/></element><element kind="image" uuid="0df0bcf4-84f8-4233-8572-774a5f0d1e94" x="12" y="12" width="82" height="82" scaleImage="RetainShape" onErrorType="Blank"><expression>$P{BANNER_PATH}.replace("energy-banner.jpg", "penra-logo.png")</expression></element>
+<element kind="staticText" uuid="ab8c2dcf-9661-40e7-9b80-51d650e797d8" x="106" y="12" width="410" height="16" forecolor="#245B78" fontSize="9" fontName="SansSerif" bold="true" vTextAlign="Middle"><text>PALESTINIAN ENERGY AND NATURAL RESOURCES AUTHORITY</text></element><element kind="staticText" uuid="428fe64f-e6bd-454a-ab33-43db18d179e5" x="106" y="31" width="410" height="31" forecolor="#142D49" fontSize="23" fontName="SansSerif" bold="true" vTextAlign="Middle"><text>Financial Performance Report</text></element><element kind="staticText" uuid="a9caf36f-4915-4eea-b646-5e6c75f7e636" x="106" y="65" width="410" height="14" forecolor="#64748B" fontSize="10" fontName="SansSerif" bold="false" vTextAlign="Middle"><text>Project Management Unit  /  Financial portfolio analysis</text></element><element kind="textField" uuid="f022deea-a435-4b2d-81d7-870c37a41843" x="106" y="80" width="410" height="15" forecolor="#64748B" fontSize="9" fontName="SansSerif" bold="false" vTextAlign="Middle"><expression>"Issued: " + new java.text.SimpleDateFormat("dd MMM yyyy", java.util.Locale.ENGLISH).format(new java.util.Date()) + "  |  University project demonstration"</expression></element><element kind="rectangle" uuid="5e638c84-95df-4c8c-976b-2cb160e5f977" x="0" y="106" width="193" height="50" backcolor="#F4F6FA" mode="Opaque"><pen lineWidth="0.0"/></element><element kind="rectangle" uuid="28246e57-d061-43e4-b9f7-54ca210cb883" x="0" y="106" width="3" height="50" backcolor="#245B78" mode="Opaque"><pen lineWidth="0.0"/></element><element kind="staticText" uuid="04d9f78c-2961-4f94-8ab7-67290e99e660" x="12" y="110" width="174" height="15" forecolor="#475569" fontSize="9" fontName="SansSerif" bold="false" vTextAlign="Middle"><text>Portfolio budget</text></element><element kind="textField" uuid="8a2b25a3-6529-4a9e-b54f-d6789d3b9228" x="12" y="125" width="174" height="27" forecolor="#245B78" fontSize="16" fontName="SansSerif" bold="true" vTextAlign="Middle" textAdjust="ScaleFont"><expression>$F{total_budget} == null ? "N/A" : String.format(java.util.Locale.US,"%,.2f",$F{total_budget})</expression></element><element kind="rectangle" uuid="32732eda-ef81-4cd2-a8e2-c4da13ab4cf1" x="203" y="106" width="193" height="50" backcolor="#F4F6FA" mode="Opaque"><pen lineWidth="0.0"/></element><element kind="rectangle" uuid="5143ade0-d65b-44f8-81aa-09889a51e20e" x="203" y="106" width="3" height="50" backcolor="#168B70" mode="Opaque"><pen lineWidth="0.0"/></element><element kind="staticText" uuid="d0fe27e2-2e37-4401-b1f7-8fb7d3113bd8" x="215" y="110" width="174" height="15" forecolor="#475569" fontSize="9" fontName="SansSerif" bold="false" vTextAlign="Middle"><text>Approved funding</text></element><element kind="textField" uuid="cd8123cc-d265-482b-96f2-01a8d38a9dee" x="215" y="125" width="174" height="27" forecolor="#168B70" fontSize="16" fontName="SansSerif" bold="true" vTextAlign="Middle" textAdjust="ScaleFont"><expression>$F{total_approved} == null ? "N/A" : String.format(java.util.Locale.US,"%,.2f",$F{total_approved})</expression></element><element kind="rectangle" uuid="83d67090-eb89-45d1-a60f-743eea8d9565" x="406" y="106" width="193" height="50" backcolor="#F4F6FA" mode="Opaque"><pen lineWidth="0.0"/></element><element kind="rectangle" uuid="96a8346c-eb49-49c1-a332-afae482d8d1a" x="406" y="106" width="3" height="50" backcolor="#245B78" mode="Opaque"><pen lineWidth="0.0"/></element><element kind="staticText" uuid="1e1867e1-a01a-462a-be97-4c7648df2559" x="418" y="110" width="174" height="15" forecolor="#475569" fontSize="9" fontName="SansSerif" bold="false" vTextAlign="Middle"><text>Disbursement rate</text></element><element kind="textField" uuid="786eaeaa-e548-4ad6-b1d2-3633482975d0" x="418" y="125" width="174" height="27" forecolor="#245B78" fontSize="16" fontName="SansSerif" bold="true" vTextAlign="Middle" textAdjust="ScaleFont"><expression>$F{total_rate} == null ? "N/A" : $F{total_rate}.toPlainString()+"%"</expression></element><element kind="rectangle" uuid="cb63e2f0-0ff3-46c9-802a-7d17d01c63f5" x="609" y="106" width="193" height="50" backcolor="#F4F6FA" mode="Opaque"><pen lineWidth="0.0"/></element><element kind="rectangle" uuid="5069414b-88cf-4e72-a33d-df15e17a1bca" x="609" y="106" width="3" height="50" backcolor="#A16207" mode="Opaque"><pen lineWidth="0.0"/></element><element kind="staticText" uuid="6283e55e-b5df-451b-a7a2-4df6cfd15399" x="621" y="110" width="174" height="15" forecolor="#475569" fontSize="9" fontName="SansSerif" bold="false" vTextAlign="Middle"><text>Identified funding gap</text></element><element kind="textField" uuid="74a73203-3e86-4f01-b426-083c22745713" x="621" y="125" width="174" height="27" forecolor="#A16207" fontSize="16" fontName="SansSerif" bold="true" vTextAlign="Middle" textAdjust="ScaleFont"><expression>$F{total_gap} == null ? "N/A" : String.format(java.util.Locale.US,"%,.2f",$F{total_gap})</expression></element></title><columnHeader height="34">
+    <element kind="textField" uuid="48304cca-7800-4a32-8fac-11b818286180" x="0" y="0" width="802" height="13" forecolor="#168B70" fontSize="10.0">
+      <expression>"FINANCIAL REGISTER / " + $P{REPORT_CURRENCY}</expression>
+    </element>
+    <element kind="rectangle" uuid="14c77fd3-6866-432c-b3cd-5bb2e2eeecaa" x="0" y="14" width="802" height="20" backcolor="#245B78" mode="Opaque">
+      <pen lineWidth="0.0"/>
+    </element>
+    <element kind="staticText" uuid="54ce5075-17d0-4b57-827a-9cf5f89303c2" x="4" y="14" width="168" height="20" style="Header" vTextAlign="Middle">
+      <text>PROJECT / REFERENCE</text>
+    </element>
+    <element kind="staticText" uuid="d4afc43b-1dac-4af9-ac66-3b71c8075706" x="180" y="14" width="138" height="20" style="Header" vTextAlign="Middle">
+      <text>AREA / DONOR</text>
+    </element>
+    <element kind="staticText" uuid="87ffb2cb-62fb-43d1-a574-1cc443f4544b" x="326" y="14" width="88" height="20" style="Header" vTextAlign="Middle" hTextAlign="Right">
+      <text>BUDGET</text>
+    </element>
+    <element kind="staticText" uuid="9234fcd5-fba4-411f-aa72-02bd573ce723" x="422" y="14" width="88" height="20" style="Header" vTextAlign="Middle" hTextAlign="Right">
+      <text>APPROVED</text>
+    </element>
+    <element kind="staticText" uuid="29a9e3f7-3e90-40df-92e9-7a70ae8c7695" x="518" y="14" width="88" height="20" style="Header" vTextAlign="Middle" hTextAlign="Right">
+      <text>COMMITTED</text>
+    </element>
+    <element kind="staticText" uuid="b98433ab-4b5b-42e6-8270-2b39019150a9" x="614" y="14" width="88" height="20" style="Header" vTextAlign="Middle" hTextAlign="Right">
+      <text>DISBURSED</text>
+    </element>
+    <element kind="staticText" uuid="960d668f-091d-4d1f-bd2e-9a7734b23a9b" x="710" y="14" width="88" height="20" style="Header" vTextAlign="Middle" hTextAlign="Right">
+      <text>GAP</text>
+    </element>
+  </columnHeader>
+  <detail>
+    <band height="42" splitType="Prevent">
+      <element kind="rectangle" uuid="c5c3ba7f-11b8-4ec4-98fa-c995073bf442" x="0" y="0" width="802" height="42" style="RowBackground">
+        <pen lineWidth="0.0"/>
+      </element>
+      <element kind="textField" uuid="2e3bd5c0-dbae-4a7e-a17b-4d3fa4259224" x="4" y="3" width="168" height="22" style="Body" textAdjust="ScaleFont" hTextAlign="Left">
+        <expression>$F{projectname}</expression>
+      </element>
+      <element kind="textField" uuid="34a1b9b8-5204-4d60-9004-5ba023ec0162" x="4" y="26" width="168" height="13" fontSize="8.0" forecolor="#64748B" textAdjust="ScaleFont">
+        <expression>$F{projectreferencenumber} == null ? "—" : $F{projectreferencenumber}</expression>
+      </element>
+      <element kind="textField" uuid="85d04ed2-bcae-4860-ab62-c1a381d1f60c" x="180" y="3" width="138" height="22" style="Body" textAdjust="ScaleFont" hTextAlign="Left">
+        <expression>$F{area}</expression>
+      </element>
+      <element kind="textField" uuid="1c283626-4eb6-45d4-9e6f-aa20804ddbf1" x="180" y="26" width="138" height="13" fontSize="8.0" forecolor="#64748B" textAdjust="ScaleFont">
+        <expression>$F{donor_name} == null ? "—" : $F{donor_name}</expression>
+      </element>
+      <element kind="textField" uuid="3effee69-6ba0-4626-9d0a-17fcdfef75dc" x="326" y="3" width="88" height="22" style="Body" textAdjust="ScaleFont" hTextAlign="Right">
+        <expression>($F{budget} == null ? "—" : String.format(java.util.Locale.US,"%,.2f",$F{budget}))</expression>
+      </element>
+      <element kind="textField" uuid="68d5fc6c-313e-424a-aa2a-76f2da82513d" x="422" y="3" width="88" height="22" style="Body" textAdjust="ScaleFont" hTextAlign="Right">
+        <expression>($F{approved} == null ? "—" : String.format(java.util.Locale.US,"%,.2f",$F{approved}))</expression>
+      </element>
+      <element kind="textField" uuid="a915f4b1-9e2d-4532-b85e-6ba434ec28cf" x="518" y="3" width="88" height="22" style="Body" textAdjust="ScaleFont" hTextAlign="Right">
+        <expression>($F{committed} == null ? "—" : String.format(java.util.Locale.US,"%,.2f",$F{committed}))</expression>
+      </element>
+      <element kind="textField" uuid="34ea13b8-81f9-48ba-b513-2582fc08b033" x="614" y="3" width="88" height="22" style="Body" textAdjust="ScaleFont" hTextAlign="Right">
+        <expression>($F{disbursed} == null ? "—" : String.format(java.util.Locale.US,"%,.2f",$F{disbursed}))</expression>
+      </element>
+      <element kind="textField" uuid="90b075ab-7426-403c-a4bf-cb7c0743f94a" x="710" y="3" width="88" height="22" style="Body" textAdjust="ScaleFont" hTextAlign="Right">
+        <expression>($F{gap} == null ? "—" : String.format(java.util.Locale.US,"%,.2f",$F{gap}))</expression>
+      </element>
+    <element kind="line" uuid="01a52614-213a-4b26-8916-414825a66ffe" x="0" y="41" width="802" height="1" forecolor="#DCE4E9"/></band>
+  </detail>
+  <pageFooter height="35">
+    <element kind="line" uuid="e2201579-01bb-4c2a-81df-6b55de2be9eb" x="0" y="0" width="802" height="1" forecolor="#168B70">
+      <pen lineWidth="1.0"/>
+    </element>
+    <element kind="staticText" uuid="46b20468-0916-4498-920e-ede754465bd6" x="0" y="6" width="430" height="14" forecolor="#142D49" fontSize="9.0" bold="true" vTextAlign="Middle">
+      <text>EPMS  /  PROJECT MANAGEMENT UNIT</text>
+    </element>
+    <element kind="staticText" uuid="f65db1ca-ee5b-4d53-8599-2f990e2785db" x="0" y="21" width="650" height="12" forecolor="#64748B" fontSize="8.0" vTextAlign="Middle">
+      <text>Selected currency only. Dash = unavailable or not applicable. Gap = active projects with approved comparable funding.</text>
+    </element>
+    <element kind="textField" uuid="d8c45a1c-82a6-45ff-97ec-e308cd5a1215" x="675" y="6" width="80" height="20" forecolor="#142D49" fontSize="9.0" hTextAlign="Right">
+      <expression>"PAGE " + $V{PAGE_NUMBER} + " / "</expression>
+    </element>
+    <element kind="textField" uuid="40eff40d-03b8-477e-919b-9b960d0e14b0" x="755" y="6" width="47" height="20" forecolor="#142D49" fontSize="9.0" evaluationTime="Report">
+      <expression>$V{PAGE_NUMBER}</expression>
+    </element>
+  </pageFooter>
+  <summary height="500" splitType="Prevent"><element kind="staticText" uuid="ac2292a5-6f76-4fb8-b568-4ba83ff2172f" x="0" y="0" width="802" height="26" fontSize="22" bold="true" forecolor="#142D49"><text>Financial Analysis</text></element><element kind="textField" uuid="58b75624-c6de-4fba-be08-23a07048d3f7" x="0" y="29" width="802" height="18" fontSize="12" bold="true" forecolor="#245B78"><expression>"Cumulative financial performance / " + $P{REPORT_CURRENCY}</expression></element><element kind="image" uuid="bc7d7e85-3b66-4059-ada8-91e7946cf90d" x="0" y="48" width="802" height="190" scaleImage="FillFrame"><expression>((java.util.function.Supplier&lt;java.awt.Image&gt;) () -&gt; {
+java.awt.image.BufferedImage im=new java.awt.image.BufferedImage(1604,520,java.awt.image.BufferedImage.TYPE_INT_RGB);
+java.awt.Graphics2D g=im.createGraphics(); g.setColor(java.awt.Color.WHITE);g.fillRect(0,0,1604,520);g.setRenderingHint(java.awt.RenderingHints.KEY_ANTIALIASING,java.awt.RenderingHints.VALUE_ANTIALIAS_ON);
+String[] rows=$F{regional_chart}==null?new String[0]:$F{regional_chart}.split("\\n"); int n=rows.length; double[][] v=new double[3][n+1]; double max=0;
+for(int i=0;i&lt;n;i++){String[] p=rows[i].split("\\t");for(int j=0;j&lt;3;j++){v[j][i+1]=v[j][i]+Double.parseDouble(p[j]);max=Math.max(max,v[j][i+1]);}}
+max=Math.max(1,max); int l=150,rr=1530,top=30,bot=405;g.setFont(new java.awt.Font("SansSerif",0,20));
+for(int i=0;i&lt;=4;i++){int y=bot-(bot-top)*i/4;g.setColor(java.awt.Color.decode("#DCE4E9"));g.drawLine(l,y,rr,y);g.setColor(java.awt.Color.decode("#475569"));String label=String.format(java.util.Locale.US,"%,.0f",max*i/4);g.drawString(label,l-12-g.getFontMetrics().stringWidth(label),y+7);}
+String[] colors={"#245B78","#79A64A","#E8B84D"};String[] names={"Budget","Approved funding","Disbursed"};
+for(int j=0;j&lt;3;j++){g.setColor(java.awt.Color.decode(colors[j]));g.setStroke(new java.awt.BasicStroke(4));for(int i=1;i&lt;=n;i++){int x=l+(rr-l)*i/Math.max(1,n),px=l+(rr-l)*(i-1)/Math.max(1,n);int y=bot-(int)((bot-top)*v[j][i]/max),py=bot-(int)((bot-top)*v[j][i-1]/max);g.drawLine(px,py,x,y);if(n&lt;=30)g.fillOval(x-4,y-4,8,8);}int x=200+j*450;g.drawLine(x,490,x+45,490);g.setColor(java.awt.Color.decode("#142D49"));g.drawString(names[j],x+55,497);}
+g.setColor(java.awt.Color.decode("#475569"));int step=Math.max(1,(n+9)/10);for(int i=0;i&lt;=n;i++){if(i%step==0||i==n){int x=l+(rr-l)*i/Math.max(1,n);g.drawString(i==0?"0":"P"+i,x-10,435);}}if(n==0)g.drawString("No matching financial records",550,220);g.dispose();return im;}).get()</expression></element><element kind="staticText" uuid="746e147e-626a-4844-89d1-bdf737c071a6" x="0" y="240" width="802" height="13" fontSize="8" forecolor="#64748B"><text>Cumulative totals in register order (newest project ID first); not a time series.</text></element><element kind="staticText" uuid="70924e48-dd74-47c2-9e23-972ed4a0f214" x="0" y="260" width="385" height="19" fontSize="12" bold="true" forecolor="#245B78"><text>Funding coverage</text></element><element kind="staticText" uuid="5fef5580-9c09-4bfd-a1e9-69b1b5f4295a" x="410" y="260" width="392" height="19" fontSize="12" bold="true" forecolor="#245B78"><text>Budget composition by region</text></element><element kind="image" uuid="bce98275-122b-4ef5-9e21-1a2bbd99e5f6" x="0" y="280" width="390" height="110" scaleImage="RetainShape"><expression>((java.util.function.Supplier&lt;java.awt.Image&gt;) () -&gt; {java.awt.image.BufferedImage im=new java.awt.image.BufferedImage(780,220,java.awt.image.BufferedImage.TYPE_INT_RGB);java.awt.Graphics2D g=im.createGraphics();g.setColor(java.awt.Color.WHITE);g.fillRect(0,0,780,220);g.setRenderingHint(java.awt.RenderingHints.KEY_ANTIALIASING,java.awt.RenderingHints.VALUE_ANTIALIAS_ON);double b=$F{total_budget}==null?0:$F{total_budget}.doubleValue(),a=$F{total_approved}==null?0:$F{total_approved}.doubleValue();double rate=b&gt;0?100*a/b:0;g.setColor(java.awt.Color.decode("#E8B84D"));g.fillOval(30,10,200,200);g.setColor(java.awt.Color.decode("#245B78"));g.fillArc(30,10,200,200,90,-(int)Math.round(360*Math.min(100,Math.max(0,rate))/100));g.setColor(java.awt.Color.WHITE);g.fillOval(65,45,130,130);g.setColor(java.awt.Color.decode("#142D49"));g.setFont(new java.awt.Font("SansSerif",1,29));String label=b&gt;0?String.format(java.util.Locale.US,"%.1f%%",rate):"N/A";g.drawString(label,130-g.getFontMetrics().stringWidth(label)/2,120);g.setFont(new java.awt.Font("SansSerif",0,22));g.drawString("Approved / portfolio budget",260,65);g.drawString(String.format(java.util.Locale.US,"Approved: %,.2f",a),260,110);g.drawString(String.format(java.util.Locale.US,"Budget: %,.2f",b),260,150);g.dispose();return im;}).get()</expression></element><element kind="image" uuid="77e2e46b-c75d-47eb-8316-6e781680c5b6" x="410" y="280" width="390" height="110" scaleImage="RetainShape"><expression>((java.util.function.Supplier&lt;java.awt.Image&gt;) () -&gt; {java.awt.image.BufferedImage im=new java.awt.image.BufferedImage(780,220,java.awt.image.BufferedImage.TYPE_INT_RGB);java.awt.Graphics2D g=im.createGraphics();g.setColor(java.awt.Color.WHITE);g.fillRect(0,0,780,220);g.setRenderingHint(java.awt.RenderingHints.KEY_ANTIALIASING,java.awt.RenderingHints.VALUE_ANTIALIAS_ON);String[] rows=$F{region_breakdown}==null?new String[0]:$F{region_breakdown}.split("\\n");java.util.List&lt;String[]&gt; list=new java.util.ArrayList&lt;&gt;();double total=0;for(String row:rows){String[] p=row.split("\\t");if(p.length&gt;=4&amp;&amp;Double.parseDouble(p[1])&gt;0){list.add(p);total+=Double.parseDouble(p[1]);}}list.sort((a,b)-&gt;Double.compare(Double.parseDouble(b[1]),Double.parseDouble(a[1])));String[] colors={"#245B78","#79A64A","#E8B84D","#8298A6","#B4C7A0"};double remaining=0;for(int i=4;i&lt;list.size();i++)remaining+=Double.parseDouble(list.get(i)[1]);if(list.size()&gt;4){list=new java.util.ArrayList&lt;&gt;(list.subList(0,4));list.add(new String[]{"Other",String.valueOf(remaining)});}int x=0;g.setFont(new java.awt.Font("SansSerif",0,20));for(int i=0;i&lt;list.size();i++){String[] p=list.get(i);double share=Double.parseDouble(p[1])/total;int w=i==list.size()-1?780-x:(int)Math.round(780*share);g.setColor(java.awt.Color.decode(colors[i]));g.fillRect(x,0,Math.max(0,w-2),105);x+=w;int lx=(i%2)*390,ly=130+(i/2)*29;g.fillRect(lx,ly-14,15,15);g.setColor(java.awt.Color.decode("#142D49"));String name=p[0].length()&gt;23?p[0].substring(0,20)+"...":p[0];g.drawString(name+String.format(java.util.Locale.US,"  %.1f%%",share*100),lx+23,ly);}if(total==0){g.setColor(java.awt.Color.GRAY);g.drawString("No budget data",20,60);}g.dispose();return im;}).get()</expression></element><element kind="line" uuid="46d01c3f-f537-4128-8122-cce97be31154" x="0" y="397" width="802" height="1" forecolor="#DCE4E9"/><element kind="staticText" uuid="1f62a364-7cb1-48e6-bb8c-c386c01d4dc1" x="0" y="404" width="390" height="18" fontSize="12" bold="true" forecolor="#245B78"><text>Identified funding gaps</text></element><element kind="textField" uuid="51daf867-8485-472a-b0c1-9caa5147cbc3" x="0" y="425" width="390" height="70" fontSize="10" textAdjust="ScaleFont"><expression>$F{gap_list}==null?"No identified funding gaps":$F{gap_list}</expression></element><element kind="staticText" uuid="96853a97-dbf4-473d-a472-2bfd25ebdd6b" x="410" y="404" width="392" height="18" fontSize="12" bold="true" forecolor="#245B78"><text>Management insights</text></element><element kind="textField" uuid="e3586e84-3e92-43d9-8cfc-71baa662eaa7" x="410" y="425" width="392" height="70" fontSize="10" textAdjust="ScaleFont"><expression>($F{gap_count}==null?0L:$F{gap_count}) + " active project(s) with identified funding gaps. " + ($F{total_rate}==null?"Disbursement rate unavailable.":"Disbursement rate: "+$F{total_rate}.toPlainString()+"% of committed funding.")</expression></element></summary></jasperReport>

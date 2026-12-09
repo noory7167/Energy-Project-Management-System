@@ -2,27 +2,14 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.chart.*?>
 <?import javafx.scene.control.*?>
-<?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.image.*?>
 <ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.energy.pmu.controllers.ReportsController" fitToWidth="true" hbarPolicy="NEVER" styleClass="dashboard-scroll">
-    <content>
-        <VBox spacing="14" styleClass="dashboard-content">
-            <padding>
-                <Insets top="20" right="20" bottom="20" left="20"/>
-            </padding>
-            <HBox styleClass="report-photo-hero" alignment="CENTER_LEFT" spacing="20" minHeight="138" prefHeight="138">
-                <VBox spacing="6" HBox.hgrow="ALWAYS">
-                    <Label text="STRATEGIC INTELLIGENCE" styleClass="analytics-eyebrow"/>
-                    <Label text="Energy Portfolio Analytics" styleClass="analytics-hero-title" wrapText="true"/>
-                    <Label text="Transform project data into actionable insights." styleClass="analytics-hero-subtitle" wrapText="true"/>
-                    <Button fx:id="btnGenerateReport" text="Generate Portfolio Report" styleClass="primary-button"/>
-                </VBox>
-            </HBox>
-            <VBox spacing="6" styleClass="report-surface">
+    <content><VBox spacing="8"><padding><Insets top="10" right="20" bottom="10" left="20"/></padding><StackPane minHeight="105" prefHeight="105" styleClass="report-builder-hero"><HBox spacing="16" alignment="CENTER_LEFT" style="-fx-padding: 20;"><VBox spacing="5" HBox.hgrow="ALWAYS"><Label text="Report Builder" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: white;"/><Label text="Configure a report using live project data." styleClass="analytics-caption" style="-fx-text-fill: white;"/></VBox></HBox></StackPane><VBox spacing="3" styleClass="report-surface" style="-fx-padding: 8 14;">
                 <HBox alignment="CENTER_LEFT">
-                    <Label text="Analytics Filters" styleClass="analytics-section-title"/>
+                    <Label text="Report Filters" styleClass="analytics-section-title"/>
                     <Region HBox.hgrow="ALWAYS"/>
-                    <Button fx:id="btnReset" text="Reset Filters" styleClass="text-button"/>
+                    <Button fx:id="btnReset" text="Reset Filters" styleClass="text-button" style="-fx-pref-height: 28; -fx-min-height: 28;"/>
                 </HBox>
                 <HBox spacing="12">
                     <VBox spacing="6" HBox.hgrow="ALWAYS">
@@ -43,10 +30,10 @@
                     </VBox>
                 </HBox>
             </VBox>
-            <HBox spacing="0" styleClass="report-metrics">
+            <TabPane fx:id="reportTabs" tabClosingPolicy="UNAVAILABLE" styleClass="report-builder-tabs"><tabs><Tab text="Report Builder"><content><HBox spacing="14" alignment="TOP_LEFT"><padding><Insets top="8" bottom="8"/></padding><VBox spacing="8" prefWidth="310" minWidth="250" styleClass="report-surface"><Label text="Report configuration" styleClass="analytics-section-title"/><Label text="Report type" styleClass="analytics-label"/><ComboBox fx:id="cmbReportType" maxWidth="Infinity"/><Label fx:id="lblReportDescription" wrapText="true" styleClass="analytics-caption"/><Separator/><Label text="Report scope" styleClass="analytics-section-title"/><Label fx:id="lblMatchCount" styleClass="analytics-label"/><Label text="The preview shows matching project records. PDF preview opens the generated document." wrapText="true" styleClass="analytics-caption"/><Button fx:id="btnPreviewOverview" text="Preview PDF" maxWidth="Infinity" styleClass="secondary-button"/><Button fx:id="btnExportOverview" text="Export PDF" maxWidth="Infinity" styleClass="primary-button"/><Label fx:id="lblBuilderStatus" wrapText="true" styleClass="analytics-caption"/></VBox><VBox spacing="10" HBox.hgrow="ALWAYS" minWidth="0" styleClass="report-surface"><Label text="Data preview" styleClass="analytics-section-title"/><Label text="Project records matching the current filters" styleClass="analytics-caption"/><TableView fx:id="tblReportPreview" prefHeight="300" maxHeight="300" fixedCellSize="34"><columns><TableColumn fx:id="colProjectName" text="Project" prefWidth="220"/><TableColumn fx:id="colArea" text="Area" prefWidth="100"/><TableColumn fx:id="colStatus" text="Status" prefWidth="150"/><TableColumn fx:id="colBudget" text="Budget" prefWidth="130"/></columns></TableView></VBox></HBox></content></Tab><Tab text="Analytics"><content><VBox spacing="10" fx:id="analyticsContent" styleClass="report-analytics-content"><HBox spacing="0" styleClass="report-metrics">
                 <VBox styleClass="report-metric" spacing="5" prefWidth="0" HBox.hgrow="ALWAYS" minWidth="0">
                     <Label fx:id="lblBudgetIcon"/>
-                    <Label text="Portfolio Budget" styleClass="analytics-label"/>
+                    <Label text="Total Budget" styleClass="analytics-label"/>
                     <Label fx:id="lblPortfolioBudget" text="—" wrapText="true" styleClass="analytics-value"/>
                     <Label text="Effective project budgets" wrapText="true" styleClass="analytics-caption"/>
                 </VBox>
@@ -66,218 +53,67 @@
                     <Label fx:id="lblGapIcon"/>
                     <Label text="Funding Gap" styleClass="analytics-label"/>
                     <Label fx:id="lblFundingGap" text="—" wrapText="true" styleClass="analytics-value"/>
-                    <Label text="Identified approved funding shortfall" wrapText="true" styleClass="analytics-caption"/>
+                    <Label text="Approved funding shortfall" wrapText="true" styleClass="analytics-caption"/>
                 </VBox>
             </HBox>
-            <HBox spacing="14">
-                <VBox spacing="10" styleClass="report-surface" prefWidth="180" HBox.hgrow="ALWAYS" minWidth="0">
+            <HBox spacing="10">
+                <VBox spacing="4" styleClass="report-surface, report-chart-card" prefWidth="0" HBox.hgrow="ALWAYS" minWidth="0">
                     <Label text="Financial Performance" styleClass="analytics-section-title"/>
                     <Label text="Budget, funding and disbursement" styleClass="analytics-caption"/>
-                    <BarChart fx:id="chartFinancial" prefHeight="220" animated="true" legendVisible="true">
+                    <BarChart fx:id="chartFinancial" prefHeight="190" animated="false" legendVisible="true" minHeight="190" maxHeight="190" minWidth="0">
                         <xAxis>
-                            <CategoryAxis/>
+                            <CategoryAxis tickLabelsVisible="true" tickMarkVisible="true"/>
                         </xAxis>
                         <yAxis>
-                            <NumberAxis forceZeroInRange="true"/>
+                            <NumberAxis forceZeroInRange="true" tickLabelsVisible="true" tickMarkVisible="true"/>
                         </yAxis>
                     </BarChart>
                 </VBox>
-                <VBox spacing="10" styleClass="report-surface" prefWidth="0" HBox.hgrow="ALWAYS" minWidth="0">
+                <VBox spacing="4" styleClass="report-surface, report-chart-card" prefWidth="0" HBox.hgrow="ALWAYS" minWidth="0">
                     <Label text="Sector Distribution" styleClass="analytics-section-title"/>
                     <Label text="Projects by energy sector" styleClass="analytics-caption"/>
-                    <PieChart fx:id="chartSectors" prefHeight="220" animated="true" labelsVisible="true" legendVisible="true"/>
+                    <PieChart fx:id="chartSectors" prefHeight="190" animated="false" labelsVisible="true" legendVisible="true" minHeight="190" maxHeight="190" minWidth="0"/>
                 </VBox>
             </HBox>
-            <VBox spacing="12" styleClass="report-surface">
-                <Label text="Management Attention" styleClass="analytics-section-title"/>
-                <Label text="Projects requiring management review" styleClass="analytics-caption"/>
+            <HBox spacing="10">
+                <VBox spacing="4" styleClass="report-surface, report-chart-card" prefWidth="0" HBox.hgrow="ALWAYS" minWidth="0">
+                    <Label text="Project Lifecycle" styleClass="analytics-section-title"/>
+                    <Label text="Distribution across project stages" styleClass="analytics-caption"/>
+                    <BarChart fx:id="chartLifecycle" prefHeight="190" legendVisible="false" animated="false" minHeight="190" maxHeight="190" minWidth="0">
+                        <xAxis>
+                            <CategoryAxis tickLabelsVisible="true" tickMarkVisible="true"/>
+                        </xAxis>
+                        <yAxis>
+                            <NumberAxis forceZeroInRange="true" tickLabelsVisible="true" tickMarkVisible="true"/>
+                        </yAxis>
+                    </BarChart>
+                </VBox>
+                <VBox spacing="4" styleClass="report-surface, report-chart-card" prefWidth="0" HBox.hgrow="ALWAYS" minWidth="0">
+                    <Label text="Regional Distribution" styleClass="analytics-section-title"/>
+                    <Label text="Projects by area" styleClass="analytics-caption"/>
+                    <BarChart fx:id="chartAreas" prefHeight="190" legendVisible="false" animated="false" minHeight="190" maxHeight="190" minWidth="0">
+                        <xAxis>
+                            <NumberAxis forceZeroInRange="true" tickLabelsVisible="true" tickMarkVisible="true"/>
+                        </xAxis>
+                        <yAxis>
+                            <CategoryAxis tickLabelsVisible="true" tickMarkVisible="true"/>
+                        </yAxis>
+                    </BarChart>
+                </VBox>
+            </HBox>
+        <VBox spacing="6" styleClass="report-surface, report-review-card">
+                <Label text="Projects Requiring Review" styleClass="analytics-section-title"/>
                 <HBox spacing="12">
-                    <VBox spacing="8" styleClass="analytics-alert-red" prefWidth="0" HBox.hgrow="ALWAYS">
+                    <VBox spacing="8" styleClass="report-surface" prefWidth="0" HBox.hgrow="ALWAYS">
                         <Label text="Overdue Projects"/>
                         <Label fx:id="lblOverdueCount" text="—" styleClass="analytics-value"/>
                         <Button fx:id="btnViewOverdue" text="Review Projects" styleClass="text-button"/>
                     </VBox>
-                    <VBox spacing="8" styleClass="analytics-alert-gold" prefWidth="0" HBox.hgrow="ALWAYS">
+                    <VBox spacing="8" styleClass="report-surface" prefWidth="0" HBox.hgrow="ALWAYS">
                         <Label text="Projects with Funding Gaps"/>
                         <Label fx:id="lblGapCount" text="—" styleClass="analytics-value"/>
                         <Button fx:id="btnViewGaps" text="Review Funding Gaps" styleClass="text-button"/>
                     </VBox>
                 </HBox>
             </VBox>
-            
-
-<!-- Report Center -->
-
-<VBox spacing="14" styleClass="report-surface">
-
-    <Label text="Report Center"
-           styleClass="analytics-section-title"/>
-
-    <Label text="Explore, preview and export professional reports."
-           styleClass="analytics-caption"/>
-
-    <HBox spacing="14">
-
-        <!-- Projects Overview -->
-
-        <VBox prefWidth="0"
-              HBox.hgrow="ALWAYS"
-              styleClass="report-cover-card, projects-cover">
-
-            <VBox spacing="8"
-                  VBox.vgrow="ALWAYS"
-                  styleClass="report-card-body">
-
-                <Region VBox.vgrow="ALWAYS"/>
-
-                <HBox alignment="CENTER_LEFT" spacing="8">
-                    <Label fx:id="lblOverviewReportIcon"/>
-                    <Label text="Projects Overview"
-                           wrapText="true"
-                           styleClass="report-card-title"/>
-                </HBox>
-
-                <Label text="Project register, budgets and status summary."
-                       wrapText="true"
-                       minHeight="42"
-                       styleClass="analytics-caption"/>
-
-                <HBox spacing="8" alignment="CENTER_LEFT">
-
-                    <Button fx:id="btnPreviewOverview"
-                            text="Preview"
-                            disable="true"
-                            styleClass="secondary-button"/>
-
-                    <Region HBox.hgrow="ALWAYS"/>
-
-                    <Button fx:id="btnExportOverview"
-                            text="PDF"
-                            styleClass="primary-button"/>
-
-                </HBox>
-
-            </VBox>
-
-        </VBox>
-
-        <!-- Financial Performance -->
-
-        <VBox prefWidth="0"
-              HBox.hgrow="ALWAYS"
-              styleClass="report-cover-card, financial-cover">
-
-            <VBox spacing="8"
-                  VBox.vgrow="ALWAYS"
-                  styleClass="report-card-body">
-
-                <Region VBox.vgrow="ALWAYS"/>
-
-                <HBox alignment="CENTER_LEFT" spacing="8">
-                    <Label fx:id="lblFinancialReportIcon"/>
-                    <Label text="Financial Performance"
-                           wrapText="true"
-                           styleClass="report-card-title"/>
-                </HBox>
-
-                <Label text="Funding, disbursement and financial gaps."
-                       wrapText="true"
-                       minHeight="42"
-                       styleClass="analytics-caption"/>
-
-                <HBox spacing="8" alignment="CENTER_LEFT">
-
-                    <Button fx:id="btnPreviewFinancial"
-                            text="Preview"
-                            disable="true"
-                            styleClass="secondary-button"/>
-
-                    <Region HBox.hgrow="ALWAYS"/>
-
-                    <Button fx:id="btnExportFinancial"
-                            text="PDF"
-                            styleClass="primary-button"/>
-
-                </HBox>
-
-            </VBox>
-
-        </VBox>
-
-        <!-- Portfolio Intelligence -->
-
-        <VBox prefWidth="0"
-              HBox.hgrow="ALWAYS"
-              styleClass="report-cover-card, portfolio-cover">
-
-            <VBox spacing="8"
-                  VBox.vgrow="ALWAYS"
-                  styleClass="report-card-body">
-
-                <Region VBox.vgrow="ALWAYS"/>
-
-                <HBox alignment="CENTER_LEFT" spacing="8">
-                    <Label fx:id="lblPortfolioReportIcon"/>
-                    <Label text="Portfolio Intelligence"
-                           wrapText="true"
-                           styleClass="report-card-title"/>
-                </HBox>
-
-                <Label text="Comprehensive strategic portfolio analysis."
-                       wrapText="true"
-                       minHeight="42"
-                       styleClass="analytics-caption"/>
-
-                <HBox spacing="8" alignment="CENTER_LEFT">
-
-                    <Button fx:id="btnPreviewPortfolio"
-                            text="Preview"
-                            disable="true"
-                            styleClass="secondary-button"/>
-
-                    <Region HBox.hgrow="ALWAYS"/>
-
-                    <Button fx:id="btnExportPortfolio"
-                            text="PDF"
-                            styleClass="primary-button"/>
-
-                </HBox>
-
-            </VBox>
-
-        </VBox>
-
-    </HBox>
-
-</VBox>
-
-
-            <HBox spacing="14">
-                <VBox spacing="10" styleClass="report-surface" prefWidth="0" HBox.hgrow="ALWAYS" minWidth="0">
-                    <Label text="Project Lifecycle" styleClass="analytics-section-title"/>
-                    <Label text="Distribution across project stages" styleClass="analytics-caption"/>
-                    <BarChart fx:id="chartLifecycle" prefHeight="220" legendVisible="false" animated="true">
-                        <xAxis>
-                            <CategoryAxis/>
-                        </xAxis>
-                        <yAxis>
-                            <NumberAxis forceZeroInRange="true"/>
-                        </yAxis>
-                    </BarChart>
-                </VBox>
-                <VBox spacing="10" styleClass="report-surface" prefWidth="0" HBox.hgrow="ALWAYS" minWidth="0">
-                    <Label text="Regional Distribution" styleClass="analytics-section-title"/>
-                    <Label text="Project activity across locations" styleClass="analytics-caption"/>
-                    <BarChart fx:id="chartAreas" prefHeight="220" legendVisible="false" animated="true">
-                        <xAxis>
-                            <NumberAxis forceZeroInRange="true"/>
-                        </xAxis>
-                        <yAxis>
-                            <CategoryAxis/>
-                        </yAxis>
-                    </BarChart>
-                </VBox>
-            </HBox>
-        </VBox>
-    </content>
-</ScrollPane>
+            </VBox></content></Tab></tabs></TabPane><VBox visible="false" managed="false"><Button fx:id="btnGenerateReport"/><Button fx:id="btnExportFinancial"/><Button fx:id="btnExportPortfolio"/><Label fx:id="lblOverviewReportIcon"/><Label fx:id="lblFinancialReportIcon"/><Label fx:id="lblPortfolioReportIcon"/></VBox></VBox></content></ScrollPane>
