@@ -1564,3 +1564,616 @@
 .energy-kpi-teal { -fx-background-color: #EAF7F8; -fx-border-color: #C6E5E8; }
 .energy-kpi-gold { -fx-background-color: #FFF7E7; -fx-border-color: #F0DFB5; }
 .energy-kpi-blue:hover, .energy-kpi-green:hover, .energy-kpi-teal:hover, .energy-kpi-gold:hover { -fx-effect: dropshadow(gaussian, rgba(20,45,73,0.15), 12, 0.15, 0, 3); }
+
+/* =========================================
+   REPORTS & ANALYTICS
+   ========================================= */
+
+/* Hero Section */
+
+.analytics-hero {
+    -fx-background-color: linear-gradient(
+        to right, #142D49, #174B59, #168B70
+    );
+    -fx-background-radius: 16;
+    -fx-padding: 22;
+    -fx-effect: dropshadow(
+        gaussian, rgba(20,45,73,0.15), 16, 0, 0, 5
+    );
+}
+
+.analytics-eyebrow {
+    -fx-text-fill: #E8B84D;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+}
+
+.analytics-hero-title {
+    -fx-text-fill: white;
+    -fx-font-size: 27px;
+    -fx-font-weight: bold;
+}
+
+.analytics-hero-subtitle {
+    -fx-text-fill: #D5E7EC;
+    -fx-font-size: 13px;
+}
+
+.analytics-hero .primary-button {
+    -fx-background-color: white;
+    -fx-text-fill: #142D49;
+    -fx-background-radius: 8;
+    -fx-padding: 10 18;
+    -fx-cursor: hand;
+}
+
+.analytics-hero .primary-button:hover {
+    -fx-background-color: #E8B84D;
+}
+
+/* General Cards */
+
+.analytics-card {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 12;
+    -fx-border-width: 1;
+    -fx-padding: 18;
+}
+
+.analytics-section-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #142D49;
+}
+
+.analytics-label {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #475569;
+}
+
+.analytics-caption {
+    -fx-font-size: 11px;
+    -fx-text-fill: #64748B;
+}
+
+/* Filter Controls */
+
+.analytics-card .combo-box {
+    -fx-background-color: #F8FAFC;
+    -fx-background-radius: 7;
+    -fx-border-color: #DCE4ED;
+    -fx-border-radius: 7;
+    -fx-font-size: 12px;
+    -fx-cursor: hand;
+}
+
+.analytics-card .combo-box:hover {
+    -fx-border-color: #168B70;
+}
+
+.analytics-card .combo-box:focused {
+    -fx-border-color: #168B70;
+}
+
+/* Financial KPI Cards */
+
+.analytics-kpi {
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-border-width: 1;
+    -fx-padding: 16;
+    -fx-min-height: 140;
+    -fx-min-width: 0;
+}
+
+.analytics-kpi:hover {
+    -fx-effect: dropshadow(
+        gaussian, rgba(20,45,73,0.12), 14, 0, 0, 4
+    );
+}
+
+.analytics-blue {
+    -fx-background-color: linear-gradient(
+        to bottom right, #FFFFFF, #EAF2FF
+    );
+    -fx-border-color: #C7DAF8;
+}
+
+.analytics-green {
+    -fx-background-color: linear-gradient(
+        to bottom right, #FFFFFF, #E7F8F0
+    );
+    -fx-border-color: #B8E5D2;
+}
+
+.analytics-cyan {
+    -fx-background-color: linear-gradient(
+        to bottom right, #FFFFFF, #E6F7FA
+    );
+    -fx-border-color: #B9E3EA;
+}
+
+.analytics-gold {
+    -fx-background-color: linear-gradient(
+        to bottom right, #FFFFFF, #FFF5DF
+    );
+    -fx-border-color: #F0DCA8;
+}
+
+.analytics-value {
+    -fx-font-size: 23px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #142D49;
+}
+
+.analytics-blue .analytics-value {
+    -fx-text-fill: #2563EB;
+}
+
+.analytics-green .analytics-value {
+    -fx-text-fill: #168B70;
+}
+
+.analytics-cyan .analytics-value {
+    -fx-text-fill: #0891B2;
+}
+
+.analytics-gold .analytics-value {
+    -fx-text-fill: #A16207;
+}
+
+/* Charts */
+
+.analytics-card .chart {
+    -fx-background-color: transparent;
+    -fx-padding: 5;
+}
+
+.analytics-card .chart-plot-background {
+    -fx-background-color: transparent;
+}
+
+.analytics-card .chart-horizontal-grid-lines {
+    -fx-stroke: #E2E8F0;
+    -fx-stroke-dash-array: 4 4;
+}
+
+.analytics-card .chart-vertical-grid-lines {
+    -fx-stroke: transparent;
+}
+
+.analytics-card .axis {
+    -fx-tick-label-fill: #64748B;
+    -fx-tick-label-font-size: 10px;
+}
+
+.analytics-card .chart-legend {
+    -fx-background-color: transparent;
+    -fx-padding: 8;
+}
+
+.analytics-card .chart-legend-item {
+    -fx-text-fill: #475569;
+    -fx-font-size: 11px;
+}
+
+.analytics-card .chart-bar {
+    -fx-background-radius: 4 4 0 0;
+}
+
+.analytics-card .default-color0.chart-bar {
+    -fx-bar-fill: #142D49;
+}
+
+.analytics-card .default-color1.chart-bar {
+    -fx-bar-fill: #168B70;
+}
+
+.analytics-card .default-color2.chart-bar {
+    -fx-bar-fill: #E8B84D;
+}
+
+.analytics-card .chart-bar:hover {
+    -fx-opacity: 0.75;
+}
+
+.analytics-card .default-color0.chart-pie {
+    -fx-pie-color: #168B70;
+}
+
+.analytics-card .default-color1.chart-pie {
+    -fx-pie-color: #142D49;
+}
+
+.analytics-card .default-color2.chart-pie {
+    -fx-pie-color: #E8B84D;
+}
+
+.analytics-card .default-color3.chart-pie {
+    -fx-pie-color: #2563EB;
+}
+
+.analytics-card .default-color4.chart-pie {
+    -fx-pie-color: #0891B2;
+}
+
+.analytics-card .default-color5.chart-pie {
+    -fx-pie-color: #8B5CF6;
+}
+
+.analytics-card .chart-pie {
+    -fx-border-color: white;
+    -fx-border-width: 2;
+}
+
+.analytics-card .chart-pie-label {
+    -fx-fill: #475569;
+    -fx-font-size: 11px;
+}
+
+/* Management Attention */
+
+.analytics-alert-red {
+    -fx-background-color: #FFF1F2;
+    -fx-background-radius: 10;
+    -fx-border-color: #FECDD3;
+    -fx-border-radius: 10;
+    -fx-padding: 16;
+}
+
+.analytics-alert-red .label {
+    -fx-text-fill: #B91C1C;
+}
+
+.analytics-alert-gold {
+    -fx-background-color: #FFFBEB;
+    -fx-background-radius: 10;
+    -fx-border-color: #FDE68A;
+    -fx-border-radius: 10;
+    -fx-padding: 16;
+}
+
+.analytics-alert-gold .label {
+    -fx-text-fill: #A16207;
+}
+
+.analytics-alert-red:hover,
+.analytics-alert-gold:hover {
+    -fx-effect: dropshadow(
+        gaussian, rgba(20,45,73,0.08), 12, 0, 0, 3
+    );
+}
+
+/* Report Center */
+
+.analytics-report-row {
+    -fx-background-color: #F8FAFC;
+    -fx-background-radius: 9;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 9;
+    -fx-padding: 14;
+}
+
+.analytics-report-row:hover {
+    -fx-background-color: #EDF7F3;
+    -fx-border-color: #A7D8C5;
+}
+
+.analytics-report-title {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #142D49;
+}
+/* Compact Reports Layout */
+
+.analytics-hero {
+    -fx-padding: 16;
+}
+
+.analytics-hero-title {
+    -fx-font-size: 24px;
+}
+
+.analytics-card {
+    -fx-padding: 14;
+}
+
+.analytics-kpi {
+    -fx-padding: 12;
+    -fx-min-height: 115;
+    -fx-spacing: 5;
+}
+
+.analytics-value {
+    -fx-font-size: 20px;
+}
+
+.analytics-section-title {
+    -fx-font-size: 15px;
+}
+
+.analytics-report-row {
+    -fx-padding: 10;
+}
+
+.analytics-alert-red,
+.analytics-alert-gold {
+    -fx-padding: 12;
+}
+
+.analytics-card .chart {
+    -fx-pref-height: 220;
+}
+
+/* ==============================
+   REPORTS - PROFESSIONAL DESIGN
+   ============================== */
+
+.report-photo-hero {
+    -fx-background-color: #142D49;
+    -fx-background-image:
+        url("../images/energy-banner.jpg");
+
+    -fx-background-size: 48% auto;
+    -fx-background-position: right center;
+    -fx-background-repeat: no-repeat;
+
+    -fx-background-radius: 10;
+    -fx-background-insets: 0;
+    -fx-padding: 18 24;
+    -fx-min-height: 150;
+}
+.report-photo-hero .analytics-hero-title {
+    -fx-font-size: 25px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.report-photo-hero .analytics-eyebrow {
+    -fx-font-size: 10px;
+    -fx-text-fill: #D6E8DF;
+}
+
+.report-photo-hero .analytics-hero-subtitle {
+    -fx-font-size: 12px;
+    -fx-text-fill: #E2E8F0;
+}
+
+.report-photo-hero .primary-button {
+    -fx-background-color: white;
+    -fx-text-fill: #142D49;
+    -fx-background-radius: 6;
+    -fx-font-size: 12px;
+}
+
+.report-photo-hero .primary-button:hover {
+    -fx-background-color: #E2F3ED;
+}
+
+/* Clean white surfaces */
+
+.report-surface {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 10;
+    -fx-padding: 14;
+}
+
+/* Unified financial metrics */
+
+.report-metrics {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 10;
+    -fx-padding: 12 0;
+}
+
+.report-metric {
+    -fx-padding: 8 16;
+    -fx-border-color: transparent #E2E8F0
+                      transparent transparent;
+    -fx-border-width: 0 1 0 0;
+    -fx-background-color: transparent;
+}
+
+.report-metric-last {
+    -fx-border-width: 0;
+}
+
+.report-metric .analytics-value {
+    -fx-font-size: 21px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #142D49;
+}
+
+.report-metric .analytics-label {
+    -fx-font-size: 12px;
+    -fx-text-fill: #475569;
+}
+
+.report-metric .analytics-caption {
+    -fx-font-size: 11px;
+    -fx-text-fill: #64748B;
+}
+
+/* Report rows */
+
+.report-surface .analytics-report-row {
+    -fx-background-color: #F8FAFC;
+    -fx-background-radius: 7;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 7;
+    -fx-padding: 12;
+}
+
+.report-surface .analytics-report-row:hover {
+    -fx-background-color: #EDF6F2;
+    -fx-border-color: #B8DCCF;
+}
+
+/* ==============================
+   REPORT CENTER - COVER CARDS
+   ============================== */
+
+.report-cover-card {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 10;
+    -fx-border-width: 1;
+    -fx-min-width: 0;
+    -fx-spacing: 0;
+}
+
+.report-cover-card:hover {
+    -fx-border-color: #168B70;
+    -fx-effect: dropshadow(
+        gaussian,
+        rgba(20,45,73,0.10),
+        12, 0, 0, 3
+    );
+}
+
+.report-cover {
+    -fx-background-color: #142D49;
+    -fx-background-size: cover;
+    -fx-background-position: center;
+    -fx-background-repeat: no-repeat;
+    -fx-background-radius: 9 9 0 0;
+    -fx-min-height: 110;
+    -fx-max-height: 110;
+}
+
+.projects-cover {
+    -fx-background-image:
+        url("../images/report-projects.jpg");
+}
+
+.financial-cover {
+    -fx-background-image:
+        url("../images/report-financial.jpg");
+}
+
+.portfolio-cover {
+    -fx-background-image:
+        url("../images/report-portfolio.jpg");
+}
+
+.report-card-body {
+    -fx-padding: 14;
+    -fx-spacing: 10;
+}
+
+.report-card-title {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #142D49;
+}
+
+.report-card-body .analytics-caption {
+    -fx-font-size: 12px;
+    -fx-text-fill: #64748B;
+}
+
+.report-card-body .primary-button,
+.report-card-body .secondary-button {
+    -fx-font-size: 12px;
+    -fx-min-height: 32;
+    -fx-background-radius: 6;
+}
+
+
+/* ==============================
+   FULL IMAGE REPORT CARDS
+   ============================== */
+
+.report-cover-card {
+    -fx-background-size: cover;
+    -fx-background-position: center;
+    -fx-background-repeat: no-repeat;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-border-color: transparent;
+    -fx-min-height: 230;
+    -fx-min-width: 0;
+
+    -fx-effect: dropshadow(
+        gaussian,
+        rgba(20,45,73,0.16),
+        14, 0.05, 0, 4
+    );
+}
+
+.projects-cover {
+    -fx-background-image:
+        url("../images/report-projects.jpg");
+}
+
+.financial-cover {
+    -fx-background-image:
+        url("../images/report-financial.jpg");
+}
+
+.portfolio-cover {
+    -fx-background-image:
+        url("../images/report-portfolio.jpg");
+}
+
+.report-card-body {
+    -fx-background-color: linear-gradient(
+        to bottom,
+        rgba(10,25,45,0.05) 0%,
+        rgba(10,25,45,0.45) 40%,
+        rgba(10,25,45,0.95) 100%
+    );
+
+    -fx-background-radius: 12;
+    -fx-padding: 16;
+    -fx-spacing: 8;
+    -fx-min-height: 230;
+}
+
+.report-card-title {
+    -fx-text-fill: white;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.report-card-body .analytics-caption {
+    -fx-text-fill: #E2E8F0;
+    -fx-font-size: 12px;
+}
+
+.report-card-body .ikonli-font-icon {
+    -fx-icon-color: white;
+}
+
+.report-card-body .secondary-button {
+    -fx-background-color: rgba(255,255,255,0.15);
+    -fx-text-fill: white;
+    -fx-border-color: rgba(255,255,255,0.50);
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+}
+
+.report-card-body .primary-button {
+    -fx-background-color: #168B70;
+    -fx-text-fill: white;
+    -fx-background-radius: 6;
+}
+
+.report-cover-card:hover {
+    -fx-border-color: #168B70;
+
+    -fx-effect: dropshadow(
+        gaussian,
+        rgba(20,45,73,0.25),
+        20, 0.08, 0, 6
+    );
+}
+

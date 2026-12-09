@@ -1,293 +1,488 @@
+
 package com.energy.pmu.controllers;
 
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import org.kordamp.ikonli.javafx.FontIcon;
-import org.kordamp.ikonli.feather.Feather;
-import javafx.scene.control.Label;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
+import javafx.scene.control.*;
 import javafx.scene.layout.StackPane;
+import javafx.scene.paint.Color;
+import javafx.geometry.Pos;
+import javafx.geometry.Insets;
+
+import javafx.animation.FadeTransition;
+import javafx.animation.TranslateTransition;
+import javafx.animation.ParallelTransition;
+import javafx.util.Duration;
+
+import org.kordamp.ikonli.javafx.FontIcon;
+import org.kordamp.ikonli.feather.Feather;
+
 import java.io.IOException;
-import javafx.scene.control.Alert;
 import java.net.URL;
-import javafx.scene.control.TextField;
 
 public class MainLayoutController {
+
     @FXML private Button btnDashboard;
-@FXML private Button btnProjects;
-@FXML private Button btnOrganizations;
-@FXML private Button btnFunding;
-@FXML private Button btnTenders;
-@FXML private Button btnActivities;
-@FXML private Button btnReports;
-@FXML private Button btnUsers;
-@FXML private Button btnNotifications;
-@FXML private Button btnProfile;
-@FXML private Button btnLogout;
-@FXML private Label lblBrandIcon;
-@FXML private Button btnTopNotifications;
-@FXML private Label lblProfileIcon;
-@FXML private Label lblProfileArrow;
-@FXML private Label lblSearchIcon;
-@FXML private StackPane contentArea;
-@FXML private Label lblPageTitle;
-@FXML private Label lblPageSubtitle;
-@FXML private TextField txtGlobalSearch;
-private void setIcon(Button button, Feather icon) {
-    FontIcon fontIcon = new FontIcon(icon);
-    fontIcon.setIconSize(18);
-    fontIcon.setIconColor(
-        javafx.scene.paint.Color.web("#E2E8F0")
-    );
+    @FXML private Button btnProjects;
+    @FXML private Button btnOrganizations;
+    @FXML private Button btnFunding;
+    @FXML private Button btnTenders;
+    @FXML private Button btnActivities;
+    @FXML private Button btnReports;
+    @FXML private Button btnUsers;
+    @FXML private Button btnNotifications;
+    @FXML private Button btnProfile;
+    @FXML private Button btnLogout;
 
-    button.setGraphic(fontIcon);
-    button.setGraphicTextGap(12);
-}
-private static MainLayoutController instance;
-private Object currentController;
-@FXML
-private void initialize() {
-instance = this;
-    setIcon(btnDashboard, Feather.GRID);
-    setIcon(btnProjects, Feather.FOLDER);
-    setIcon(btnOrganizations, Feather.BRIEFCASE);
-    setIcon(btnFunding, Feather.DOLLAR_SIGN);
-    setIcon(btnTenders, Feather.FILE_TEXT);
-    setIcon(btnActivities, Feather.ACTIVITY);
-    setIcon(btnReports, Feather.BAR_CHART_2);
-    setIcon(btnUsers, Feather.USERS);
-    setIcon(btnNotifications, Feather.BELL);
-    setIcon(btnProfile, Feather.USER);
-    setIcon(btnLogout, Feather.LOG_OUT);
-    FontIcon logoIcon = new FontIcon(Feather.ZAP);
-logoIcon.setIconSize(28);
-logoIcon.setIconColor(javafx.scene.paint.Color.WHITE);
-lblBrandIcon.setGraphic(logoIcon);
-// Notification Icon
-FontIcon bellIcon = new FontIcon(Feather.BELL);
-bellIcon.setIconSize(20);
-bellIcon.setIconColor(javafx.scene.paint.Color.web("#142D49"));
-btnTopNotifications.setGraphic(bellIcon);
+    @FXML private Label lblBrandIcon;
+    @FXML private Button btnTopNotifications;
+    @FXML private Label lblProfileIcon;
+    @FXML private Label lblProfileArrow;
+    @FXML private Label lblSearchIcon;
 
-// Profile Icon
-FontIcon userIcon = new FontIcon(Feather.USER);
-userIcon.setIconSize(20);
-userIcon.setIconColor(javafx.scene.paint.Color.web("#168B70"));
-lblProfileIcon.setGraphic(userIcon);
+    @FXML private StackPane contentArea;
 
-// Profile Arrow
-FontIcon arrowIcon = new FontIcon(Feather.CHEVRON_DOWN);
-arrowIcon.setIconSize(16);
-arrowIcon.setIconColor(javafx.scene.paint.Color.web("#64748B"));
-lblProfileArrow.setGraphic(arrowIcon);
-FontIcon searchIcon = new FontIcon(Feather.SEARCH);
-searchIcon.setIconSize(17);
-searchIcon.setIconColor(
-    javafx.scene.paint.Color.web("#64748B")
-);
-lblSearchIcon.setGraphic(searchIcon);
-javafx.scene.layout.StackPane.setAlignment(
-    lblSearchIcon, javafx.geometry.Pos.CENTER_LEFT
-);
+    @FXML private Label lblPageTitle;
+    @FXML private Label lblPageSubtitle;
 
-javafx.scene.layout.StackPane.setMargin(
-    lblSearchIcon, new javafx.geometry.Insets(0, 0, 0, 12)
-);
-loadPage(
-    "Dashboard",
-    "Dashboard",
-    "Project Management Overview",
-    btnDashboard
-);
-setupGlobalSearch();
-}
-public void loadPage(String page, String title,
-                     String subtitle, Button activeButton) {
-if (!canLeaveCurrentPage()) {
-    return;
-}
-    try {
-        URL location = getClass().getResource(
-                "/fxml/" + page + ".fxml"
+    @FXML private TextField txtGlobalSearch;
+
+    private static MainLayoutController instance;
+
+    private Object currentController;
+
+    private ParallelTransition pageAnimation;
+
+    @FXML
+    private void initialize() {
+
+        instance = this;
+
+        setupIcons();
+
+        btnReports.setOnAction(
+                event -> openReports());
+
+        loadPage(
+                "Dashboard",
+                "Dashboard",
+                "Project Management Overview",
+                btnDashboard
         );
 
-        if (location == null) {
-            throw new IOException("Page not found: " + page);
+        setupGlobalSearch();
+    }
+
+    // ==============================
+    // ICONS
+    // ==============================
+
+    private void setupIcons() {
+
+        setIcon(btnDashboard, Feather.GRID);
+        setIcon(btnProjects, Feather.FOLDER);
+        setIcon(btnOrganizations, Feather.BRIEFCASE);
+        setIcon(btnFunding, Feather.DOLLAR_SIGN);
+        setIcon(btnTenders, Feather.FILE_TEXT);
+        setIcon(btnActivities, Feather.ACTIVITY);
+        setIcon(btnReports, Feather.BAR_CHART_2);
+        setIcon(btnUsers, Feather.USERS);
+        setIcon(btnNotifications, Feather.BELL);
+        setIcon(btnProfile, Feather.USER);
+        setIcon(btnLogout, Feather.LOG_OUT);
+
+        FontIcon logoIcon = new FontIcon(Feather.ZAP);
+        logoIcon.setIconSize(28);
+        logoIcon.setIconColor(Color.WHITE);
+        lblBrandIcon.setGraphic(logoIcon);
+
+        FontIcon bellIcon = new FontIcon(Feather.BELL);
+        bellIcon.setIconSize(20);
+        bellIcon.setIconColor(Color.web("#142D49"));
+        btnTopNotifications.setGraphic(bellIcon);
+
+        FontIcon userIcon = new FontIcon(Feather.USER);
+        userIcon.setIconSize(20);
+        userIcon.setIconColor(Color.web("#168B70"));
+        lblProfileIcon.setGraphic(userIcon);
+
+        FontIcon arrowIcon =
+                new FontIcon(Feather.CHEVRON_DOWN);
+
+        arrowIcon.setIconSize(16);
+        arrowIcon.setIconColor(Color.web("#64748B"));
+        lblProfileArrow.setGraphic(arrowIcon);
+
+        FontIcon searchIcon =
+                new FontIcon(Feather.SEARCH);
+
+        searchIcon.setIconSize(17);
+        searchIcon.setIconColor(Color.web("#64748B"));
+        lblSearchIcon.setGraphic(searchIcon);
+
+        StackPane.setAlignment(
+                lblSearchIcon, Pos.CENTER_LEFT);
+
+        StackPane.setMargin(
+                lblSearchIcon,
+                new Insets(0, 0, 0, 12));
+    }
+
+    private void setIcon(Button button, Feather icon) {
+
+        FontIcon fontIcon = new FontIcon(icon);
+
+        fontIcon.setIconSize(18);
+        fontIcon.setIconColor(Color.web("#E2E8F0"));
+
+        button.setGraphic(fontIcon);
+        button.setGraphicTextGap(12);
+    }
+
+    // ==============================
+    // PAGE NAVIGATION
+    // ==============================
+
+    public void loadPage(
+            String page,
+            String title,
+            String subtitle,
+            Button activeButton) {
+
+        navigateToPage(
+                page, title, subtitle, activeButton);
+    }
+
+    private boolean navigateToPage(
+            String page,
+            String title,
+            String subtitle,
+            Button activeButton) {
+
+        if (!canLeaveCurrentPage()) {
+            return false;
         }
 
-        FXMLLoader loader = new FXMLLoader(location);
-        Parent view = loader.load();
-        currentController = loader.getController();
+        try {
 
-        contentArea.getChildren().setAll(view);
+            URL location = getClass().getResource(
+                    "/fxml/" + page + ".fxml"
+            );
 
-        lblPageTitle.setText(title);
-        lblPageSubtitle.setText(subtitle);
+            if (location == null) {
 
-        setActiveButton(activeButton);
+                throw new IOException(
+                        "Page not found: " + page);
+            }
 
-    } catch (IOException e) {
-        e.printStackTrace();
+            FXMLLoader loader =
+                    new FXMLLoader(location);
 
-        Alert alert = new Alert(Alert.AlertType.ERROR);
-        alert.setTitle("Navigation Error");
-        alert.setHeaderText("Unable to open page");
-java.io.StringWriter sw = new java.io.StringWriter();
-e.printStackTrace(new java.io.PrintWriter(sw));
+            Parent view = loader.load();
 
-javafx.scene.control.TextArea errorDetails =
-        new javafx.scene.control.TextArea(sw.toString());
+            currentController =
+                    loader.getController();
 
-errorDetails.setEditable(false);
-errorDetails.setWrapText(true);
-errorDetails.setPrefSize(750, 400);
+            contentArea.getChildren().setAll(view);
 
-alert.getDialogPane().setContent(errorDetails);
-alert.setResizable(true);
-alert.showAndWait();
-    }
-}
-private void setActiveButton(Button activeButton) {
+            lblPageTitle.setText(title);
+            lblPageSubtitle.setText(subtitle);
 
-    Button[] buttons = {
-        btnDashboard,
-        btnProjects,
-        btnOrganizations,
-        btnFunding,
-        btnTenders,
-        btnActivities,
-        btnReports,
-        btnUsers,
-        btnNotifications,
-        btnProfile
-    };
+            setActiveButton(activeButton);
 
-    for (Button button : buttons) {
-        button.getStyleClass().remove("active");
+            animatePage(view);
+
+            return true;
+
+        } catch (IOException e) {
+
+            showNavigationError(e);
+
+            return false;
+        }
     }
 
-    if (activeButton != null) {
-        activeButton.getStyleClass().add("active");
-    }
-}
-@FXML
-private void openDashboard() {
-    loadPage(
-        "Dashboard",
-        "Dashboard",
-        "Project Management Overview",
-        btnDashboard
-    );
-}
+    // ==============================
+    // PAGE ANIMATION
+    // ==============================
 
-@FXML
-public void openProjects() {
-    loadPage(
-        "Projects",
-        "Projects Management",
-        "Manage and monitor energy projects",
-        btnProjects
-    );
-}
-public static MainLayoutController getInstance() {
-    return instance;
-}
-public void openFilteredProjects(String filter) {
+    private void animatePage(Parent view) {
 
-    openProjects();
-
-    if (currentController instanceof ProjectsController) {
-
-        ProjectsController controller =
-                (ProjectsController) currentController;
-
-        controller.setProjectFilter(filter);
-    }
-}
-private void setupGlobalSearch() {
-
-    txtGlobalSearch.setOnAction(event -> {
-
-        String search = txtGlobalSearch.getText().trim();
-
-        if (search.isEmpty()) {
-            return;
+        if (pageAnimation != null) {
+            pageAnimation.stop();
         }
 
-        openProjects();
+        view.setOpacity(0);
+        view.setTranslateY(8);
 
-        if (currentController instanceof ProjectsController) {
+        FadeTransition fade =
+                new FadeTransition(
+                        Duration.millis(220), view);
+
+        fade.setFromValue(0);
+        fade.setToValue(1);
+
+        TranslateTransition slide =
+                new TranslateTransition(
+                        Duration.millis(220), view);
+
+        slide.setFromY(8);
+        slide.setToY(0);
+
+        pageAnimation =
+                new ParallelTransition(fade, slide);
+
+        pageAnimation.play();
+    }
+
+    // ==============================
+    // ACTIVE SIDEBAR BUTTON
+    // ==============================
+
+    private void setActiveButton(Button activeButton) {
+
+        Button[] buttons = {
+
+            btnDashboard,
+            btnProjects,
+            btnOrganizations,
+            btnFunding,
+            btnTenders,
+            btnActivities,
+            btnReports,
+            btnUsers,
+            btnNotifications,
+            btnProfile
+        };
+
+        for (Button button : buttons) {
+
+            button.getStyleClass().remove("active");
+        }
+
+        if (activeButton != null) {
+
+            activeButton.getStyleClass().add("active");
+        }
+    }
+
+    // ==============================
+    // DASHBOARD
+    // ==============================
+
+    @FXML
+    private void openDashboard() {
+
+        loadPage(
+                "Dashboard",
+                "Dashboard",
+                "Project Management Overview",
+                btnDashboard
+        );
+    }
+
+    // ==============================
+    // PROJECTS
+    // ==============================
+
+    @FXML
+    public void openProjects() {
+
+        loadPage(
+                "Projects",
+                "Projects Management",
+                "Manage and monitor energy projects",
+                btnProjects
+        );
+    }
+
+    public void openFilteredProjects(String filter) {
+
+        boolean opened = navigateToPage(
+                "Projects",
+                "Projects Management",
+                "Manage and monitor energy projects",
+                btnProjects
+        );
+
+        if (opened
+                && currentController
+                instanceof ProjectsController) {
 
             ProjectsController controller =
                     (ProjectsController) currentController;
 
-            controller.searchProjects(search);
-
-            txtGlobalSearch.clear();
+            controller.setProjectFilter(filter);
         }
-    });
-}
-public void openNewProject() {
-
-    loadPage(
-        "NewProject",
-        "Create New Project",
-        "Register a new energy project",
-        btnProjects
-    );
-}
-public boolean canLeaveCurrentPage() {
-
-    if (currentController instanceof NewProjectController) {
-
-        NewProjectController controller =
-                (NewProjectController) currentController;
-
-        return controller.confirmLeavePage();
     }
 
-    if (currentController instanceof EditProjectController) {
+    public void openNewProject() {
 
-        EditProjectController controller =
-                (EditProjectController) currentController;
-
-        return controller.confirmLeavePage();
+        loadPage(
+                "NewProject",
+                "Create New Project",
+                "Register a new energy project",
+                btnProjects
+        );
     }
 
-    return true;
-}
+    public void openProjectWorkspace(int projectId) {
 
-public void openProjectWorkspace(int projectId) {
+        boolean opened = navigateToPage(
+                "ProjectWorkspace",
+                "Project Workspace",
+                "View and manage project details",
+                btnProjects
+        );
 
-    loadPage(
-            "ProjectWorkspace",
-            "Project Workspace",
-            "View and manage project details",
-            btnProjects
-    );
+        if (opened
+                && currentController
+                instanceof ProjectWorkspaceController) {
 
-    if (currentController instanceof ProjectWorkspaceController) {
+            ProjectWorkspaceController controller =
+                    (ProjectWorkspaceController)
+                            currentController;
 
-        ProjectWorkspaceController controller =
-                (ProjectWorkspaceController) currentController;
-
-        controller.loadProject(projectId);
+            controller.loadProject(projectId);
+        }
     }
-}
-public void openEditProject(int projectId) {
 
-    loadPage(
-            "EditProject",
-            "Edit Project",
-            "Update project information",
-            btnProjects
-    );
+    public void openEditProject(int projectId) {
 
-    if (currentController instanceof EditProjectController) {
+        boolean opened = navigateToPage(
+                "EditProject",
+                "Edit Project",
+                "Update project information",
+                btnProjects
+        );
 
-        ((EditProjectController) currentController)
-                .loadProject(projectId);
+        if (opened
+                && currentController
+                instanceof EditProjectController) {
+
+            ((EditProjectController) currentController)
+                    .loadProject(projectId);
+        }
     }
-}
+
+    // ==============================
+    // REPORTS & ANALYTICS
+    // ==============================
+
+    @FXML
+    public void openReports() {
+
+        loadPage(
+                "Reports",
+                "Reports & Analytics",
+                "Strategic portfolio insights",
+                btnReports
+        );
+    }
+
+    // ==============================
+    // GLOBAL SEARCH
+    // ==============================
+
+    private void setupGlobalSearch() {
+
+        txtGlobalSearch.setOnAction(event -> {
+
+            String search =
+                    txtGlobalSearch.getText().trim();
+
+            if (search.isEmpty()) {
+                return;
+            }
+
+            boolean opened = navigateToPage(
+                    "Projects",
+                    "Projects Management",
+                    "Manage and monitor energy projects",
+                    btnProjects
+            );
+
+            if (opened
+                    && currentController
+                    instanceof ProjectsController) {
+
+                ProjectsController controller =
+                        (ProjectsController)
+                                currentController;
+
+                controller.searchProjects(search);
+
+                txtGlobalSearch.clear();
+            }
+        });
+    }
+
+    // ==============================
+    // UNSAVED CHANGES
+    // ==============================
+
+    public boolean canLeaveCurrentPage() {
+
+        if (currentController
+                instanceof NewProjectController) {
+
+            NewProjectController controller =
+                    (NewProjectController)
+                            currentController;
+
+            return controller.confirmLeavePage();
+        }
+
+        if (currentController
+                instanceof EditProjectController) {
+
+            EditProjectController controller =
+                    (EditProjectController)
+                            currentController;
+
+            return controller.confirmLeavePage();
+        }
+
+        return true;
+    }
+
+    // ==============================
+    // ERROR HANDLING
+    // ==============================
+
+    private void showNavigationError(IOException e) {
+
+        e.printStackTrace();
+
+        Alert alert =
+                new Alert(Alert.AlertType.ERROR);
+
+        alert.setTitle("Navigation Error");
+        alert.setHeaderText("Unable to open page");
+
+        java.io.StringWriter sw =
+                new java.io.StringWriter();
+
+        e.printStackTrace(
+                new java.io.PrintWriter(sw));
+
+        TextArea errorDetails =
+                new TextArea(sw.toString());
+
+        errorDetails.setEditable(false);
+        errorDetails.setWrapText(true);
+        errorDetails.setPrefSize(750, 400);
+
+        alert.getDialogPane()
+                .setContent(errorDetails);
+
+        alert.setResizable(true);
+        alert.showAndWait();
+    }
+
+    public static MainLayoutController getInstance() {
+
+        return instance;
+    }
 }

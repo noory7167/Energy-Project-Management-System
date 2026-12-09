@@ -17,6 +17,12 @@ public class ReportService {
 
     public void exportProjectsReport(File outputFile, Collection<Integer> projectIds)
             throws Exception {
+        JasperExportManager.exportReportToPdfFile(
+                generateProjectsReport(projectIds), outputFile.getAbsolutePath());
+    }
+
+    public JasperPrint generateProjectsReport(Collection<Integer> projectIds)
+            throws Exception {
         if (projectIds != null && projectIds.isEmpty()) {
             throw new IllegalArgumentException("No projects to export.");
         }
@@ -29,13 +35,10 @@ public class ReportService {
             Map<String, Object> parameters = new HashMap<>();
             parameters.put("BANNER_PATH", banner.toExternalForm());
             parameters.put("PROJECT_IDS", projectIds);
-            System.setProperty(
-    "net.sf.jasperreports.compiler.java",
-    "net.sf.jasperreports.jdt.JRJdtCompiler"
-);
+            System.setProperty("net.sf.jasperreports.compiler.java",
+                    "net.sf.jasperreports.jdt.JRJdtCompiler");
             JasperReport report = JasperCompileManager.compileReport(reportStream);
-            JasperPrint print = JasperFillManager.fillReport(report, parameters, connection);
-            JasperExportManager.exportReportToPdfFile(print, outputFile.getAbsolutePath());
+            return JasperFillManager.fillReport(report, parameters, connection);
         }
     }
 }
