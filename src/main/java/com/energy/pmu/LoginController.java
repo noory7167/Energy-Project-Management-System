@@ -235,19 +235,17 @@ public class LoginController {
 
     private void openDashboard() {
 
-        if (App.class.getResource("dashboard.fxml") == null) {
-            return;
-        }
+    try {
 
-        try {
+        App.setRoot("/fxml/MainLayout");
 
-            App.setRoot("dashboard");
+    } catch (IOException | RuntimeException e) {
 
-        } catch (IOException | RuntimeException e) {
+        UserSession.logout();
 
-            UserSession.logout();
+        showError("Unable to open dashboard.");
 
-            showError("Unable to open dashboard.");
-        }
+        e.printStackTrace();
     }
+}
 }
