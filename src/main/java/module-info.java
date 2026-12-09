@@ -6,6 +6,7 @@ module com.energy.pmu {
     requires java.desktop;
 
     requires org.postgresql.jdbc;
+    requires java.prefs;
 
     requires org.kordamp.ikonli.javafx;
     requires org.kordamp.ikonli.feather;
