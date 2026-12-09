@@ -2189,6 +2189,286 @@
 /* =========================
    Compact Reports Analytics
    ========================= */
+/* =========================================
+   USER ACCOUNT MENU
+   ========================================= */
+
+.profile-box {
+    -fx-cursor: hand;
+    -fx-padding: 5 10;
+    -fx-background-radius: 8;
+}
+
+.profile-box:hover {
+    -fx-background-color: #EAF5F1;
+}
+
+.profile-box:focused {
+    -fx-background-color: #EAF5F1;
+    -fx-border-color: #168B70;
+    -fx-border-radius: 8;
+}
+
+.account-menu {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 10;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 10;
+    -fx-padding: 6;
+    -fx-min-width: 220px;
+
+    -fx-effect: dropshadow(
+        gaussian,
+        rgba(20,45,73,0.16),
+        18, 0.08, 0, 5
+    );
+}
+
+.account-menu .menu-item {
+    -fx-padding: 11 14;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+
+.account-menu .menu-item .label {
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 13px;
+    -fx-text-fill: #142D49;
+}
+
+.account-menu .menu-item:focused {
+    -fx-background-color: #EAF5F1;
+}
+
+.account-menu .account-logout .label {
+    -fx-text-fill: #DC2626;
+}
+
+.account-menu .account-logout:focused {
+    -fx-background-color: #FEF2F2;
+}
+
+.account-menu .separator .line {
+    -fx-border-color: #E2E8F0;
+    -fx-border-width: 1 0 0 0;
+}
+
+/* =========================================
+   MY PROFILE PAGE
+   ========================================= */
+
+.account-banner {
+    -fx-background-color: linear-gradient(
+        to right, #142D49, #174D50
+    );
+    -fx-background-radius: 14;
+    -fx-padding: 28;
+    -fx-min-height: 150px;
+}
+
+.account-avatar {
+    -fx-background-color: #DCEFE9;
+    -fx-background-radius: 100;
+}
+
+.account-initials {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #168B70;
+}
+
+.account-banner-caption {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #86DCC1;
+}
+
+.account-banner-name {
+    -fx-font-size: 27px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #FFFFFF;
+}
+
+.account-banner-subtitle {
+    -fx-font-size: 13px;
+    -fx-text-fill: #CBD5E1;
+}
+
+.account-role {
+    -fx-background-color: rgba(255,255,255,0.13);
+    -fx-background-radius: 20;
+    -fx-padding: 5 12;
+    -fx-text-fill: #D1FAE5;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.account-card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 12;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 12;
+    -fx-padding: 24;
+    -fx-effect: dropshadow(
+        gaussian,
+        rgba(20,45,73,0.05),
+        12, 0.05, 0, 3
+    );
+}
+
+.account-section-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #142D49;
+}
+
+.account-field-label {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #334155;
+}
+
+.account-field {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 8;
+    -fx-border-color: #D5DFE5;
+    -fx-border-radius: 8;
+    -fx-min-height: 43px;
+    -fx-padding: 10 12;
+    -fx-font-size: 14px;
+    -fx-text-fill: #142D49;
+}
+
+.account-field:readonly {
+    -fx-background-color: #F4F7FA;
+    -fx-text-fill: #64748B;
+}
+
+.account-field:focused {
+    -fx-border-color: #168B70;
+}
+
+.account-card .separator .line {
+    -fx-border-color: #E2E8F0;
+    -fx-border-width: 1 0 0 0;
+}
+
+/* =====================================
+   NOTIFICATIONS MODULE
+   ===================================== */
+
+.notification-banner {
+    -fx-background-color: linear-gradient(
+        to right, #142D49, #174D50
+    );
+    -fx-background-radius: 14;
+    -fx-padding: 26;
+    -fx-min-height: 145;
+}
+
+.notification-banner-icon {
+    -fx-background-color: rgba(255,255,255,0.15);
+    -fx-background-radius: 14;
+}
+
+.notification-stat-card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 12;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 12;
+    -fx-padding: 20;
+    -fx-max-width: infinity;
+    -fx-min-height: 100;
+    -fx-effect: dropshadow(
+        gaussian, rgba(20,45,73,0.05),
+        10, 0.05, 0, 2
+    );
+}
+
+.notification-stat-value {
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #142D49;
+}
+
+.notification-stat-green {
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #168B70;
+}
+
+.notification-stat-red {
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #DC2626;
+}
+
+.notification-stat-orange {
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #D97706;
+}
+
+.notification-item {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 10;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 10;
+    -fx-padding: 18;
+}
+
+.notification-unread {
+    -fx-background-color: #F2FAF7;
+    -fx-border-color: #B8DFD1;
+}
+
+.notification-item:hover {
+    -fx-border-color: #168B70;
+}
+
+.notification-item-title {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #142D49;
+}
+
+.notification-item-description {
+    -fx-font-size: 13px;
+    -fx-text-fill: #64748B;
+}
+
+.notification-category {
+    -fx-background-color: #E8EEF5;
+    -fx-background-radius: 20;
+    -fx-padding: 4 10;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #475569;
+}
+
+.notification-action {
+    -fx-background-color: transparent;
+    -fx-background-radius: 6;
+    -fx-text-fill: #168B70;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-padding: 7 10;
+}
+
+.notification-action:hover {
+    -fx-background-color: #DCEFE9;
+}
+
+.notification-badge {
+    -fx-background-color: #DC2626;
+    -fx-background-radius: 20;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-padding: 2 5;
+    -fx-alignment: center;
+}
 
 .report-chart-card {
     -fx-padding: 10;
