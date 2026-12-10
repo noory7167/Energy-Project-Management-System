@@ -100,7 +100,12 @@ public class ProjectWorkspaceController {
     @FXML private Label lblFundingAlert;
 
     @FXML private TabPane workspaceTabs;
-
+    @FXML private ConceptNoteController conceptNoteViewController;
+    @FXML private BeneficiariesController beneficiariesViewController;
+    @FXML private FundingController projectFundingViewController;
+    @FXML private TendersController projectTenderViewController;
+    @FXML private ActivitiesController projectActivitiesViewController;
+    @FXML private DocumentsController projectDocumentsViewController;
     // Data
 
     private final ProjectDAO projectDAO = new ProjectDAO();
@@ -121,6 +126,7 @@ public class ProjectWorkspaceController {
 
         btnEditProject.setDisable(true);
         btnRefresh.setDisable(true);
+        setupTabSizing();
     }
 
     // =========================================
@@ -252,7 +258,12 @@ lblFinancialIcon.setGraphic(
             populateProjectInformation();
             populateTimeline();
             populateFinancialInformation();
-
+conceptNoteViewController.loadProject(currentProject);
+beneficiariesViewController.loadProject(currentProject);
+projectFundingViewController.loadProject(currentProject);
+projectTenderViewController.loadProject(currentProject);
+projectActivitiesViewController.loadProject(currentProject);
+projectDocumentsViewController.loadProject(currentProject);
             updateLifecycle();
 updateStatusStyle();
 btnRefresh.setDisable(false);
@@ -269,6 +280,8 @@ btnEditProject.setDisable(false);
                     + e.getMessage()
             );
         }
+        javafx.application.Platform.runLater(
+        this::resizeWorkspaceTabs);
     }
 
     // =========================================
@@ -796,5 +809,64 @@ private void updateFundingAlert(FundingSummary funding) {
         setVisible(fundingAlert, true);
     }
 }
+private void setupTabSizing() {
 
+    workspaceTabs.getSelectionModel()
+            .selectedItemProperty()
+            .addListener((obs, oldTab, newTab) ->
+                    javafx.application.Platform.runLater(
+                            this::resizeWorkspaceTabs));
+
+    workspaceTabs.widthProperty()
+            .addListener((obs, oldWidth, newWidth) ->
+                    javafx.application.Platform.runLater(
+                            this::resizeWorkspaceTabs));
+
+    javafx.application.Platform.runLater(
+            this::resizeWorkspaceTabs);
+}
+
+private void resizeWorkspaceTabs() {
+
+    Tab selected =
+            workspaceTabs.getSelectionModel()
+                    .getSelectedItem();
+
+    if (selected == null
+            || !(selected.getContent() instanceof Region)) {
+        return;
+    }
+
+    workspaceTabs.applyCss();
+
+    Region content = (Region) selected.getContent();
+
+    double width = workspaceTabs.getWidth();
+
+    if (width <= 0) {
+        return;
+    }
+
+    javafx.scene.Node header =
+            workspaceTabs.lookup(".tab-header-area");
+
+    double headerHeight = header == null
+            ? 50
+            : header.getLayoutBounds().getHeight();
+
+    if (headerHeight <= 0) {
+        headerHeight = 50;
+    }
+
+    double height = Math.ceil(
+            content.prefHeight(width)
+            + headerHeight
+            + workspaceTabs.getInsets().getTop()
+            + workspaceTabs.getInsets().getBottom()
+            + 4);
+
+    workspaceTabs.setMinHeight(height);
+    workspaceTabs.setPrefHeight(height);
+    workspaceTabs.setMaxHeight(height);
+}
 }

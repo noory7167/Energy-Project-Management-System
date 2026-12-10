@@ -69,6 +69,8 @@ public class DashboardController {
 @FXML private VBox cardPendingTenders;
 @FXML private HBox rowOverdueProjects;
 @FXML private HBox rowFundingGaps;
+@FXML private HBox rowTenderDeadlines;
+@FXML private Button btnViewAllAlerts;
 
 private final DashboardDAO dashboardDAO = new DashboardDAO();
     private Timeline fundingAnimation;
@@ -410,11 +412,12 @@ colStatus.setPrefWidth(220);
         e.printStackTrace();
     }
 }
-   private void setupKpiActions() {
+  private void setupKpiActions() {
 
     cardTotalProjects.setCursor(Cursor.HAND);
     cardActiveProjects.setCursor(Cursor.HAND);
     cardCompletedProjects.setCursor(Cursor.HAND);
+    cardPendingTenders.setCursor(Cursor.HAND);
 
     cardTotalProjects.setOnMouseClicked(event -> {
 
@@ -433,10 +436,19 @@ colStatus.setPrefWidth(220);
         MainLayoutController.getInstance()
                 .openFilteredProjects("Completed Projects");
     });
+
+    cardPendingTenders.setOnMouseClicked(event -> {
+
+        MainLayoutController.getInstance()
+                .openFilteredTenders("Pending Tenders");
+    });
 }
    private void setupAlertActions() {
 
     rowOverdueProjects.setCursor(Cursor.HAND);
+    rowFundingGaps.setCursor(Cursor.HAND);
+    rowTenderDeadlines.setCursor(Cursor.HAND);
+    btnViewAllAlerts.setCursor(Cursor.HAND);
 
     rowOverdueProjects.setOnMouseClicked(event -> {
 
@@ -444,12 +456,22 @@ colStatus.setPrefWidth(220);
                 .openFilteredProjects("Overdue Projects");
     });
 
-    rowFundingGaps.setCursor(Cursor.HAND);
-
     rowFundingGaps.setOnMouseClicked(event -> {
 
         MainLayoutController.getInstance()
                 .openFilteredProjects("Funding Gaps");
+    });
+
+    rowTenderDeadlines.setOnMouseClicked(event -> {
+
+        MainLayoutController.getInstance()
+                .openFilteredTenders("Upcoming Deadlines");
+    });
+
+    btnViewAllAlerts.setOnAction(event -> {
+
+        MainLayoutController.getInstance()
+                .openNotifications();
     });
 }
   

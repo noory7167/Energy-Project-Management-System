@@ -253,8 +253,7 @@
                         <Label fx:id="lblOverdueArrow" alignment="CENTER" />
                      </children>
                   </HBox>
-                  <HBox alignment="CENTER_LEFT" maxHeight="-Infinity" maxWidth="1.7976931348623157E308" minHeight="64.0" minWidth="0.0" prefHeight="64.0" spacing="12.0" styleClass="alert-row">
-                     <padding>
+<HBox fx:id="rowTenderDeadlines" alignment="CENTER_LEFT" maxHeight="-Infinity" maxWidth="1.7976931348623157E308" minHeight="64.0" minWidth="0.0" prefHeight="64.0" spacing="12.0" styleClass="alert-row">                     <padding>
                         <Insets bottom="12.0" left="12.0" right="12.0" top="12.0" />
                      </padding>
                      <children>

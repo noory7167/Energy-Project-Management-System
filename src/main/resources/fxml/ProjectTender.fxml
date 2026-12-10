@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:id="workspaceTenderRoot"
+      fx:controller="com.energy.pmu.controllers.TendersController"
+      spacing="16"
+      styleClass="workspace-tab-content">
+
+    <padding>
+        <Insets top="16" right="4"
+                bottom="16" left="4"/>
+    </padding>
+
+    <!-- Internal controls required by the controller -->
+
+    <VBox visible="false" managed="false">
+
+        <TextField fx:id="txtSearch"/>
+
+        <ComboBox fx:id="cmbStatus"/>
+
+        <Label fx:id="lblTotalTenders"/>
+
+        <VBox fx:id="cardPreparation">
+            <Label fx:id="lblPreparationCount"/>
+            <Label fx:id="lblPreparationIcon"/>
+        </VBox>
+
+        <VBox fx:id="cardPublished">
+            <Label fx:id="lblPublishedCount"/>
+            <Label fx:id="lblPublishedIcon"/>
+        </VBox>
+
+        <VBox fx:id="cardEvaluation">
+            <Label fx:id="lblEvaluationCount"/>
+            <Label fx:id="lblEvaluationIcon"/>
+        </VBox>
+
+        <VBox fx:id="cardAwarded">
+            <Label fx:id="lblAwardedCount"/>
+            <Label fx:id="lblAwardedIcon"/>
+        </VBox>
+
+    </VBox>
+
+    <!-- Header -->
+
+    <HBox alignment="CENTER_LEFT"
+          spacing="12">
+
+        <VBox spacing="5">
+
+            <Label text="Project Tender"
+                   styleClass="section-title"/>
+
+            <Label text="Manage procurement, contractor offers and contract awards"
+                   styleClass="workspace-subtitle"
+                   wrapText="true"/>
+
+        </VBox>
+
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <Button fx:id="btnAddTender"
+                text="+ New Tender"
+                onAction="#handleAddTender"
+                styleClass="primary-button"/>
+
+    </HBox>
+
+    <!-- Tender Information -->
+
+    <VBox spacing="14"
+          styleClass="workspace-card">
+
+        <HBox alignment="CENTER_LEFT"
+              spacing="10">
+
+            <VBox spacing="4">
+
+                <Label text="Tender Information"
+                       styleClass="section-title"/>
+
+                <Label fx:id="lblResultCount"
+                       text="No tender registered"
+                       styleClass="workspace-subtitle"/>
+
+            </VBox>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Button fx:id="btnViewDetails"
+                    text="View Details"
+                    onAction="#handleViewDetails"
+                    disable="true"
+                    styleClass="secondary-button"/>
+
+        </HBox>
+
+        <Separator/>
+
+        <TableView fx:id="tblTenders"
+                   prefHeight="155"
+                   fixedCellSize="48"
+                   styleClass="tender-table">
+
+            <columnResizePolicy>
+                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+            </columnResizePolicy>
+
+            <columns>
+
+                <TableColumn fx:id="colReference"
+                             text="Reference"
+                             prefWidth="110"/>
+
+                <TableColumn fx:id="colTitle"
+                             text="Tender Title"
+                             prefWidth="220"/>
+
+                <TableColumn fx:id="colProject"
+                             text="Project"
+                             visible="false"/>
+
+                <TableColumn fx:id="colDeadline"
+                             text="Deadline"
+                             prefWidth="115"/>
+
+                <TableColumn fx:id="colOffers"
+                             text="Offers"
+                             prefWidth="65"/>
+
+                <TableColumn fx:id="colStatus"
+                             text="Status"
+                             prefWidth="125"/>
+
+                <TableColumn fx:id="colActions"
+                             text="Actions"
+                             prefWidth="90"
+                             sortable="false"/>
+
+            </columns>
+
+            <placeholder>
+
+                <Label text="No tender has been registered for this project."/>
+
+            </placeholder>
+
+        </TableView>
+
+        <Label text="Open tender details to manage offers, evaluate contractors and award the contract."
+               styleClass="workspace-subtitle"
+               wrapText="true"/>
+
+    </VBox>
+
+</VBox>

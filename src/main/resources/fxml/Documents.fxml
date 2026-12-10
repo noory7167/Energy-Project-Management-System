@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.energy.pmu.controllers.DocumentsController"
+      spacing="16"
+      styleClass="workspace-tab-content">
+
+    <padding>
+        <Insets top="16" right="4"
+                bottom="16" left="4"/>
+    </padding>
+
+    <VBox spacing="14"
+          styleClass="workspace-card">
+
+        <HBox alignment="CENTER_LEFT" spacing="12">
+
+            <VBox spacing="5">
+
+                <Label text="Project Documents"
+                       styleClass="section-title"/>
+
+                <Label text="Access documents associated with this project."
+                       styleClass="workspace-subtitle"/>
+
+            </VBox>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Button fx:id="btnRefresh"
+                    text="Refresh"
+                    onAction="#handleRefresh"
+                    styleClass="secondary-button"/>
+
+        </HBox>
+
+        <Separator/>
+
+        <HBox alignment="CENTER_LEFT" spacing="10">
+
+            <Label fx:id="lblCount"
+                   text="0 Documents"
+                   styleClass="section-title"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Button fx:id="btnOpen"
+                    text="Open Document"
+                    onAction="#handleOpen"
+                    disable="true"
+                    styleClass="primary-button"/>
+
+        </HBox>
+
+        <TableView fx:id="tblDocuments"
+                   prefHeight="280"
+                   fixedCellSize="44">
+
+            <columnResizePolicy>
+                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+            </columnResizePolicy>
+
+            <columns>
+
+                <TableColumn fx:id="colName"
+                             text="Document"
+                             prefWidth="200"/>
+
+                <TableColumn fx:id="colSource"
+                             text="Source"
+                             prefWidth="130"/>
+
+                <TableColumn fx:id="colDescription"
+                             text="Related Record"
+                             prefWidth="210"/>
+
+                <TableColumn fx:id="colStatus"
+                             text="Availability"
+                             prefWidth="110"/>
+
+            </columns>
+
+            <placeholder>
+                <Label text="No documents associated with this project."/>
+            </placeholder>
+
+        </TableView>
+
+        <Label text="Documents can be added or updated from Concept Note, Tender and Activities."
+               wrapText="true"
+               styleClass="workspace-subtitle"/>
+
+    </VBox>
+
+</VBox>

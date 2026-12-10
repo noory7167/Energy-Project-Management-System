@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.energy.pmu.controllers.FundingController"
+      fx:id="workspaceFundingRoot"
+      spacing="16"
+      styleClass="workspace-tab-content">
+
+    <padding>
+        <Insets top="16" right="4"
+                bottom="16" left="4"/>
+    </padding>
+
+    <!-- Header -->
+
+    <HBox alignment="CENTER_LEFT" spacing="12">
+
+        <VBox spacing="5">
+
+            <Label text="Project Funding"
+                   styleClass="section-title"/>
+
+            <Label text="Funding agreement and disbursement details"
+                   styleClass="workspace-subtitle"/>
+
+        </VBox>
+
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <Button fx:id="btnAddFunding"
+                text="+ Add Funding"
+                onAction="#addFunding"
+                styleClass="primary-button"/>
+
+    </HBox>
+
+    <!-- Internal Filter Controls -->
+
+    <HBox visible="false" managed="false">
+
+        <ComboBox fx:id="cmbCurrency"/>
+
+        <ComboBox fx:id="cmbStatus"/>
+
+        <TextField fx:id="txtSearch"/>
+
+    </HBox>
+
+    <!-- Financial Summary -->
+
+    <HBox spacing="14">
+
+        <VBox spacing="12"
+              HBox.hgrow="ALWAYS"
+              styleClass="funding-summary-panel">
+
+            <Label text="Funding Allocation"
+                   styleClass="section-title"/>
+
+            <HBox alignment="CENTER_LEFT">
+
+                <Label text="Approved Funding"
+                       styleClass="funding-metric-label"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Label fx:id="lblApproved"
+                       text="0.00"
+                       styleClass="funding-amount"/>
+
+            </HBox>
+
+            <Separator/>
+
+            <HBox alignment="CENTER_LEFT">
+
+                <Label text="Committed Amount"
+                       styleClass="funding-metric-label"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Label fx:id="lblCommitted"
+                       text="0.00"
+                       styleClass="funding-amount"/>
+
+            </HBox>
+
+            <Separator/>
+
+            <HBox alignment="CENTER_LEFT">
+
+                <Label text="Disbursed Amount"
+                       styleClass="funding-metric-label"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Label fx:id="lblDisbursed"
+                       text="0.00"
+                       styleClass="funding-positive-amount"/>
+
+            </HBox>
+
+        </VBox>
+
+        <VBox spacing="10"
+              prefWidth="280"
+              minWidth="240"
+              styleClass="funding-progress-panel">
+
+            <Label text="Disbursement Performance"
+                   styleClass="funding-progress-title"/>
+
+            <Label fx:id="lblDisbursementRate"
+                   text="N/A"
+                   styleClass="funding-percentage"/>
+
+            <ProgressBar fx:id="overallProgress"
+                         progress="0"
+                         maxWidth="Infinity"
+                         styleClass="funding-progress-bar"/>
+
+            <Label text="Remaining Commitment"
+                   styleClass="funding-progress-caption"/>
+
+            <Label fx:id="lblRemaining"
+                   text="0.00"
+                   styleClass="funding-remaining"/>
+
+        </VBox>
+
+    </HBox>
+
+    <!-- Project Funding Record -->
+
+    <VBox spacing="12"
+          styleClass="workspace-card">
+
+        <HBox alignment="CENTER_LEFT"
+              spacing="10">
+
+            <VBox spacing="4">
+
+                <Label text="Funding Agreement"
+                       styleClass="section-title"/>
+
+                <Label fx:id="lblResultCount"
+                       text="0 funding records"
+                       styleClass="workspace-subtitle"/>
+
+            </VBox>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Button fx:id="btnDetails"
+                    text="View Details"
+                    onAction="#viewDetails"
+                    disable="true"
+                    styleClass="secondary-button"/>
+
+        </HBox>
+
+        <TableView fx:id="fundingTable"
+                   prefHeight="145"
+                   fixedCellSize="48">
+
+            <columns>
+
+                <TableColumn fx:id="colProject"
+                             text="Project"
+                             visible="false"/>
+
+                <TableColumn fx:id="colDonor"
+                             text="Donor Organization"
+                             prefWidth="210"/>
+
+                <TableColumn fx:id="colAmount"
+                             text="Funding Amount"
+                             prefWidth="150"/>
+
+                <TableColumn fx:id="colProgress"
+                             text="Disbursement"
+                             prefWidth="140"/>
+
+                <TableColumn fx:id="colStatus"
+                             text="Status"
+                             prefWidth="120"/>
+
+                <TableColumn fx:id="colActions"
+                             text="Actions"
+                             prefWidth="90"
+                             sortable="false"/>
+
+            </columns>
+
+            <columnResizePolicy>
+                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+            </columnResizePolicy>
+
+            <placeholder>
+
+                <Label text="No funding agreement registered for this project."/>
+
+            </placeholder>
+
+        </TableView>
+
+    </VBox>
+
+</VBox>

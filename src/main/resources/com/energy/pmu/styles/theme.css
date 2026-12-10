@@ -3,7 +3,7 @@
    Energy Project Management System (EPMS)
    Unified Design System
    ========================================= */
-
+@import "dark-theme.css";
 /* 1. Global Theme */
 
 .root {
@@ -2886,4 +2886,747 @@
 .funding-eyebrow {
     -fx-effect: dropshadow(gaussian, 
         rgba(0, 0, 0, 0.95), 8, 0.6, 0, 1);
+}
+
+/* =========================================
+   TENDER & PROCUREMENT MANAGEMENT
+   ========================================= */
+
+.tenders-page {
+    -fx-background-color: #F4F7FA;
+}
+
+/* Hero Banner */
+
+.tenders-hero {
+    -fx-background-color: #142D49;
+    -fx-background-image: url("../images/tenders-banner.jpeg");
+    -fx-background-size: cover;
+    -fx-background-position: center;
+    -fx-background-repeat: no-repeat;
+    -fx-background-radius: 12;
+    -fx-padding: 20 24;
+}
+
+.tenders-eyebrow {
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #E8B84D;
+}
+
+.tenders-hero-title {
+    -fx-font-size: 27px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.tenders-hero-subtitle {
+    -fx-font-size: 12px;
+    -fx-text-fill: #E2E8F0;
+}
+
+/* Procurement Workflow */
+
+.tender-workflow {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 10;
+    -fx-padding: 14 22;
+}
+
+.workflow-step {
+    -fx-cursor: hand;
+}
+
+.workflow-circle {
+    -fx-min-width: 44px;
+    -fx-pref-width: 44px;
+    -fx-max-width: 44px;
+
+    -fx-min-height: 44px;
+    -fx-pref-height: 44px;
+    -fx-max-height: 44px;
+
+    -fx-background-radius: 100;
+    -fx-border-radius: 100;
+}
+
+.workflow-preparation {
+    -fx-background-color: #64748B;
+}
+
+.workflow-published {
+    -fx-background-color: #2563EB;
+}
+
+.workflow-evaluation {
+    -fx-background-color: #D97706;
+}
+
+.workflow-awarded {
+    -fx-background-color: #168B70;
+}
+
+.workflow-count {
+    -fx-font-size: 19px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.workflow-label {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #475569;
+}
+
+.workflow-connector {
+    -fx-background-color: #CBD5E1;
+    -fx-min-height: 2px;
+    -fx-pref-height: 2px;
+    -fx-max-height: 2px;
+    -fx-background-radius: 2;
+}
+
+.workflow-step:hover .workflow-circle {
+    -fx-effect: dropshadow(
+        gaussian,
+        rgba(20,45,73,0.25),
+        12, 0.15, 0, 2
+    );
+}
+
+.workflow-step:hover .workflow-label {
+    -fx-text-fill: #168B70;
+}
+
+.workflow-step-active .workflow-circle {
+    -fx-border-color: #142D49;
+    -fx-border-width: 2px;
+}
+
+.workflow-step-active .workflow-label {
+    -fx-text-fill: #168B70;
+}
+
+.workflow-hint {
+    -fx-font-size: 10px;
+    -fx-text-fill: #94A3B8;
+}
+
+/* Tender Register */
+
+.tender-register {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 12;
+    -fx-padding: 16;
+}
+
+.tender-register .text-field,
+.tender-register .combo-box {
+    -fx-pref-height: 36px;
+    -fx-font-size: 12px;
+}
+
+.tender-table {
+    -fx-background-color: white;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 7;
+    -fx-background-radius: 7;
+    -fx-fixed-cell-size: 44px;
+}
+
+.tender-table .column-header-background {
+    -fx-background-color: #F1F5F9;
+}
+
+.tender-table .column-header {
+    -fx-background-color: transparent;
+    -fx-size: 38px;
+}
+
+.tender-table .column-header .label {
+    -fx-text-fill: #475569;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.tender-table .table-cell {
+    -fx-alignment: CENTER_LEFT;
+    -fx-font-size: 12px;
+    -fx-text-fill: #142D49;
+    -fx-padding: 0 8;
+}
+
+.tender-table .table-row-cell {
+    -fx-background-color: white;
+    -fx-border-color: transparent transparent #F1F5F9 transparent;
+}
+
+.tender-table .table-row-cell:filled:hover {
+    -fx-background-color: #F4F8FB;
+}
+
+.tender-table .table-row-cell:filled:selected {
+    -fx-background-color: #E6F4EF;
+}
+
+/* =========================================
+   TENDER DETAILS & OFFER EVALUATION
+   ========================================= */
+
+.tender-details-page {
+    -fx-background-color: #F4F7FA;
+}
+
+.tender-details-header {
+    -fx-background-color: #142D49;
+    -fx-padding: 20 24;
+}
+
+.tender-details-reference {
+    -fx-text-fill: #E8B84D;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.tender-details-title {
+    -fx-text-fill: white;
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+.tender-details-subtitle {
+    -fx-text-fill: #CBD5E1;
+    -fx-font-size: 13px;
+}
+
+.tender-details-status {
+    -fx-background-color: rgba(255,255,255,0.13);
+    -fx-text-fill: white;
+    -fx-background-radius: 20;
+    -fx-padding: 6 12;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+/* Tabs */
+
+.tender-details-tabs {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 10;
+}
+
+.tender-details-tabs .tab-header-background {
+    -fx-background-color: #F8FAFC;
+}
+
+.tender-details-tabs .tab-header-area {
+    -fx-padding: 0 14 0 14;
+}
+
+.tender-details-tabs .tab {
+    -fx-background-color: transparent;
+    -fx-padding: 9 18;
+    -fx-border-color: transparent;
+    -fx-cursor: hand;
+}
+
+.tender-details-tabs .tab .tab-label {
+    -fx-text-fill: #64748B;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.tender-details-tabs .tab:selected {
+    -fx-background-color: white;
+    -fx-border-color: transparent transparent #168B70 transparent;
+    -fx-border-width: 0 0 3 0;
+}
+
+.tender-details-tabs .tab:selected .tab-label {
+    -fx-text-fill: #168B70;
+}
+
+.tender-details-tabs .focus-indicator {
+    -fx-border-color: transparent;
+}
+
+/* Content */
+
+.tender-details-content {
+    -fx-background-color: white;
+}
+
+.tender-details-scroll {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.tender-details-scroll > .viewport {
+    -fx-background-color: white;
+}
+
+.tender-details-content .section-title {
+    -fx-text-fill: #142D49;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.tender-info-label {
+    -fx-text-fill: #64748B;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.tender-info-value {
+    -fx-text-fill: #142D49;
+    -fx-font-size: 13px;
+}
+
+.tender-details-content .separator .line {
+    -fx-border-color: #E2E8F0;
+    -fx-border-width: 1 0 0 0;
+}
+
+.tender-details-content .text-area {
+    -fx-font-size: 12px;
+}
+
+.tender-details-content .text-field,
+.tender-details-content .combo-box {
+    -fx-pref-height: 35px;
+    -fx-font-size: 12px;
+}
+
+/* Offer Evaluation */
+
+.offer-evaluation-panel {
+    -fx-background-color: #F4F7FA;
+    -fx-background-radius: 7;
+    -fx-padding: 12 16;
+}
+
+.offer-evaluation-panel .section-title {
+    -fx-font-size: 13px;
+}
+
+.offer-evaluation-panel .separator:vertical .line {
+    -fx-border-color: #CBD5E1;
+    -fx-border-width: 0 1 0 0;
+}
+
+/* Contract Award */
+
+.contract-award-banner {
+    -fx-background-color: #0B3028;
+    -fx-background-radius: 10;
+    -fx-padding: 20;
+}
+
+.contract-award-title {
+    -fx-text-fill: white;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.contract-award-message {
+    -fx-text-fill: #C9E6DC;
+    -fx-font-size: 12px;
+}
+
+.contract-amount {
+    -fx-text-fill: #168B70;
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+/* Footer */
+
+.tender-details-footer {
+    -fx-background-color: white;
+    -fx-border-color: #E2E8F0 transparent transparent transparent;
+    -fx-padding: 12 20;
+}
+
+.tender-danger-button {
+    -fx-background-color: #FFF1F2;
+    -fx-text-fill: #DC2626;
+    -fx-border-color: #FECACA;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 7 14;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.tender-danger-button:hover {
+    -fx-background-color: #FEE2E2;
+}
+
+/* =========================================
+   ACTIVITIES & MONITORING
+   ========================================= */
+
+.activities-page {
+    -fx-background-color: #F4F7FA;
+}
+
+.activities-hero {
+    -fx-background-color: #142D49;
+    -fx-background-image: url("../images/activities-banner.jpg");
+    -fx-background-size: cover;
+    -fx-background-position: center;
+    -fx-background-repeat: no-repeat;
+    -fx-background-radius: 12;
+    -fx-padding: 20 24;
+    -fx-alignment: center-left;
+}
+
+.activities-eyebrow {
+    -fx-text-fill: #E8B84D;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.activities-hero-title {
+    -fx-text-fill: white;
+    -fx-font-size: 25px;
+    -fx-font-weight: bold;
+}
+
+.activities-hero-subtitle {
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+}
+
+.activities-toolbar {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 10;
+    -fx-padding: 14 16;
+}
+
+.activities-toolbar .text-field,
+.activities-toolbar .combo-box {
+    -fx-pref-height: 35px;
+    -fx-font-size: 12px;
+}
+
+/* Monitoring Workspace */
+
+.activities-workspace {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+    -fx-box-border: transparent;
+}
+
+.activities-workspace > .split-pane-divider {
+    -fx-background-color: #F4F7FA;
+    -fx-padding: 0 5;
+}
+
+.activity-timeline-panel,
+.activity-details-panel {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 10;
+    -fx-padding: 16;
+}
+
+.activities-scroll {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+}
+
+.activities-scroll > .viewport {
+    -fx-background-color: white;
+}
+
+/* Timeline */
+
+.activity-timeline-date {
+    -fx-text-fill: #64748B;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 12 0 8 0;
+}
+
+.activity-timeline-item {
+    -fx-background-color: transparent;
+    -fx-background-radius: 7;
+    -fx-padding: 12 10;
+    -fx-cursor: hand;
+}
+
+.activity-timeline-item:hover {
+    -fx-background-color: #F1F5F9;
+}
+
+.activity-timeline-item-selected {
+    -fx-background-color: #E6F4EF;
+    -fx-border-color: transparent transparent transparent #168B70;
+    -fx-border-width: 0 0 0 3;
+    -fx-border-radius: 5;
+}
+
+.activity-timeline-item-selected:hover {
+    -fx-background-color: #E6F4EF;
+}
+
+.activity-timeline-name {
+    -fx-text-fill: #142D49;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.activity-timeline-project {
+    -fx-text-fill: #64748B;
+    -fx-font-size: 11px;
+}
+
+.activity-timeline-meta {
+    -fx-text-fill: #94A3B8;
+    -fx-font-size: 10px;
+}
+
+.activity-timeline-line {
+    -fx-background-color: #CBD5E1;
+    -fx-pref-width: 2;
+}
+
+/* Activity Details */
+
+.activity-empty-title {
+    -fx-text-fill: #142D49;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.activity-detail-title {
+    -fx-text-fill: #142D49;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+.activity-project-name {
+    -fx-text-fill: #168B70;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.activity-type-badge {
+    -fx-background-color: #E8F0FE;
+    -fx-text-fill: #2563EB;
+    -fx-background-radius: 20;
+    -fx-padding: 5 10;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.activity-status-badge {
+    -fx-background-color: #F1F5F9;
+    -fx-text-fill: #64748B;
+    -fx-background-radius: 20;
+    -fx-padding: 5 10;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.activity-section-title {
+    -fx-text-fill: #142D49;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.activity-info-label {
+    -fx-text-fill: #64748B;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.activity-info-value {
+    -fx-text-fill: #334155;
+    -fx-font-size: 13px;
+}
+
+.assessment-outcome {
+    -fx-background-color: #FFF3D6;
+    -fx-text-fill: #B7791F;
+    -fx-background-radius: 6;
+    -fx-padding: 10 12;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+/* Progress Monitoring */
+
+.activity-progress-section {
+    -fx-background-color: #F0F8F5;
+    -fx-background-radius: 8;
+    -fx-padding: 16;
+}
+
+.activity-achievement {
+    -fx-text-fill: #168B70;
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+}
+
+.activity-achievement-bar {
+    -fx-pref-height: 10px;
+}
+
+.activity-achievement-bar > .track {
+    -fx-background-color: #DCE9E3;
+    -fx-background-radius: 10;
+}
+
+.activity-achievement-bar > .bar {
+    -fx-background-color: #168B70;
+    -fx-background-radius: 10;
+    -fx-background-insets: 0;
+    -fx-padding: 5;
+}
+
+.activity-details-panel .separator .line,
+.activity-timeline-panel .separator .line {
+    -fx-border-color: #E2E8F0;
+    -fx-border-width: 1 0 0 0;
+}
+
+/* =========================================
+   CONCEPT NOTE - PROJECT WORKSPACE
+   ========================================= */
+
+.concept-eyebrow {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #168B70;
+}
+
+.concept-section-title {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #142D49;
+}
+
+.concept-paragraph {
+    -fx-font-size: 13px;
+    -fx-text-fill: #475569;
+    -fx-line-spacing: 4px;
+    -fx-padding: 2 0 8 0;
+}
+
+.concept-status {
+    -fx-background-color: #E7F4EF;
+    -fx-background-radius: 6;
+    -fx-text-fill: #168B70;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 6 10;
+}
+
+.concept-cost-panel {
+    -fx-background-color: linear-gradient(
+        to bottom right, #142D49, #185C60
+    );
+    -fx-background-radius: 12;
+    -fx-padding: 20;
+}
+
+.concept-cost-caption {
+    -fx-text-fill: #CBD5E1;
+    -fx-font-size: 11px;
+}
+
+.concept-cost-value {
+    -fx-text-fill: white;
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+}
+
+.concept-delete-button {
+    -fx-background-color: #FEF2F2;
+    -fx-text-fill: #DC2626;
+    -fx-border-color: #FECACA;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+
+/* =========================================
+   CONCEPT NOTE - PROJECT WORKSPACE
+   ========================================= */
+
+.concept-eyebrow {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #168B70;
+}
+
+.concept-section-title {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #142D49;
+}
+
+.concept-paragraph {
+    -fx-font-size: 13px;
+    -fx-text-fill: #475569;
+    -fx-line-spacing: 4px;
+    -fx-padding: 2 0 8 0;
+}
+
+.concept-status {
+    -fx-background-color: #E7F4EF;
+    -fx-background-radius: 6;
+    -fx-text-fill: #168B70;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 6 10;
+}
+
+.concept-cost-panel {
+    -fx-background-color: linear-gradient(
+        to bottom right, #142D49, #185C60
+    );
+    -fx-background-radius: 12;
+    -fx-padding: 20;
+}
+
+.concept-cost-caption {
+    -fx-text-fill: #CBD5E1;
+    -fx-font-size: 11px;
+}
+
+.concept-cost-value {
+    -fx-text-fill: white;
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+}
+
+.concept-delete-button {
+    -fx-background-color: #FEF2F2;
+    -fx-text-fill: #DC2626;
+    -fx-border-color: #FECACA;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+
+.sidebar {
+    -fx-background-color: #142D49;
+}
+
+.dark-mode .sidebar {
+    -fx-background-color: #0B121B;
 }

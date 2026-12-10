@@ -1,0 +1,455 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.energy.pmu.controllers.ActivitiesController"
+      spacing="14"
+      styleClass="activities-page">
+
+    <padding>
+        <Insets top="18" right="18"
+                bottom="18" left="18"/>
+    </padding>
+
+    <!-- Hero Banner -->
+
+    <VBox  fx:id="activitiesHero"
+        spacing="7"
+          minHeight="130"
+          prefHeight="130"
+          styleClass="activities-hero">
+
+        <Label text="PROJECT MONITORING &amp; EVALUATION"
+               styleClass="activities-eyebrow"/>
+
+        <Label text="Activities &amp; Monitoring"
+               styleClass="activities-hero-title"/>
+
+        <Label text="Track field visits, assessments, progress and project handovers."
+               wrapText="true"
+               styleClass="activities-hero-subtitle"/>
+
+    </VBox>
+
+    <!-- Search and Filters -->
+
+    <VBox spacing="12"
+          styleClass="activities-toolbar">
+
+        <HBox alignment="CENTER_LEFT"
+              spacing="12">
+
+            <VBox spacing="4">
+
+                <Label text="Activity Register"
+                       styleClass="section-title"/>
+
+                <Label fx:id="lblActivityCount"
+                       text="0 Activities"
+                       styleClass="small-text"/>
+
+            </VBox>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Button fx:id="btnAddActivity"
+                    text="+ New Activity"
+                    onAction="#handleAddActivity"
+                    styleClass="primary-button"/>
+
+        </HBox>
+
+        <HBox alignment="CENTER_LEFT"
+              spacing="10">
+
+            <TextField fx:id="txtSearch"
+                       promptText="Search activities or projects..."
+                       minWidth="120"
+                       HBox.hgrow="ALWAYS"/>
+
+            <ComboBox fx:id="cmbType"
+                      promptText="All Types"
+                      prefWidth="145"/>
+
+            <ComboBox fx:id="cmbProject"
+                      promptText="All Projects"
+                      prefWidth="180"/>
+
+            <Button text="Reset"
+                    onAction="#handleReset"
+                    styleClass="secondary-button"/>
+
+        </HBox>
+
+    </VBox>
+
+    <!-- Monitoring Workspace -->
+
+    <SplitPane fx:id="splitWorkspace"
+               dividerPositions="0.40"
+               VBox.vgrow="ALWAYS"
+               styleClass="activities-workspace">
+
+        <items>
+
+            <!-- Left: Activity Timeline -->
+
+            <VBox spacing="12"
+                  minWidth="260"
+                  styleClass="activity-timeline-panel">
+
+                <HBox alignment="CENTER_LEFT"
+                      spacing="8">
+
+                    <Label fx:id="lblTimelineIcon"/>
+
+                    <VBox spacing="3">
+
+                        <Label text="Activity Timeline"
+                               styleClass="section-title"/>
+
+                        <Label text="Most recent activities first"
+                               styleClass="small-text"/>
+
+                    </VBox>
+
+                </HBox>
+
+                <Separator/>
+
+                <ScrollPane fx:id="timelineScroll"
+                            fitToWidth="true"
+                            hbarPolicy="NEVER"
+                            VBox.vgrow="ALWAYS"
+                            styleClass="activities-scroll">
+
+                    <content>
+
+                        <VBox fx:id="timelineContainer"
+                              spacing="0"
+                              fillWidth="true"/>
+
+                    </content>
+
+                </ScrollPane>
+
+            </VBox>
+
+            <!-- Right: Activity Details -->
+
+            <VBox spacing="12"
+                  minWidth="340"
+                  styleClass="activity-details-panel">
+
+                <StackPane VBox.vgrow="ALWAYS">
+
+                    <!-- Empty Selection -->
+
+                    <VBox fx:id="emptyDetails"
+                          alignment="CENTER"
+                          spacing="12">
+
+                        <Label fx:id="lblEmptyIcon"/>
+
+                        <Label text="Select an Activity"
+                               styleClass="activity-empty-title"/>
+
+                        <Label text="Choose an activity from the timeline to view its details."
+                               wrapText="true"
+                               maxWidth="260"
+                               textAlignment="CENTER"
+                               styleClass="small-text"/>
+
+                    </VBox>
+
+                    <!-- Selected Activity -->
+
+                    <VBox fx:id="detailsContent"
+                          visible="false"
+                          managed="false"
+                          spacing="12">
+
+                        <HBox alignment="CENTER_LEFT"
+                              spacing="10">
+
+                            <Label fx:id="lblDetailType"
+                                   styleClass="activity-type-badge"/>
+
+                            <Region HBox.hgrow="ALWAYS"/>
+
+                            <Label fx:id="lblDetailStatus"
+                                   styleClass="activity-status-badge"/>
+
+                        </HBox>
+
+                        <Label fx:id="lblDetailName"
+                               wrapText="true"
+                               styleClass="activity-detail-title"/>
+
+                        <Label fx:id="lblDetailProject"
+                               wrapText="true"
+                               styleClass="activity-project-name"/>
+
+                        <Separator/>
+
+                        <ScrollPane fitToWidth="true"
+                                    hbarPolicy="NEVER"
+                                    VBox.vgrow="ALWAYS"
+                                    styleClass="activities-scroll">
+
+                            <content>
+
+                                <VBox spacing="16">
+
+                                    <!-- General Information -->
+
+                                    <GridPane hgap="20"
+                                              vgap="12">
+
+                                        <columnConstraints>
+
+                                            <ColumnConstraints
+                                                percentWidth="35"/>
+
+                                            <ColumnConstraints
+                                                percentWidth="65"/>
+
+                                        </columnConstraints>
+
+                                        <Label text="Activity Date"
+                                               GridPane.rowIndex="0"
+                                               styleClass="activity-info-label"/>
+
+                                        <Label fx:id="lblDetailDate"
+                                               GridPane.columnIndex="1"
+                                               GridPane.rowIndex="0"
+                                               styleClass="activity-info-value"/>
+
+                                        <Label text="Recorded By"
+                                               GridPane.rowIndex="1"
+                                               styleClass="activity-info-label"/>
+
+                                        <Label fx:id="lblRecordedBy"
+                                               wrapText="true"
+                                               GridPane.columnIndex="1"
+                                               GridPane.rowIndex="1"
+                                               styleClass="activity-info-value"/>
+
+                                    </GridPane>
+
+                                    <VBox spacing="7">
+
+                                        <Label text="Description"
+                                               styleClass="activity-section-title"/>
+
+                                        <Label fx:id="lblDescription"
+                                               wrapText="true"
+                                               styleClass="activity-info-value"/>
+
+                                    </VBox>
+
+                                    <!-- Site Visit Information -->
+
+                                    <VBox fx:id="siteVisitSection"
+                                          spacing="10"
+                                          visible="false"
+                                          managed="false">
+
+                                        <Separator/>
+
+                                        <Label text="Site Visit Information"
+                                               styleClass="activity-section-title"/>
+
+                                        <Label text="Responsible Person"
+                                               styleClass="activity-info-label"/>
+
+                                        <Label fx:id="lblResponsiblePerson"
+                                               wrapText="true"
+                                               styleClass="activity-info-value"/>
+
+                                        <Label text="Findings"
+                                               styleClass="activity-info-label"/>
+
+                                        <Label fx:id="lblFindings"
+                                               wrapText="true"
+                                               styleClass="activity-info-value"/>
+
+                                    </VBox>
+
+                                    <!-- Assessment Information -->
+
+                                    <VBox fx:id="assessmentSection"
+                                          spacing="10"
+                                          visible="false"
+                                          managed="false">
+
+                                        <Separator/>
+
+                                        <Label text="Assessment Outcome"
+                                               styleClass="activity-section-title"/>
+
+                                        <Label fx:id="lblAssessmentOutcome"
+                                               wrapText="true"
+                                               styleClass="assessment-outcome"/>
+
+                                    </VBox>
+
+                                    <!-- Progress Information -->
+
+                                    <VBox fx:id="progressSection"
+                                          spacing="12"
+                                          visible="false"
+                                          managed="false"
+                                          styleClass="activity-progress-section">
+
+                                        <Label text="Target Achievement"
+                                               styleClass="activity-section-title"/>
+
+                                        <HBox alignment="CENTER_LEFT">
+
+                                            <Label fx:id="lblAchievement"
+                                                   text="0%"
+                                                   styleClass="activity-achievement"/>
+
+                                            <Region HBox.hgrow="ALWAYS"/>
+
+                                            <Label fx:id="lblIndicatorValues"
+                                                   styleClass="small-text"/>
+
+                                        </HBox>
+
+                                        <ProgressBar fx:id="achievementBar"
+                                                     progress="0"
+                                                     maxWidth="Infinity"
+                                                     styleClass="activity-achievement-bar"/>
+
+                                        <HBox spacing="20">
+
+                                            <VBox spacing="5"
+                                                  HBox.hgrow="ALWAYS">
+
+                                                <Label text="Target Indicator"
+                                                       styleClass="activity-info-label"/>
+
+                                                <Label fx:id="lblTargetIndicator"
+                                                       styleClass="activity-info-value"/>
+
+                                            </VBox>
+
+                                            <VBox spacing="5"
+                                                  HBox.hgrow="ALWAYS">
+
+                                                <Label text="Achieved Value"
+                                                       styleClass="activity-info-label"/>
+
+                                                <Label fx:id="lblAchievedValue"
+                                                       styleClass="activity-info-value"/>
+
+                                            </VBox>
+
+                                        </HBox>
+
+                                    </VBox>
+
+                                    <!-- Handover Information -->
+
+                                    <VBox fx:id="handoverSection"
+                                          spacing="8"
+                                          visible="false"
+                                          managed="false">
+
+                                        <Separator/>
+
+                                        <Label text="Project Handover"
+                                               styleClass="activity-section-title"/>
+
+                                        <Label text="Handover Date"
+                                               styleClass="activity-info-label"/>
+
+                                        <Label fx:id="lblHandoverDate"
+                                               styleClass="activity-info-value"/>
+
+                                    </VBox>
+
+                                    <!-- Recommendations -->
+
+                                    <VBox spacing="8">
+
+                                        <Separator/>
+
+                                        <Label text="Recommendations"
+                                               styleClass="activity-section-title"/>
+
+                                        <Label fx:id="lblRecommendations"
+                                               wrapText="true"
+                                               styleClass="activity-info-value"/>
+
+                                    </VBox>
+
+                                    <!-- Attachments -->
+
+                                    <VBox spacing="8">
+
+                                        <Separator/>
+
+                                        <Label text="Relevant Attachments"
+                                               styleClass="activity-section-title"/>
+
+                                        <Label fx:id="lblAttachments"
+                                               wrapText="true"
+                                               styleClass="activity-info-value"/>
+
+                                        <Button fx:id="btnOpenAttachment"
+                                                text="Open Attachment"
+                                                onAction="#handleOpenAttachment"
+                                                styleClass="secondary-button"/>
+
+                                    </VBox>
+
+                                </VBox>
+
+                            </content>
+
+                        </ScrollPane>
+
+                        <Separator/>
+
+                        <!-- Activity Actions -->
+
+                        <HBox alignment="CENTER_LEFT"
+                              spacing="8">
+
+                            <Button fx:id="btnDeleteActivity"
+                                    text="Delete"
+                                    onAction="#handleDeleteActivity"
+                                    styleClass="tender-danger-button"/>
+
+                            <Region HBox.hgrow="ALWAYS"/>
+
+                            <Button fx:id="btnOpenProject"
+                                    text="Open Project"
+                                    onAction="#handleOpenProject"
+                                    styleClass="secondary-button"/>
+
+                            <Button fx:id="btnEditActivity"
+                                    text="Edit Activity"
+                                    onAction="#handleEditActivity"
+                                    styleClass="primary-button"/>
+
+                        </HBox>
+
+                    </VBox>
+
+                </StackPane>
+
+            </VBox>
+
+        </items>
+
+    </SplitPane>
+
+</VBox>

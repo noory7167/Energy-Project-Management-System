@@ -59,7 +59,7 @@ public class MainLayoutController {
     @FXML private HBox profileBox;
     @FXML private Label lblUserName;
     @FXML private Label lblUserRole;
-
+@FXML private Button btnTheme;
     private ContextMenu accountMenu;
 
     private static MainLayoutController instance;
@@ -82,7 +82,7 @@ public class MainLayoutController {
         }
 
         setupIcons();
-
+updateThemeIcon();
         setupUserAccount();
         setupNotifications();
 
@@ -91,7 +91,8 @@ public class MainLayoutController {
 
         btnFunding.setOnAction(
                 event -> openFunding());
-
+        btnTenders.setOnAction(event -> openTenders());
+btnActivities.setOnAction(event -> openActivities());
         btnReports.setOnAction(
                 event -> openReports());
 
@@ -809,7 +810,7 @@ public class MainLayoutController {
         refreshNotificationCount();
     }
 
-    private void openNotifications() {
+    public void openNotifications() {
 
         loadPage(
                 "Notifications",
@@ -883,4 +884,85 @@ public class MainLayoutController {
 
         return instance;
     }
+    @FXML
+public void openTenders() {
+
+    loadPage(
+            "Tenders",
+            "Tender Management",
+            "Manage procurement and contractor offers",
+            btnTenders
+    );
+}
+public void openFilteredTenders(String filter) {
+
+    boolean opened = navigateToPage(
+            "Tenders",
+            "Tender Management",
+            "Manage procurement and contractor offers",
+            btnTenders
+    );
+
+    if (opened && currentController instanceof TendersController) {
+
+        TendersController controller =
+                (TendersController) currentController;
+
+        controller.setTenderFilter(filter);
+    }
+}
+@FXML
+public void openActivities() {
+
+    loadPage(
+            "Activities",
+            "Activities & Monitoring",
+            "Track project activities and field performance",
+            btnActivities
+    );
+}
+public void openProjectActivities(int projectId) {
+
+    boolean opened = navigateToPage(
+            "Activities",
+            "Activities & Monitoring",
+            "Track project activities and field performance",
+            btnActivities
+    );
+
+    if (opened
+            && currentController instanceof ActivitiesController) {
+
+        ActivitiesController controller =
+                (ActivitiesController) currentController;
+
+        controller.setProjectFilter(projectId);
+    }
+}
+@FXML
+private void handleToggleTheme() {
+
+    App.toggleTheme();
+
+    updateThemeIcon();
+}
+
+private void updateThemeIcon() {
+
+    boolean dark = App.isDarkMode();
+
+    FontIcon icon = new FontIcon(
+            dark ? Feather.SUN : Feather.MOON);
+
+    icon.setIconSize(20);
+
+    icon.setIconColor(
+            Color.web(dark ? "#E8B84D" : "#142D49"));
+
+    btnTheme.setGraphic(icon);
+
+    btnTheme.setTooltip(new Tooltip(
+            dark ? "Switch to Light Mode"
+                 : "Switch to Dark Mode"));
+}
 }

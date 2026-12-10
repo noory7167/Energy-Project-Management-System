@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.energy.pmu.controllers.ConceptNoteController"
+      spacing="16"
+      styleClass="workspace-tab-content">
+
+    <padding>
+        <Insets top="16" right="4" bottom="16" left="4"/>
+    </padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="12">
+
+        <VBox spacing="5" HBox.hgrow="ALWAYS">
+
+            <Label text="Project Concept Note"
+                   styleClass="section-title"/>
+
+            <Label text="Project proposal, technical review and donor approval"
+                   wrapText="true"
+                   styleClass="workspace-subtitle"/>
+
+        </VBox>
+
+        <Button fx:id="btnDelete"
+                text="Delete"
+                onAction="#handleDelete"
+                styleClass="secondary-button"/>
+
+        <Button fx:id="btnEdit"
+                text="Edit Concept Note"
+                onAction="#handleEdit"
+                styleClass="primary-button"/>
+
+    </HBox>
+
+    <!-- Empty State -->
+
+    <VBox fx:id="emptyState"
+          alignment="CENTER"
+          spacing="14"
+          minHeight="260"
+          styleClass="workspace-card">
+
+        <Label fx:id="lblEmptyIcon"/>
+
+        <Label text="No Concept Note Yet"
+               styleClass="section-title"/>
+
+        <Label text="Prepare the initial proposal and define the project objectives."
+               wrapText="true"
+               styleClass="workspace-subtitle"/>
+
+        <Button text="+ Create Concept Note"
+                onAction="#handleCreate"
+                styleClass="primary-button"/>
+
+    </VBox>
+
+    <!-- Concept Note Document -->
+
+    <HBox fx:id="noteContent"
+          spacing="16"
+          alignment="TOP_LEFT"
+          visible="false"
+          managed="false">
+
+        <!-- Main Document -->
+
+        <VBox spacing="14"
+              prefWidth="0"
+              maxWidth="Infinity"
+              HBox.hgrow="ALWAYS"
+              styleClass="workspace-card">
+
+            <HBox alignment="CENTER_LEFT" spacing="10">
+
+                <Label fx:id="lblDocumentIcon"/>
+
+                <VBox spacing="4">
+
+                    <Label text="PROJECT PROPOSAL"
+                           styleClass="concept-eyebrow"/>
+
+                    <Label fx:id="lblProjectName"
+                           wrapText="true"
+                           styleClass="workspace-title"/>
+
+                    <Label fx:id="lblReference"
+                           styleClass="workspace-subtitle"/>
+
+                </VBox>
+
+            </HBox>
+
+            <Separator/>
+
+            <Label text="01   Introduction"
+                   styleClass="concept-section-title"/>
+
+            <Label fx:id="lblIntroduction"
+                   wrapText="true"
+                   maxWidth="Infinity"
+                   styleClass="concept-paragraph"/>
+
+            <Separator/>
+
+            <Label text="02   Project Objectives"
+                   styleClass="concept-section-title"/>
+
+            <Label fx:id="lblObjectives"
+                   wrapText="true"
+                   maxWidth="Infinity"
+                   styleClass="concept-paragraph"/>
+
+            <Separator/>
+
+            <Label text="03   Project Description"
+                   styleClass="concept-section-title"/>
+
+            <Label fx:id="lblDescription"
+                   wrapText="true"
+                   maxWidth="Infinity"
+                   styleClass="concept-paragraph"/>
+
+            <Separator/>
+
+            <Label text="04   Proposed Activities"
+                   styleClass="concept-section-title"/>
+
+            <Label fx:id="lblActivities"
+                   wrapText="true"
+                   maxWidth="Infinity"
+                   styleClass="concept-paragraph"/>
+
+            <Separator/>
+
+            <Label text="05   Expected Outputs"
+                   styleClass="concept-section-title"/>
+
+            <Label fx:id="lblOutputs"
+                   wrapText="true"
+                   maxWidth="Infinity"
+                   styleClass="concept-paragraph"/>
+
+            <Separator/>
+
+            <Label text="06   Expected Outcomes"
+                   styleClass="concept-section-title"/>
+
+            <Label fx:id="lblOutcomes"
+                   wrapText="true"
+                   maxWidth="Infinity"
+                   styleClass="concept-paragraph"/>
+
+        </VBox>
+
+        <!-- Document Information -->
+
+        <VBox spacing="14"
+              prefWidth="310"
+              minWidth="260"
+              maxWidth="340">
+
+            <VBox spacing="12"
+                  styleClass="workspace-card">
+
+                <Label text="Review &amp; Approval"
+                       styleClass="section-title"/>
+
+                <Separator/>
+
+                <Label text="Review Status"
+                       styleClass="workspace-field-label"/>
+
+                <Label fx:id="lblReviewStatus"
+                       wrapText="true"
+                       styleClass="concept-status"/>
+
+                <Label text="Approval Status"
+                       styleClass="workspace-field-label"/>
+
+                <Label fx:id="lblApprovalStatus"
+                       wrapText="true"
+                       styleClass="concept-status"/>
+
+                <Label text="Donor Reference Number"
+                       styleClass="workspace-field-label"/>
+
+                <Label fx:id="lblDonorReference"
+                       wrapText="true"
+                       styleClass="workspace-field-value"/>
+
+                <Separator/>
+
+                <Label text="Review Notes"
+                       styleClass="workspace-field-label"/>
+
+                <Label fx:id="lblReviewNotes"
+                       wrapText="true"
+                       maxWidth="Infinity"
+                       styleClass="concept-paragraph"/>
+
+            </VBox>
+
+            <VBox spacing="12"
+                  styleClass="concept-cost-panel">
+
+                <Label text="ESTIMATED PROJECT COST"
+                       styleClass="concept-cost-caption"/>
+
+                <Label fx:id="lblEstimatedCost"
+                       wrapText="true"
+                       styleClass="concept-cost-value"/>
+
+                <Label text="Based on the concept note"
+                       styleClass="concept-cost-caption"/>
+
+            </VBox>
+
+            <VBox spacing="12"
+                  styleClass="workspace-card">
+
+                <Label text="Document Timeline"
+                       styleClass="section-title"/>
+
+                <Separator/>
+
+                <Label text="Preparation Date"
+                       styleClass="workspace-field-label"/>
+
+                <Label fx:id="lblPreparationDate"
+                       styleClass="workspace-field-value"/>
+
+                <Label text="Submission Date"
+                       styleClass="workspace-field-label"/>
+
+                <Label fx:id="lblSubmissionDate"
+                       styleClass="workspace-field-value"/>
+
+            </VBox>
+
+            <VBox spacing="12"
+                  styleClass="workspace-card">
+
+                <Label text="Supporting Document"
+                       styleClass="section-title"/>
+
+                <Separator/>
+
+                <Label fx:id="lblAttachment"
+                       wrapText="true"
+                       maxWidth="Infinity"
+                       styleClass="workspace-subtitle"/>
+
+                <Button fx:id="btnOpenAttachment"
+                        text="Open Attachment"
+                        onAction="#handleOpenAttachment"
+                        maxWidth="Infinity"
+                        styleClass="secondary-button"/>
+
+            </VBox>
+
+        </VBox>
+
+    </HBox>
+
+</VBox>

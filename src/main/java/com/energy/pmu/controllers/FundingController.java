@@ -36,7 +36,7 @@ public class FundingController {
     @FXML private Label lblRemaining;
     @FXML private Label lblDisbursementRate;
     @FXML private Label lblResultCount;
-
+@FXML private VBox workspaceFundingRoot;
     @FXML private ProgressBar overallProgress;
 
     @FXML private Button btnAddFunding;
@@ -57,7 +57,7 @@ public class FundingController {
 
     private final DecimalFormat moneyFormat =
             new DecimalFormat("#,##0.00");
-
+    private Project workspaceProject;
     @FXML
     public void initialize() {
 
@@ -88,7 +88,14 @@ public class FundingController {
                         .selectedItemProperty().isNull()
         );
 
-        reload();
+       if (workspaceFundingRoot == null) {
+
+    reload();
+
+} else {
+
+    btnAddFunding.setDisable(true);
+}
     }
 
     private void setupTable() {
@@ -258,7 +265,31 @@ public class FundingController {
 
         try {
 
-            records = dao.getAllFunding();
+            if (workspaceProject == null) {
+
+    records = dao.getAllFunding();
+
+} else {
+
+    records = new ArrayList<>();
+
+    Funding funding = dao.getFundingByProjectId(
+            workspaceProject.getProjectId());
+
+    if (funding != null) {
+
+        records.add(funding);
+
+        cmbCurrency.setValue(funding.getCurrency());
+
+    } else if (workspaceProject.getBudgetCurrency() != null) {
+
+        cmbCurrency.setValue(
+                workspaceProject.getBudgetCurrency());
+    }
+
+    btnAddFunding.setDisable(funding != null);
+}
 
             String previousStatus = cmbStatus.getValue();
 
@@ -556,7 +587,14 @@ public class FundingController {
         try {
 
             projects = dao.getAvailableProjects();
+if (!editing && workspaceProject != null) {
 
+    int projectId = workspaceProject.getProjectId();
+
+    projects = projects.stream()
+            .filter(p -> p.getProjectId() == projectId)
+            .collect(Collectors.toList());
+}
             donors = dao.getDonors();
 
         } catch (Exception e) {
@@ -747,7 +785,12 @@ public class FundingController {
                 }
             });
         }
+if (workspaceProject != null) {
 
+    projectBox.setValue(workspaceProject);
+
+    projectBox.setDisable(true);
+}
         VBox content = new VBox(14);
 
         content.setPadding(new Insets(18));
@@ -1146,4 +1189,10 @@ public class FundingController {
 
         alert.showAndWait();
     }
+    public void loadProject(Project project) {
+
+    workspaceProject = project;
+
+    reload();
+}
 }

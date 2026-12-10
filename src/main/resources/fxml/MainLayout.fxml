@@ -268,7 +268,19 @@
                             </children>
 
                         </StackPane>
+<!-- Theme Toggle -->
 
+<Button fx:id="btnTheme"
+        alignment="CENTER"
+        minHeight="38.0"
+        prefHeight="38.0"
+        maxHeight="38.0"
+        minWidth="38.0"
+        prefWidth="38.0"
+        maxWidth="38.0"
+        mnemonicParsing="false"
+        onAction="#handleToggleTheme"
+        styleClass="top-icon-button"/>
                         <!-- Notifications -->
 
                         <Button fx:id="btnTopNotifications"

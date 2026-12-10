@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.energy.pmu.controllers.BeneficiariesController"
+      spacing="16"
+      styleClass="workspace-tab-content">
+
+    <padding>
+        <Insets top="16" right="4"
+                bottom="16" left="4"/>
+    </padding>
+
+    <VBox spacing="16"
+          styleClass="workspace-card">
+
+        <HBox alignment="CENTER_LEFT"
+              spacing="12">
+
+            <VBox spacing="5">
+
+                <Label text="Project Beneficiaries"
+                       styleClass="section-title"/>
+
+                <Label text="Manage organizations benefiting from this project"
+                       styleClass="workspace-subtitle"
+                       wrapText="true"/>
+
+            </VBox>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Button fx:id="btnAdd"
+                    text="Add Beneficiary"
+                    onAction="#handleAdd"
+                    styleClass="primary-button"/>
+
+        </HBox>
+
+        <Separator/>
+
+        <HBox alignment="CENTER_LEFT"
+              spacing="10">
+
+            <Label fx:id="lblCount"
+                   text="0 Beneficiaries"
+                   styleClass="section-title"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Button fx:id="btnRemove"
+                    text="Remove Association"
+                    onAction="#handleRemove"
+                    disable="true"
+                    styleClass="secondary-button"/>
+
+        </HBox>
+
+        <TableView fx:id="tblBeneficiaries"
+                   prefHeight="300"
+                   fixedCellSize="44">
+
+            <columns>
+
+                <TableColumn fx:id="colName"
+                             text="Organization"
+                             prefWidth="240"/>
+
+                <TableColumn fx:id="colCategory"
+                             text="Category"
+                             prefWidth="150"/>
+
+                <TableColumn fx:id="colContact"
+                             text="Contact Person"
+                             prefWidth="150"/>
+
+                <TableColumn fx:id="colPhone"
+                             text="Phone"
+                             prefWidth="130"/>
+
+                <TableColumn fx:id="colEmail"
+                             text="Email"
+                             prefWidth="200"/>
+
+            </columns>
+
+            <placeholder>
+                <Label text="No beneficiaries associated with this project."/>
+            </placeholder>
+
+        </TableView>
+
+        <Label text="Removing an association does not delete the organization."
+               styleClass="workspace-subtitle"
+               wrapText="true"/>
+
+    </VBox>
+
+</VBox>

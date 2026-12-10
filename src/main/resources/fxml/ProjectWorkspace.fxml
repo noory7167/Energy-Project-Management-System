@@ -595,7 +595,62 @@
                         </content>
 
                     </Tab>
+<Tab text="Concept Note">
 
+    <content>
+
+        <fx:include fx:id="conceptNoteView"
+                    source="ConceptNote.fxml"/>
+
+    </content>
+
+</Tab>
+<Tab text="Beneficiaries">
+    <content>
+        <fx:include fx:id="beneficiariesView"
+                    source="Beneficiaries.fxml"/>
+    </content>
+</Tab>
+<Tab text="Funding">
+
+    <content>
+
+        <fx:include fx:id="projectFundingView"
+                    source="ProjectFunding.fxml"/>
+
+    </content>
+
+</Tab>
+<Tab text="Tender">
+
+    <content>
+
+        <fx:include fx:id="projectTenderView"
+                    source="ProjectTender.fxml"/>
+
+    </content>
+
+</Tab>
+<Tab text="Activities">
+
+    <content>
+
+        <fx:include fx:id="projectActivitiesView"
+                    source="Activities.fxml"/>
+
+    </content>
+
+</Tab>
+<Tab text="Documents">
+
+    <content>
+
+        <fx:include fx:id="projectDocumentsView"
+                    source="Documents.fxml"/>
+
+    </content>
+
+</Tab>
                 </tabs>
 
             </TabPane>

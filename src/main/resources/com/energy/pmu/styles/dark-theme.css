@@ -1,0 +1,667 @@
+
+/* ================= DARK MODE ================= */
+
+.dark-mode {
+    -fx-base: #1C2935;
+    -fx-background: #101820;
+    -fx-control-inner-background: #1C2935;
+    -fx-accent: #168B70;
+    -fx-focus-color: #42C9A5;
+    -fx-faint-focus-color: transparent;
+    -fx-background-color: #101820;
+}
+
+/* Main Layout */
+
+.dark-mode .sidebar {
+    -fx-background-color: #0B121B;
+}
+
+.dark-mode .top-bar {
+    -fx-background-color: #17232E;
+    -fx-border-color: #2D3D4D;
+}
+
+.dark-mode .dashboard-content,
+.dark-mode .dashboard-scroll > .viewport,
+.dark-mode .tenders-page,
+.dark-mode .workspace-tab-content {
+    -fx-background-color: #101820;
+}
+
+/* Cards */
+
+.dark-mode .kpi-card,
+.dark-mode .workspace-card,
+.dark-mode .tender-register,
+.dark-mode .tender-workflow,
+.dark-mode .wizard-form-card,
+.dark-mode .wizard-progress-card {
+    -fx-background-color: #1C2935;
+    -fx-border-color: #2D3D4D;
+    -fx-effect: null;
+}
+
+/* Typography */
+
+.dark-mode .label {
+    -fx-text-fill: #E2E8F0;
+}
+
+.dark-mode .page-title,
+.dark-mode .section-title,
+.dark-mode .workspace-title,
+.dark-mode .welcome-title,
+.dark-mode .profile-name {
+    -fx-text-fill: #F1F5F9;
+}
+
+.dark-mode .page-subtitle,
+.dark-mode .workspace-subtitle,
+.dark-mode .welcome-subtitle,
+.dark-mode .profile-role,
+.dark-mode .small-text,
+.dark-mode .kpi-title {
+    -fx-text-fill: #94A3B8;
+}
+
+.dark-mode .workspace-reference {
+    -fx-text-fill: #42C9A5;
+}
+
+/* Input Fields */
+
+.dark-mode .text-field,
+.dark-mode .text-area,
+.dark-mode .combo-box,
+.dark-mode .date-picker {
+    -fx-background-color: #14212C;
+    -fx-border-color: #344657;
+    -fx-text-fill: #E2E8F0;
+    -fx-prompt-text-fill: #94A3B8;
+}
+
+.dark-mode .text-area .content {
+    -fx-background-color: #14212C;
+}
+
+.dark-mode .combo-box .list-cell {
+    -fx-text-fill: #E2E8F0;
+}
+
+/* Buttons */
+
+.dark-mode .primary-button {
+    -fx-background-color: #168B70;
+    -fx-text-fill: white;
+}
+
+.dark-mode .primary-button:hover {
+    -fx-background-color: #11765E;
+}
+
+.dark-mode .secondary-button {
+    -fx-background-color: #243544;
+    -fx-border-color: #344657;
+    -fx-text-fill: #E2E8F0;
+}
+
+.dark-mode .secondary-button:hover,
+.dark-mode .top-icon-button:hover {
+    -fx-background-color: #304454;
+}
+
+.dark-mode .top-icon-button .ikonli-font-icon {
+    -fx-icon-color: #CBD5E1;
+}
+
+/* Tables */
+
+.dark-mode .table-view {
+    -fx-background-color: #1C2935;
+    -fx-border-color: #344657;
+    -fx-table-cell-border-color: #2D3D4D;
+}
+
+.dark-mode .table-view .column-header-background,
+.dark-mode .table-view .column-header,
+.dark-mode .table-view .filler {
+    -fx-background-color: #243544;
+}
+
+.dark-mode .table-row-cell {
+    -fx-background-color: #1C2935;
+}
+
+.dark-mode .table-row-cell:odd {
+    -fx-background-color: #202F3C;
+}
+
+.dark-mode .table-row-cell:hover {
+    -fx-background-color: #293E4D;
+}
+
+.dark-mode .table-row-cell:selected {
+    -fx-background-color: #175D50;
+}
+
+.dark-mode .table-cell {
+    -fx-text-fill: #E2E8F0;
+}
+
+/* Tabs */
+
+.dark-mode .tab-pane .tab-header-background {
+    -fx-background-color: #17232E;
+}
+
+.dark-mode .tab-pane .tab {
+    -fx-background-color: #1C2935;
+}
+
+.dark-mode .tab-pane .tab:selected {
+    -fx-background-color: #243544;
+}
+
+.dark-mode .tab-pane .tab-label {
+    -fx-text-fill: #CBD5E1;
+}
+
+.dark-mode .tab-pane .tab:selected .tab-label {
+    -fx-text-fill: #42C9A5;
+}
+
+/* Charts */
+
+.dark-mode .chart-plot-background {
+    -fx-background-color: #1C2935;
+}
+
+.dark-mode .chart-legend {
+    -fx-background-color: transparent;
+}
+
+.dark-mode .axis {
+    -fx-tick-label-fill: #94A3B8;
+}
+
+.dark-mode .chart-horizontal-grid-lines,
+.dark-mode .chart-vertical-grid-lines {
+    -fx-stroke: #344657;
+}
+
+.dark-mode .chart-pie-label {
+    -fx-fill: #CBD5E1;
+}
+
+/* Scroll Pane */
+
+.dark-mode .scroll-pane,
+.dark-mode .scroll-pane > .viewport {
+    -fx-background-color: #101820;
+}
+
+.dark-mode .scroll-bar {
+    -fx-background-color: transparent;
+}
+
+.dark-mode .scroll-bar .thumb {
+    -fx-background-color: #405366;
+    -fx-background-radius: 8px;
+}
+
+.dark-mode .separator .line {
+    -fx-border-color: #344657;
+}
+
+/* ================= DARK MODE REFINEMENTS ================= */
+
+/* Cards and Containers */
+
+.dark-mode .card,
+.dark-mode .stat-card,
+.dark-mode .chart-card,
+.dark-mode .project-stat-card,
+.dark-mode .workspace-stat-card,
+.dark-mode .alert-row {
+    -fx-background-color: #1C2935;
+    -fx-border-color: #2D3D4D;
+    -fx-effect: null;
+}
+
+/* Titles and Values */
+
+.dark-mode .projects-page-heading,
+.dark-mode .project-stat-value,
+.dark-mode .workspace-stat-value,
+.dark-mode .kpi-value,
+.dark-mode .stat-value,
+.dark-mode .funding-percentage,
+.dark-mode .workspace-field-value,
+.dark-mode .review-value,
+.dark-mode .form-label,
+.dark-mode .alert-title {
+    -fx-text-fill: #F1F5F9;
+}
+
+/* Secondary Text */
+
+.dark-mode .project-stat-label,
+.dark-mode .workspace-stat-label,
+.dark-mode .section-subtitle,
+.dark-mode .kpi-description,
+.dark-mode .funding-caption,
+.dark-mode .legend-label,
+.dark-mode .workspace-field-label,
+.dark-mode .alert-description,
+.dark-mode .review-label {
+    -fx-text-fill: #94A3B8;
+}
+
+.dark-mode .project-stat-overdue {
+    -fx-text-fill: #F87171;
+}
+
+/* Charts */
+
+.dark-mode .chart,
+.dark-mode .project-status-chart,
+.dark-mode .project-status-chart .chart-plot-background {
+    -fx-background-color: transparent;
+}
+
+.dark-mode .project-status-chart .axis {
+    -fx-tick-label-fill: #94A3B8;
+}
+
+.dark-mode .project-status-chart .chart-horizontal-grid-lines {
+    -fx-stroke: #344657;
+}
+
+.dark-mode .axis-label {
+    -fx-text-fill: #94A3B8;
+}
+
+/* Projects Table */
+
+.dark-mode .projects-table {
+    -fx-background-color: #1C2935;
+    -fx-border-color: #344657;
+}
+
+.dark-mode .projects-table .column-header-background {
+    -fx-background-color: #243544;
+}
+
+.dark-mode .projects-table .column-header .label,
+.dark-mode .table-view .column-header .label {
+    -fx-text-fill: #CBD5E1;
+}
+
+.dark-mode .projects-table .table-row-cell {
+    -fx-background-color: #1C2935;
+    -fx-border-color: transparent transparent #2D3D4D transparent;
+}
+
+.dark-mode .projects-table .table-row-cell:odd {
+    -fx-background-color: #202F3C;
+}
+
+.dark-mode .projects-table .table-cell {
+    -fx-text-fill: #E2E8F0;
+    -fx-border-color: transparent;
+}
+
+.dark-mode .projects-table .table-row-cell:filled:hover {
+    -fx-background-color: #293E4D;
+}
+
+.dark-mode .projects-table .table-row-cell:filled:selected {
+    -fx-background-color: #175D50;
+}
+
+/* Filters */
+
+.dark-mode .project-filter,
+.dark-mode .currency-combo {
+    -fx-background-color: #14212C;
+    -fx-border-color: #344657;
+}
+
+.dark-mode .project-filter .list-cell,
+.dark-mode .currency-combo .list-cell {
+    -fx-text-fill: #E2E8F0;
+}
+
+/* Icons and Actions */
+
+.dark-mode .secondary-button .ikonli-font-icon {
+    -fx-icon-color: #CBD5E1;
+}
+
+.dark-mode .project-action-button .ikonli-font-icon {
+    -fx-icon-color: #42C9A5;
+}
+
+.dark-mode .text-button {
+    -fx-text-fill: #42C9A5;
+}
+
+.dark-mode .text-button:hover,
+.dark-mode .project-action-button:hover,
+.dark-mode .alert-row:hover {
+    -fx-background-color: #293E4D;
+}
+
+.dark-mode #btnTheme .ikonli-font-icon {
+    -fx-icon-color: #E8B84D;
+}
+
+/* ========================================
+   GLOBAL DARK MODE COMPLETION
+   ======================================== */
+
+/* Page Backgrounds */
+
+.dark-mode .activities-page,
+.dark-mode .funding-page,
+.dark-mode .org-directory,
+.dark-mode .tenders-page,
+.dark-mode .tender-details-page,
+.dark-mode .report-surface,
+.dark-mode .workspace-tab-content {
+    -fx-background-color: #101820 !important;
+}
+
+/* All Module Cards */
+
+.dark-mode .chart-card,
+.dark-mode .project-stat-card,
+.dark-mode .account-card,
+.dark-mode .notification-stat-card,
+.dark-mode .notification-item,
+.dark-mode .analytics-card,
+.dark-mode .report-surface .analytics-report-row,
+.dark-mode .funding-card,
+.dark-mode .funding-register,
+.dark-mode .funding-summary-card,
+.dark-mode .activity-card,
+.dark-mode .activities-card,
+.dark-mode .workspace-card,
+.dark-mode .workspace-stat-card,
+.dark-mode .offer-evaluation-panel {
+    -fx-background-color: #1C2935 !important;
+    -fx-border-color: #2D3D4D !important;
+    -fx-effect: null;
+}
+
+/* Notifications */
+
+.dark-mode .notification-unread {
+    -fx-background-color: #203B38 !important;
+    -fx-border-color: #326B60 !important;
+}
+
+.dark-mode .notification-category {
+    -fx-background-color: #304454;
+    -fx-text-fill: #CBD5E1;
+}
+
+/* Profile */
+
+.dark-mode .account-field,
+.dark-mode .account-field:readonly {
+    -fx-background-color: #14212C;
+    -fx-border-color: #344657;
+    -fx-text-fill: #E2E8F0;
+}
+
+.dark-mode .account-menu {
+    -fx-background-color: #1C2935;
+    -fx-border-color: #344657;
+}
+
+/* Activities */
+
+.dark-mode .activities-workspace {
+    -fx-background-color: #101820;
+}
+
+.dark-mode .activities-workspace > .split-pane-divider {
+    -fx-background-color: #101820;
+}
+
+.dark-mode .activity-timeline-item:hover {
+    -fx-background-color: #293E4D;
+}
+
+.dark-mode .activity-timeline-item-selected,
+.dark-mode .activity-timeline-item-selected:hover {
+    -fx-background-color: #203F3C !important;
+    -fx-border-color: #42C9A5;
+}
+
+.dark-mode .activity-progress-section,
+.dark-mode .assessment-outcome {
+    -fx-background-color: #243544;
+}
+
+/* All Tables */
+
+.dark-mode .table-view .table-row-cell,
+.dark-mode .projects-table .table-row-cell,
+.dark-mode .tender-table .table-row-cell {
+    -fx-background-color: #1C2935 !important;
+}
+
+.dark-mode .table-view .table-row-cell:odd {
+    -fx-background-color: #202F3C !important;
+}
+
+.dark-mode .table-view .table-row-cell:filled:hover {
+    -fx-background-color: #293E4D !important;
+}
+
+.dark-mode .table-view .table-row-cell:filled:selected {
+    -fx-background-color: #175D50 !important;
+}
+
+.dark-mode .table-view .table-cell {
+    -fx-background-color: transparent !important;
+    -fx-text-fill: #E2E8F0 !important;
+    -fx-border-color: transparent;
+}
+
+.dark-mode .table-view .column-header .label {
+    -fx-text-fill: #CBD5E1 !important;
+}
+
+/* Status Badges */
+
+.dark-mode .status-neutral,
+.dark-mode .workspace-status-neutral,
+.dark-mode .activity-status-badge {
+    -fx-background-color: #344657;
+    -fx-text-fill: #E2E8F0;
+}
+
+.dark-mode .status-warning,
+.dark-mode .workspace-status-gold {
+    -fx-background-color: #493A20;
+    -fx-text-fill: #FCD34D;
+}
+
+.dark-mode .status-danger,
+.dark-mode .workspace-status-red {
+    -fx-background-color: #49282D;
+    -fx-text-fill: #FCA5A5;
+}
+
+/* Progress Bars */
+
+.dark-mode .progress-bar .track,
+.dark-mode .funding-table-progress > .track,
+.dark-mode .workspace-progress > .track {
+    -fx-background-color: #344657;
+}
+
+/* Workspace */
+
+.dark-mode .workspace-description,
+.dark-mode .wizard-info-box {
+    -fx-background-color: #243544;
+    -fx-text-fill: #CBD5E1;
+}
+
+.dark-mode .lifecycle-line {
+    -fx-background-color: #344657;
+}
+
+/* Dropdown Menus */
+
+.dark-mode .combo-box-popup .list-view {
+    -fx-background-color: #1C2935;
+}
+
+.dark-mode .combo-box-popup .list-cell {
+    -fx-background-color: #1C2935;
+    -fx-text-fill: #E2E8F0;
+}
+
+.dark-mode .combo-box-popup .list-cell:hover {
+    -fx-background-color: #175D50;
+}
+/* ========== ORGANIZATIONS ========== */
+
+.dark-mode .org-partner-card {
+    -fx-background-color: #1C2935 !important;
+    -fx-border-color: #344657;
+}
+
+.dark-mode .org-partner-card:hover {
+    -fx-border-color: #42C9A5;
+}
+
+.dark-mode .org-name {
+    -fx-text-fill: #F1F5F9;
+}
+
+.dark-mode .org-role-filter {
+    -fx-background-color: #1C2935;
+    -fx-border-color: #344657;
+    -fx-text-fill: #E2E8F0;
+}
+
+.dark-mode .org-role-filter:selected {
+    -fx-background-color: #203F3C;
+    -fx-border-color: #42C9A5;
+    -fx-text-fill: #42C9A5;
+}
+
+.dark-mode .org-avatar {
+    -fx-background-color: #203F3C;
+}
+
+.dark-mode .org-divider {
+    -fx-background-color: #344657;
+}
+
+/* ========== FUNDING ========== */
+
+.dark-mode .funding-summary-panel {
+    -fx-background-color: #1C2935 !important;
+    -fx-border-color: #344657;
+}
+
+.dark-mode .funding-metric-label {
+    -fx-text-fill: #94A3B8;
+}
+
+.dark-mode .funding-amount {
+    -fx-text-fill: #F1F5F9;
+}
+
+.dark-mode .funding-positive-amount {
+    -fx-text-fill: #42C9A5;
+}
+
+.dark-mode .funding-remaining {
+    -fx-text-fill: #E8B84D;
+}
+
+/* ========== PROFILE ========== */
+
+.dark-mode .account-avatar {
+    -fx-background-color: #203F3C;
+    -fx-text-fill: #42C9A5;
+}
+
+.dark-mode .account-avatar .label {
+    -fx-text-fill: #42C9A5;
+}
+
+/* ========== STATUS COLORS ========== */
+
+.dark-mode .status-success {
+    -fx-background-color: #203F3C;
+    -fx-text-fill: #6EE7B7;
+}
+
+.dark-mode .status-info {
+    -fx-background-color: #203653;
+    -fx-text-fill: #93C5FD;
+}
+/* ========== ACTIVITIES DARK MODE ========== */
+
+.dark-mode .activities-toolbar,
+.dark-mode .activity-timeline-panel,
+.dark-mode .activity-details-panel {
+    -fx-background-color: #1C2935 !important;
+    -fx-border-color: #344657;
+    -fx-effect: null;
+}
+
+.dark-mode .activities-scroll,
+.dark-mode .activities-scroll > .viewport {
+    -fx-background-color: #1C2935;
+}
+
+.dark-mode .activity-detail-title,
+.dark-mode .activity-section-title,
+.dark-mode .activity-info-value,
+.dark-mode .activity-empty-title {
+    -fx-text-fill: #F1F5F9;
+}
+
+.dark-mode .activity-project-name,
+.dark-mode .activity-info-label {
+    -fx-text-fill: #94A3B8;
+}
+
+.dark-mode .activity-timeline-item {
+    -fx-background-color: transparent;
+}
+
+.dark-mode .activity-timeline-item:hover {
+    -fx-background-color: #293E4D;
+}
+
+.dark-mode .activity-timeline-item-selected,
+.dark-mode .activity-timeline-item-selected:hover {
+    -fx-background-color: #203F3C;
+    -fx-border-color: #42C9A5;
+}
+
+.dark-mode .activity-achievement {
+    -fx-text-fill: #42C9A5;
+}
+
+.dark-mode .activity-progress-section {
+    -fx-background-color: #243544;
+}
+
+.dark-mode .tender-danger-button {
+    -fx-background-color: #49282D;
+    -fx-border-color: #713A42;
+    -fx-text-fill: #FCA5A5;
+}

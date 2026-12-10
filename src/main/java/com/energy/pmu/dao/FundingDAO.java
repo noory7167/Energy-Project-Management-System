@@ -133,4 +133,29 @@ public class FundingDAO {
             em.close();
         }
     }
+    public Funding getFundingByProjectId(int projectId) {
+
+    EntityManager em = JPAUtil.getEntityManager();
+
+    try {
+
+        List<Funding> results = em.createQuery(
+                "SELECT f FROM Funding f "
+                + "JOIN FETCH f.project "
+                + "JOIN FETCH f.organization "
+                + "WHERE f.project.projectId = :projectId",
+                Funding.class
+        )
+        .setParameter("projectId", projectId)
+        .getResultList();
+
+        return results.isEmpty()
+                ? null
+                : results.get(0);
+
+    } finally {
+
+        em.close();
+    }
+}
 }
