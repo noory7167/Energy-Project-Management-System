@@ -84,6 +84,13 @@ public class MainLayoutController {
         setupIcons();
 updateThemeIcon();
         setupUserAccount();
+        boolean manageUsers = com.energy.pmu.database.UserDAO.canManage(UserSession.getCurrentUser());
+        btnUsers.setVisible(manageUsers);
+        btnUsers.setManaged(manageUsers);
+        btnUsers.setOnAction(event -> {
+            if (com.energy.pmu.database.UserDAO.canManage(UserSession.getCurrentUser()))
+                loadPage("Users", "User Management", "Employee accounts and access", btnUsers);
+        });
         setupNotifications();
 
         btnOrganizations.setOnAction(

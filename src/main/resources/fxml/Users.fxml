@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.energy.pmu.controllers.UsersController" id="directory" stylesheets="@users-paper.css" fitToWidth="true" fitToHeight="true">
+ <content>
+ <VBox spacing="16" styleClass="paper">
+  <HBox alignment="CENTER_LEFT" spacing="15" styleClass="cover">
+   <VBox spacing="5" HBox.hgrow="ALWAYS">
+    <Label text="MINISTRY OF ENERGY    /    ACCESS" styleClass="gold"/>
+    <Label text="User directory" styleClass="hero"/>
+    <Label fx:id="summary" styleClass="light"/>
+   </VBox>
+   <Button text="+  Add User" onAction="#create" styleClass="add"/>
+  </HBox>
+  <HBox spacing="10">
+   <TextField fx:id="search" promptText="Search name, username or email" HBox.hgrow="ALWAYS"/>
+   <ComboBox fx:id="role" prefWidth="215" accessibleText="Filter by role"/>
+   <Button text="Reset" onAction="#clear"/>
+   <Button text="Refresh" onAction="#refresh"/>
+  </HBox>
+  <HBox spacing="16" VBox.vgrow="ALWAYS" minHeight="385">
+   <VBox spacing="10" HBox.hgrow="ALWAYS" minWidth="380" styleClass="panel">
+    <Label fx:id="count" styleClass="heading"/>
+    <ListView fx:id="list" VBox.vgrow="ALWAYS" prefHeight="360">
+     <placeholder><Label text="No matching accounts"/></placeholder>
+    </ListView>
+   </VBox>
+   <VBox spacing="12" prefWidth="320" minWidth="280" styleClass="panel" fx:id="detail">
+    <VBox spacing="6" alignment="CENTER" styleClass="identity">
+     <Label fx:id="initials" styleClass="seal"/>
+     <Label fx:id="name" wrapText="true" styleClass="person"/>
+     <Label fx:id="username" wrapText="true" styleClass="light"/>
+    </VBox>
+    <Label text="ASSIGNED ROLE" styleClass="caption"/>
+    <Label fx:id="assigned" wrapText="true"/>
+    <Label text="EMAIL ADDRESS" styleClass="caption"/>
+    <Label fx:id="email" wrapText="true"/>
+    <Label fx:id="state" styleClass="caption"/>
+    <Button fx:id="edit" text="Edit User" maxWidth="Infinity" styleClass="main" onAction="#editUser"/>
+    <HBox spacing="8" alignment="CENTER">
+     <Button fx:id="reset" text="Reset Password" onAction="#resetUser"/>
+     <Button fx:id="removeUser" onAction="#deleteUser"/>
+    </HBox>
+   </VBox>
+  </HBox>
+  <Label fx:id="message" wrapText="true"/>
+ </VBox>
+ </content>
+</ScrollPane>

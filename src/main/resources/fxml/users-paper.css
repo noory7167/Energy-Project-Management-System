@@ -1,0 +1,40 @@
+#directory, .user-form {
+ -paper:#fff9f1; -card:#fffefa; -ink:#142d49; -teal:#075563; -muted:#526469; -line:#ded6c6; -wash:#f4eddf;
+ -fx-background-color:-paper;
+}
+.dark-mode #directory, .user-form.dark-mode {
+ -paper:#101820; -card:#1c2935; -ink:#fff9f1; -teal:#8adcd2; -muted:#c1cdd6; -line:#455965; -wash:#263b49;
+}
+#directory .paper { -fx-background-color:-paper; -fx-padding:18 20; }
+#directory .label, .user-form .label { -fx-text-fill:-ink; }
+#directory .cover, #directory .identity {
+ -fx-background-color:linear-gradient(to right,#103747,#0b615d); -fx-padding:16 22;
+ -fx-background-radius:6; -fx-border-color:transparent transparent #bb924e transparent; -fx-border-width:0 0 2 0;
+}
+#directory .identity { -fx-padding:14; }
+#directory .hero, #directory .person, #directory .heading, .user-form .heading {
+ -fx-font-family:Georgia; -fx-font-size:21px; -fx-text-fill:-teal;
+}
+#directory .hero { -fx-font-size:30px; -fx-text-fill:white; }
+#directory .person, #directory .light { -fx-text-fill:white; }
+#directory .caption, #directory .gold { -fx-font-size:11px; -fx-font-weight:bold; -fx-text-fill:-muted; }
+#directory .gold { -fx-text-fill:#ffe1a3; }
+#directory .seal { -fx-background-color:#fff9f1; -fx-background-radius:35; -fx-min-width:54; -fx-min-height:54; -fx-alignment:center; -fx-font-family:Georgia; -fx-font-size:21; -fx-text-fill:#075563; }
+#directory .panel { -fx-background-color:-card; -fx-padding:15; -fx-border-color:-line; -fx-background-radius:7; -fx-border-radius:7; }
+#directory .list-view, #directory .list-cell { -fx-background-color:-card; -fx-padding:0; }
+#directory .list-cell:filled { -fx-padding:11; -fx-border-color:transparent transparent -line transparent; }
+#directory .list-cell:filled:hover { -fx-background-color:-wash; }
+#directory .list-cell:filled:selected { -fx-background-color:#142d49; -fx-border-color:transparent transparent transparent #e8c98d; -fx-border-width:1 1 1 3; }
+#directory .list-cell:selected .label { -fx-text-fill:white; }
+#directory .list-cell:selected .caption { -fx-text-fill:#ffe1a3; }
+#directory .button, #directory .text-field, #directory .combo-box, .user-form .button, .user-form .text-field, .user-form .combo-box {
+ -fx-background-color:-card; -fx-text-fill:-ink; -fx-border-color:-line; -fx-padding:8 10; -fx-border-radius:6; -fx-background-radius:6; -fx-prompt-text-fill:-muted;
+}
+#directory .combo-box, .user-form .combo-box { -fx-padding:3; }
+#directory .combo-box > .list-cell, .user-form .combo-box > .list-cell { -fx-text-fill:-ink; -fx-background-color:transparent; -fx-padding:5; }
+#directory .button:hover, #directory .button:focused, #directory .text-field:focused, #directory .combo-box:focused, .user-form .text-field:focused, .user-form .button:focused { -fx-border-color:#b58a48; }
+#directory .add { -fx-background-color:#e8c98d; -fx-text-fill:#142d49; -fx-font-weight:bold; -fx-padding:10 16; }
+#directory .main, .user-form .button:default { -fx-background-color:#075563; -fx-text-fill:white; }
+.user-form .error { -fx-text-fill:#c5463c; }
+
+#directory #removeUser { -fx-background-color:#fff1ef; -fx-text-fill:#a33127; -fx-border-color:#e7b7af; }
