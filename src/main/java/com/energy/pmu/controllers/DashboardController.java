@@ -87,7 +87,7 @@ private void initialize() {
 
     // KPI Cards Icons
     setKpiIcon(lblTotalProjectsIcon,
-            Feather.FOLDER, "#2563EB");
+            Feather.FOLDER, "#287570");
 
     setKpiIcon(lblActiveProjectsIcon,
             Feather.ACTIVITY, "#168B70");
@@ -119,7 +119,7 @@ setAlertIcon(lblTenderAlertIcon, Feather.CALENDAR,
              "#A16207", 20);
 
 setAlertIcon(lblFundingAlertIcon, Feather.DOLLAR_SIGN,
-             "#2563EB", 20);
+             "#18655E", 20);
 
 setAlertIcon(lblOverdueArrow, Feather.CHEVRON_RIGHT,
              "#64748B", 18);
@@ -131,6 +131,7 @@ setAlertIcon(lblFundingAlertArrow, Feather.CHEVRON_RIGHT,
              "#64748B", 18);
 loadDashboardData();
 loadRecentProjects();
+    showPortfolio();
 styleStatusColumn();
 loadSmartAlerts();
 btnViewAllProjects.setOnAction(event -> {
@@ -147,7 +148,7 @@ btnNewProject.setOnAction(event -> {
     private void setKpiIcon(Label label, Feather icon, String color) {
 
     FontIcon fontIcon = new FontIcon(icon);
-    fontIcon.setIconSize(22);
+    fontIcon.setIconSize(17);
     fontIcon.setIconColor(Color.web(color));
 
     label.setGraphic(fontIcon);
@@ -387,7 +388,7 @@ colStatus.setPrefWidth(220);
             "#FEF3C7", "#A16207");
 
     styleAlertCount(lblFundingAlertCount,
-            "#DBEAFE", "#2563EB");
+            "#DDEFE9", "#18655E");
 
     try {
 
@@ -477,9 +478,9 @@ colStatus.setPrefWidth(220);
   
     private void animateCount(Label label, int target) {
         SimpleDoubleProperty value = new SimpleDoubleProperty(0);
-        label.setText("0");
+        label.setText("00");
         value.addListener((obs, oldValue, newValue) ->
-                label.setText(String.valueOf(Math.round(newValue.doubleValue()))));
+                label.setText(String.format(java.util.Locale.ROOT, "%02d", Math.round(newValue.doubleValue()))));
         Timeline animation = new Timeline(new KeyFrame(Duration.millis(650),
                 new KeyValue(value, target, Interpolator.EASE_OUT)));
         animation.play();
@@ -509,5 +510,93 @@ colStatus.setPrefWidth(220);
             movement.setToY(0);
             movement.playFromStart();
         });
+    }
+    @FXML private VBox stories, stageRows, detailsPanel;
+    @FXML private HBox meter;
+    @FXML private Button toggleDetails;
+
+    private Label caption(String text, String css) {
+        Label l = new Label(text == null ? "—" : text);
+        l.getStyleClass().add(css);
+        l.setTooltip(new javafx.scene.control.Tooltip(l.getText()));
+        return l;
+    }
+
+    private void showPortfolio() {
+        toggleDetails.setOnAction(event -> {
+            boolean show = !detailsPanel.isVisible();
+            detailsPanel.setManaged(show);
+            detailsPanel.setVisible(show);
+            toggleDetails.setText(show ? "Hide table" : "Table");
+        });
+        for (int i=0; i<40; i++) {
+            javafx.scene.layout.Region tick = new javafx.scene.layout.Region();
+            tick.setPrefSize(4,18);
+            HBox.setHgrow(tick, javafx.scene.layout.Priority.ALWAYS);
+            tick.getStyleClass().add("tick");
+            meter.getChildren().add(tick);
+        }
+        arcFundingProgress.lengthProperty().addListener(o -> paintMeter());
+        arcFundingProgress.visibleProperty().addListener(o -> paintMeter());
+        paintMeter();
+        for (ProjectSummary project : tblRecentProjects.getItems()) {
+            if (stories.getChildren().size() == 4) break;
+            HBox line = new HBox(14);
+            line.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
+            line.getStyleClass().add("story");
+            line.setMinHeight(80);
+            Label index = caption(String.format(java.util.Locale.ROOT, "%02d",
+                    stories.getChildren().size()+1), "detail");
+            index.setStyle("-fx-font-family: 'Times New Roman'; -fx-font-size: 30px; -fx-text-fill: #AC803A;");
+            index.setMinWidth(42);
+            Label area = caption(project.getArea(), "detail");
+            setAlertIcon(area, Feather.MAP_PIN, "#AC803A", 14);
+            VBox copy = new VBox(5, caption(project.getProjectName(),"story-title"), area);
+            copy.setMinWidth(0);
+            HBox.setHgrow(copy, javafx.scene.layout.Priority.ALWAYS);
+            String state = project.getStatus() == null ? "—" : project.getStatus();
+            String key = state.toLowerCase(java.util.Locale.ROOT);
+            String palette = key.contains("fund") || key.contains("approved") ? "#DDEFE7; -fx-text-fill: #185E49" :
+                    key.contains("tender") ? "#F9EACF; -fx-text-fill: #77511B" :
+                    key.contains("concept") ? "#EDE7F3; -fx-text-fill: #5B4571" :
+                    "#E0EEEF; -fx-text-fill: #18545A";
+            Label status = caption(state,"detail");
+            status.setStyle("-fx-background-color: "+palette+"; -fx-padding: 5 10; -fx-background-radius: 12; -fx-font-size: 12px;");
+            status.setMaxWidth(163);
+            status.setMinWidth(105);
+            status.setWrapText(true);
+            line.getChildren().addAll(index,copy,status);
+            javafx.scene.control.Tooltip.install(line,new javafx.scene.control.Tooltip(
+                    project.getReference()+"   ·   "+project.getBudget()));
+            stories.getChildren().add(line);
+        }
+        if (stories.getChildren().isEmpty())
+            stories.getChildren().add(caption("No recent projects to display","detail"));
+        if (chartProjectStatus.getData().isEmpty()) {
+            stageRows.getChildren().add(caption("Stages unavailable","detail"));
+            return;
+        }
+        var data = chartProjectStatus.getData().get(0).getData();
+        int total = data.stream().mapToInt(d -> d.getYValue().intValue()).sum();
+        if (total == 0) stageRows.getChildren().add(caption("No projects","detail"));
+        for (var d : data) {
+            int n = d.getYValue().intValue();
+            if (n <= 0) continue;
+            Label title = caption(d.getXValue(),"detail");
+            title.setMaxWidth(Double.MAX_VALUE);
+            HBox.setHgrow(title, javafx.scene.layout.Priority.ALWAYS);
+            HBox row = new HBox(title, caption(n+" / "+total,"detail"));
+            javafx.scene.control.ProgressBar bar = new javafx.scene.control.ProgressBar((double)n/total);
+            bar.setMaxWidth(Double.MAX_VALUE);
+            stageRows.getChildren().add(new VBox(3,row,bar));
+        }
+    }
+
+    private void paintMeter() {
+        int filled = arcFundingProgress.isVisible() ?
+            (int)Math.round(Math.abs(arcFundingProgress.getLength())/9) : 0;
+        for (int i=0;i<meter.getChildren().size();i++)
+            meter.getChildren().get(i).pseudoClassStateChanged(
+                javafx.css.PseudoClass.getPseudoClass("filled"), i<filled);
     }
 }

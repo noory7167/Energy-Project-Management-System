@@ -1,0 +1,181 @@
+#epmsProjects, #epmsCreate,
+#epmsEdit {
+    -pr-page: #fffaf3;
+    -pr-sheet: #fffdfa;
+    -pr-title: #074e51;
+    -pr-text: #233f40;
+    -pr-muted: #526664;
+    -pr-rule: #dfd4c4;
+    -pr-tint: #f4ecdf;
+    -pr-hover: #eaf3ef;
+    -pr-selected: #d5eae5;
+    -pr-gold: #b88a48;
+    -pr-red: #ad3937;
+    -fx-background-color: -pr-page;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+.dark-mode #epmsProjects, .dark-mode #epmsCreate,
+.dark-mode #epmsEdit {
+    -pr-page: #122526;
+    -pr-sheet: #193032;
+    -pr-title: #e3f4ed;
+    -pr-text: #e3efed;
+    -pr-muted: #b7cdc8;
+    -pr-rule: #405758;
+    -pr-tint: #253d3e;
+    -pr-hover: #244747;
+    -pr-selected: #295954;
+    -pr-gold: #dab16f;
+    -pr-red: #ff9690;
+}
+#epmsProjects > .viewport, #epmsCreate > .viewport,
+#epmsProjects .dashboard-content, #epmsCreate .dashboard-content,
+#epmsEdit > .viewport, #epmsEdit .dashboard-content {
+    -fx-background-color: -pr-page;
+}
+#epmsProjects .dashboard-content, #epmsCreate .dashboard-content,
+#epmsEdit .dashboard-content {
+    -fx-spacing: 15;
+    -fx-padding: 18 28 24 28;
+}
+#epmsProjects .projects-page-heading, #epmsProjects .section-title,
+#epmsCreate .section-title, #epmsCreate .projects-page-heading,
+#epmsEdit .section-title, #epmsEdit .projects-page-heading {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 24px;
+    -fx-font-weight: normal;
+    -fx-text-fill: -pr-title;
+}
+#epmsProjects .projects-page-heading { -fx-font-size: 32px; }
+#epmsProjects .section-subtitle, #epmsCreate .section-subtitle,
+#epmsCreate .review-label, #epmsProjects .project-stat-label,
+#epmsEdit .section-subtitle, #epmsEdit .review-label {
+    -fx-text-fill: -pr-muted; -fx-font-size: 13px;
+}
+#epmsProjects .project-stat-card {
+    -fx-background-color: transparent; -fx-effect: null;
+    -fx-background-radius: 0; -fx-border-radius: 0;
+    -fx-border-width: 1 0 1 0; -fx-border-color: -pr-rule transparent -pr-gold transparent;
+    -fx-min-height: 82; -fx-pref-height: 86; -fx-padding: 9 14;
+    -fx-spacing: 3;
+}
+#epmsProjects .project-stat-card:hover { -fx-background-color: -pr-tint; }
+#epmsProjects .project-stat-value, #epmsProjects .project-stat-overdue {
+    -fx-font-family: "Times New Roman"; -fx-font-size: 34px;
+    -fx-font-weight: normal; -fx-text-fill: -pr-title;
+}
+#epmsProjects .project-stat-overdue { -fx-text-fill: -pr-red; }
+#epmsProjects .chart-card, #epmsCreate .wizard-form-card, #epmsCreate .chart-card,
+#epmsEdit .wizard-form-card, #epmsEdit .chart-card {
+    -fx-background-color: -pr-sheet; -fx-background-radius: 6;
+    -fx-border-color: -pr-rule; -fx-border-width: 1; -fx-border-radius: 6;
+    -fx-effect: null; -fx-padding: 18 22; -fx-spacing: 14;
+}
+#epmsProjects .primary-button, #epmsCreate .primary-button,
+#epmsEdit .primary-button {
+    -fx-background-color: #075563; -fx-text-fill: white;
+    -fx-background-radius: 5; -fx-effect: null;
+}
+#epmsProjects .primary-button:hover, #epmsCreate .primary-button:hover,
+#epmsEdit .primary-button:hover {
+    -fx-background-color: #106e70;
+}
+#epmsProjects .secondary-button, #epmsCreate .secondary-button,
+#epmsEdit .secondary-button {
+    -fx-background-color: -pr-sheet; -fx-text-fill: -pr-title;
+    -fx-border-color: -pr-rule; -fx-border-radius: 5; -fx-background-radius: 5;
+}
+#epmsProjects .secondary-button:hover, #epmsCreate .secondary-button:hover,
+#epmsEdit .secondary-button:hover {
+    -fx-background-color: -pr-tint; -fx-border-color: -pr-gold;
+}
+#epmsProjects .project-filter, #epmsCreate .wizard-input, #epmsCreate .wizard-textarea,
+#epmsEdit .wizard-input, #epmsEdit .wizard-textarea {
+    -fx-background-color: -pr-page; -fx-control-inner-background: -pr-page;
+    -fx-text-fill: -pr-text; -fx-prompt-text-fill: -pr-muted;
+    -fx-border-color: -pr-rule; -fx-border-width: 1;
+    -fx-border-radius: 5; -fx-background-radius: 5;
+}
+#epmsCreate .wizard-textarea .content, #epmsCreate .wizard-input .text-field,
+#epmsCreate .wizard-input > .list-cell, #epmsProjects .project-filter > .list-cell,
+#epmsEdit .wizard-textarea .content, #epmsEdit .wizard-input .text-field, #epmsEdit .wizard-input > .list-cell {
+    -fx-background-color: transparent; -fx-text-fill: -pr-text; -fx-prompt-text-fill: -pr-muted;
+}
+#epmsProjects .project-filter:focused, #epmsCreate .wizard-input:focused,
+#epmsCreate .wizard-textarea:focused, #epmsCreate .wizard-input:focus-within,
+#epmsEdit .wizard-input:focused, #epmsEdit .wizard-textarea:focused, #epmsEdit .wizard-input:focus-within {
+    -fx-border-color: -pr-gold;
+}
+#epmsProjects .button:focused, #epmsCreate .button:focused,
+#epmsEdit .button:focused {
+    -fx-effect: dropshadow(gaussian, -pr-gold, 4, 0.55, 0, 0);
+}
+#epmsProjects .projects-table {
+    -fx-background-color: -pr-sheet; -fx-border-color: -pr-rule;
+    -fx-border-width: 1 0; -fx-border-radius: 0; -fx-background-radius: 0;
+    -fx-pref-height: 306; -fx-fixed-cell-size: 42px;
+}
+#epmsProjects .projects-table .column-header-background,
+#epmsProjects .projects-table .column-header, #epmsProjects .projects-table .filler {
+    -fx-background-color: -pr-tint;
+}
+#epmsProjects .projects-table .column-header .label { -fx-text-fill: -pr-title; }
+#epmsProjects .projects-table .table-row-cell {
+    -fx-background-color: -pr-sheet; -fx-border-color: transparent;
+}
+#epmsProjects .projects-table .table-cell {
+    -fx-text-fill: -pr-text; -fx-border-color: transparent; -fx-padding: 0 9;
+}
+#epmsProjects .projects-table .table-row-cell:filled {
+    -fx-border-color: transparent transparent -pr-rule transparent; -fx-border-width: 0 0 1 0;
+}
+#epmsProjects .projects-table .table-row-cell:filled:hover { -fx-background-color: -pr-hover; }
+#epmsProjects .projects-table .table-row-cell:filled:selected { -fx-background-color: -pr-selected; }
+#epmsProjects #colProjectName.table-cell { -fx-font-family: "Georgia"; -fx-font-size: 15px; }
+#epmsCreate .wizard-progress-card,
+#epmsEdit .wizard-progress-card {
+    -fx-background-color: -pr-tint; -fx-border-color: -pr-gold;
+    -fx-border-width: 0 0 1 0; -fx-background-radius: 4; -fx-border-radius: 0;
+    -fx-padding: 14 24; -fx-effect: null;
+}
+#epmsCreate .wizard-step,
+#epmsEdit .wizard-step { -fx-background-color: -pr-sheet; -fx-text-fill: -pr-muted; }
+#epmsCreate .wizard-step-active,
+#epmsEdit .wizard-step-active { -fx-background-color: #075563; -fx-text-fill: white; -fx-effect: null; }
+#epmsCreate .wizard-step-completed,
+#epmsEdit .wizard-step-completed { -fx-background-color: #d7ebe4; -fx-text-fill: #07534b; }
+#epmsCreate .wizard-step-label, #epmsCreate .form-label, #epmsCreate .review-value,
+#epmsEdit .wizard-step-label, #epmsEdit .form-label, #epmsEdit .review-value {
+    -fx-text-fill: -pr-title;
+}
+#epmsCreate .wizard-step-line, #epmsCreate .separator .line,
+#epmsEdit .wizard-step-line, #epmsEdit .separator .line {
+    -fx-background-color: -pr-rule; -fx-border-color: transparent;
+    -fx-min-height: 1; -fx-max-height: 1;
+}
+#epmsCreate .wizard-info-box,
+#epmsEdit .wizard-info-box { -fx-background-color: -pr-tint; -fx-border-color: -pr-rule; }
+#epmsCreate .wizard-input-error, #epmsCreate .wizard-input-error:focused,
+#epmsCreate .wizard-input-error:focus-within,
+#epmsEdit .wizard-input-error, #epmsEdit .wizard-input-error:focused, #epmsEdit .wizard-input-error:focus-within { -fx-border-color: -pr-red; -fx-background-color: -pr-page; }
+#epmsCreate .field-error,
+#epmsEdit .field-error { -fx-text-fill: -pr-red; }
+
+#epmsProjects .project-stat-card { -fx-spacing: 13; -fx-padding: 6 10; -fx-min-height: 76; -fx-pref-height: 78; }
+#epmsProjects .project-stat-value, #epmsProjects .project-stat-overdue { -fx-font-size: 40px; }
+#epmsEdit .workspace-card {
+ -fx-background-color: -pr-sheet; -fx-border-color: -pr-rule;
+ -fx-border-width: 1; -fx-background-radius: 5; -fx-border-radius: 5;
+ -fx-effect: null; -fx-padding: 18 22;
+}
+#epmsEdit .workspace-title {
+ -fx-font-family: "Georgia"; -fx-font-size: 28px; -fx-font-weight: normal; -fx-text-fill: -pr-title;
+}
+#epmsEdit .workspace-reference, #epmsEdit .workspace-field-value {
+ -fx-background-color: -pr-tint; -fx-text-fill: -pr-title; -fx-background-radius: 4; -fx-padding: 5 10;
+}
+#epmsEdit .workspace-subtitle { -fx-text-fill: -pr-muted; }
+#epmsCreate .wizard-step-active, #epmsEdit .wizard-step-active {
+ -fx-border-color: -pr-gold; -fx-border-radius: 50; -fx-border-width: 1;
+}

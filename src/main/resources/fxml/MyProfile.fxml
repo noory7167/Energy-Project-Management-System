@@ -1,247 +1,85 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-
-<ScrollPane xmlns="http://javafx.com/javafx/21"
-            xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.energy.pmu.controllers.MyProfileController"
-            fitToWidth="true"
-            hbarPolicy="NEVER"
-            styleClass="dashboard-scroll">
-
-    <content>
-        <VBox spacing="20" styleClass="dashboard-content">
-
-            <padding>
-                <Insets top="24" right="24"
-                        bottom="24" left="24"/>
-            </padding>
-
-            <!-- Profile Header -->
-            <HBox alignment="CENTER_LEFT"
-                  spacing="20"
-                  styleClass="account-banner">
-
-                <StackPane prefWidth="80"
-                           prefHeight="80"
-                           minWidth="80"
-                           minHeight="80"
-                           styleClass="account-avatar">
-
-                    <Label fx:id="lblInitials"
-                           styleClass="account-initials"/>
-                </StackPane>
-
-                <VBox spacing="7">
-                    <Label text="MY ACCOUNT"
-                           styleClass="account-banner-caption"/>
-
-                    <Label fx:id="lblFullName"
-                           styleClass="account-banner-name"/>
-
-                    <Label fx:id="lblUsername"
-                           styleClass="account-banner-subtitle"/>
-
-                    <Label fx:id="lblRole"
-                           styleClass="account-role"/>
-                </VBox>
-
-            </HBox>
-
-            <!-- Personal Information -->
-            <VBox spacing="18" styleClass="account-card">
-
-                <HBox alignment="CENTER_LEFT" spacing="12">
-
-                    <Label fx:id="lblPersonalIcon"/>
-
-                    <VBox spacing="4">
-                        <Label text="Personal Information"
-                               styleClass="account-section-title"/>
-
-                        <Label text="Manage your account details"
-                               styleClass="section-subtitle"/>
-                    </VBox>
-
-                    <Region HBox.hgrow="ALWAYS"/>
-
-                    <Button fx:id="btnEdit"
-                            text="Edit Profile"
-                            onAction="#enableEditing"
-                            styleClass="secondary-button"/>
-                </HBox>
-
-                <Separator/>
-
-                <GridPane hgap="20" vgap="18">
-
-                    <columnConstraints>
-                        <ColumnConstraints percentWidth="50"/>
-                        <ColumnConstraints percentWidth="50"/>
-                    </columnConstraints>
-
-                    <VBox spacing="8"
-                          GridPane.columnIndex="0"
-                          GridPane.rowIndex="0">
-
-                        <Label text="Full Name"
-                               styleClass="account-field-label"/>
-
-                        <TextField fx:id="txtFullName"
-                                   editable="false"
-                                   styleClass="account-field"/>
-                    </VBox>
-
-                    <VBox spacing="8"
-                          GridPane.columnIndex="1"
-                          GridPane.rowIndex="0">
-
-                        <Label text="Username"
-                               styleClass="account-field-label"/>
-
-                        <TextField fx:id="txtUsername"
-                                   editable="false"
-                                   styleClass="account-field"/>
-                    </VBox>
-
-                    <VBox spacing="8"
-                          GridPane.columnIndex="0"
-                          GridPane.rowIndex="1">
-
-                        <Label text="Email Address"
-                               styleClass="account-field-label"/>
-
-                        <TextField fx:id="txtEmail"
-                                   editable="false"
-                                   promptText="Not provided"
-                                   styleClass="account-field"/>
-                    </VBox>
-
-                    <VBox spacing="8"
-                          GridPane.columnIndex="1"
-                          GridPane.rowIndex="1">
-
-                        <Label text="Assigned Role"
-                               styleClass="account-field-label"/>
-
-                        <TextField fx:id="txtRole"
-                                   editable="false"
-                                   styleClass="account-field"/>
-                    </VBox>
-
-                </GridPane>
-
-                <Label text="Your assigned role is managed by the system administrator."
-                       wrapText="true"
-                       styleClass="section-subtitle"/>
-
-                <Label fx:id="lblProfileMessage"
-                       wrapText="true"/>
-
-                <HBox fx:id="editActions"
-                      alignment="CENTER_RIGHT"
-                      spacing="12"
-                      visible="false"
-                      managed="false">
-
-                    <Button text="Cancel"
-                            onAction="#cancelEditing"
-                            styleClass="secondary-button"/>
-
-                    <Button text="Save Changes"
-                            onAction="#saveProfile"
-                            styleClass="primary-button"/>
-                </HBox>
-
-            </VBox>
-
-            <!-- Account Security -->
-            <VBox spacing="18" styleClass="account-card">
-
-                <HBox alignment="CENTER_LEFT" spacing="12">
-
-                    <Label fx:id="lblSecurityIcon"/>
-
-                    <VBox spacing="4">
-                        <Label text="Account Security"
-                               styleClass="account-section-title"/>
-
-                        <Label text="Keep your account protected"
-                               styleClass="section-subtitle"/>
-                    </VBox>
-
-                </HBox>
-
-                <Separator/>
-
-                <HBox alignment="CENTER_LEFT" spacing="12">
-
-                    <VBox spacing="5">
-                        <Label text="Password"
-                               styleClass="account-field-label"/>
-
-                        <Label text="Update your account password."
-                               styleClass="section-subtitle"/>
-                    </VBox>
-
-                    <Region HBox.hgrow="ALWAYS"/>
-
-                    <Button text="Change Password"
-                            onAction="#showPasswordForm"
-                            styleClass="secondary-button"/>
-                </HBox>
-
-                <VBox fx:id="passwordForm"
-                      spacing="12"
-                      visible="false"
-                      managed="false">
-
-                    <Separator/>
-
-                    <Label text="Current Password"
-                           styleClass="account-field-label"/>
-
-                    <PasswordField fx:id="txtCurrentPassword"
-                                   promptText="Enter current password"
-                                   styleClass="account-field"/>
-
-                    <Label text="New Password"
-                           styleClass="account-field-label"/>
-
-                    <PasswordField fx:id="txtNewPassword"
-                                   promptText="Enter new password"
-                                   styleClass="account-field"/>
-
-                    <Label text="Confirm New Password"
-                           styleClass="account-field-label"/>
-
-                    <PasswordField fx:id="txtConfirmPassword"
-                                   promptText="Confirm new password"
-                                   styleClass="account-field"/>
-
-                    <Label text="Use at least 12 characters."
-                           styleClass="section-subtitle"/>
-
-                    <Label fx:id="lblPasswordMessage"
-                           wrapText="true"/>
-
-                    <HBox alignment="CENTER_RIGHT" spacing="12">
-
-                        <Button text="Cancel"
-                                onAction="#hidePasswordForm"
-                                styleClass="secondary-button"/>
-
-                        <Button text="Update Password"
-                                onAction="#changePassword"
-                                styleClass="primary-button"/>
-                    </HBox>
-
-                </VBox>
-
-            </VBox>
-
-        </VBox>
-    </content>
+<ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+ fx:controller="com.energy.pmu.controllers.MyProfileController" fitToWidth="true"
+ hbarPolicy="NEVER" styleClass="dashboard-scroll" id="epmsProfile" stylesheets="@profile-paper.css">
+ <content>
+  <VBox spacing="16" styleClass="dashboard-content">
+   <HBox alignment="CENTER_LEFT" spacing="20" styleClass="account-banner">
+    <StackPane minWidth="80" minHeight="80" maxHeight="80" maxWidth="80" styleClass="account-avatar">
+     <Label fx:id="lblInitials" styleClass="account-initials"/>
+    </StackPane>
+    <VBox spacing="5" HBox.hgrow="ALWAYS" minWidth="0">
+     <Label text="MY ACCOUNT" styleClass="account-banner-caption"/>
+     <Label fx:id="lblFullName" styleClass="account-banner-name" wrapText="true"/>
+     <Label fx:id="lblUsername" styleClass="account-banner-subtitle" wrapText="true"/>
+    </VBox>
+    <Label fx:id="lblRole" styleClass="account-role" wrapText="true" maxWidth="225"/>
+   </HBox>
+   <VBox spacing="14" styleClass="account-card">
+    <HBox alignment="CENTER_LEFT" spacing="12">
+     <Label fx:id="lblPersonalIcon"/>
+     <VBox spacing="3" HBox.hgrow="ALWAYS">
+      <Label text="Personal information" styleClass="account-section-title"/>
+      <Label text="Manage your account details" styleClass="section-subtitle"/>
+     </VBox>
+     <Button fx:id="btnEdit" text="Edit Profile" onAction="#enableEditing" styleClass="secondary-button"/>
+    </HBox>
+    <Separator/>
+    <GridPane hgap="20" vgap="14">
+     <columnConstraints><ColumnConstraints percentWidth="50"/><ColumnConstraints percentWidth="50"/></columnConstraints>
+     <VBox spacing="6" GridPane.columnIndex="0" GridPane.rowIndex="0">
+      <Label text="Full Name" styleClass="account-field-label"/>
+      <TextField fx:id="txtFullName" editable="false"  styleClass="account-field"/>
+     </VBox>
+     <VBox spacing="6" GridPane.columnIndex="1" GridPane.rowIndex="0">
+      <Label text="Username" styleClass="account-field-label"/>
+      <TextField fx:id="txtUsername" editable="false"  styleClass="account-field"/>
+     </VBox>
+     <VBox spacing="6" GridPane.columnIndex="0" GridPane.rowIndex="1">
+      <Label text="Email Address" styleClass="account-field-label"/>
+      <TextField fx:id="txtEmail" editable="false" promptText="Not provided" styleClass="account-field"/>
+     </VBox>
+     <VBox spacing="6" GridPane.columnIndex="1" GridPane.rowIndex="1">
+      <Label text="Assigned Role" styleClass="account-field-label"/>
+      <TextField fx:id="txtRole" editable="false"  styleClass="account-field"/>
+     </VBox>
+    </GridPane>
+    <VBox spacing="2">
+     <Label text="Your assigned role is managed by the system administrator." wrapText="true" styleClass="section-subtitle"/>
+     <Label fx:id="lblProfileMessage" wrapText="true"/>
+    </VBox>
+    <HBox fx:id="editActions" alignment="CENTER_RIGHT" spacing="12" visible="false" managed="false">
+     <Button text="Cancel" onAction="#cancelEditing" styleClass="secondary-button"/>
+     <Button text="Save Changes" onAction="#saveProfile" styleClass="primary-button"/>
+    </HBox>
+   </VBox>
+   <VBox spacing="14" styleClass="account-card">
+    <HBox alignment="CENTER_LEFT" spacing="12">
+     <Label fx:id="lblSecurityIcon"/>
+     <VBox spacing="3" HBox.hgrow="ALWAYS">
+      <Label text="Account security" styleClass="account-section-title"/>
+      <Label text="Update your account password." styleClass="section-subtitle"/>
+     </VBox>
+     <Button text="Change Password" onAction="#showPasswordForm" styleClass="secondary-button"/>
+    </HBox>
+    <VBox fx:id="passwordForm" spacing="10" visible="false" managed="false">
+     <Separator/>
+     <Label text="Current Password" styleClass="account-field-label"/>
+     <PasswordField fx:id="txtCurrentPassword" promptText="Current Password" styleClass="account-field"/>
+     <Label text="New Password" styleClass="account-field-label"/>
+     <PasswordField fx:id="txtNewPassword" promptText="New Password" styleClass="account-field"/>
+     <Label text="Confirm New Password" styleClass="account-field-label"/>
+     <PasswordField fx:id="txtConfirmPassword" promptText="Confirm New Password" styleClass="account-field"/>
+     <Label text="Use at least 12 characters." styleClass="section-subtitle"/>
+     <Label fx:id="lblPasswordMessage" wrapText="true"/>
+     <HBox alignment="CENTER_RIGHT" spacing="12">
+      <Button text="Cancel" onAction="#hidePasswordForm" styleClass="secondary-button"/>
+      <Button text="Update Password" onAction="#changePassword" styleClass="primary-button"/>
+     </HBox>
+    </VBox>
+   </VBox>
+  </VBox>
+ </content>
 </ScrollPane>
-

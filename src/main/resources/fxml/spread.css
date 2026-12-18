@@ -1,0 +1,44 @@
+.portfolio .spread { -fx-padding: 22 0; -fx-border-color: -rule; -fx-border-width: 0 0 1 0; }
+.portfolio .stories, .portfolio .ledger { -fx-padding: 0 26; }
+.portfolio .ledger { -fx-border-width: 0 0 0 1; -fx-border-color: #bc9964; }
+.portfolio .spread .headline, .portfolio .spread .story-title, .portfolio .ledger .funding-percentage {
+ -fx-font-family: "Georgia"; -fx-font-size: 26px; -fx-font-weight: normal; -fx-text-fill: -ink;
+}
+.portfolio .spread .story-title { -fx-font-size: 19px; }
+.portfolio .ledger .funding-percentage { -fx-font-size: 48px; }
+.portfolio .spread .detail { -fx-text-fill: -quiet; -fx-font-size: 13px; }
+.portfolio .story { -fx-padding: 12 0; -fx-border-width: 1 0 0 0; -fx-border-color: -rule; }
+.portfolio .story:hover { -fx-background-color: -wash; }
+.portfolio .stories .text-button { -fx-padding: 4 6; -fx-text-fill: -ink; }
+.portfolio .stories .text-button:hover { -fx-underline: true; }
+.portfolio .stages { -fx-padding: 13 0 0 0; -fx-border-color: -rule; -fx-border-width: 1 0 0 0; }
+.portfolio .ledger .tick, .portfolio .stages .track { -fx-background-color: -rule; -fx-background-radius: 2; }
+.portfolio .ledger .tick:filled, .portfolio .stages .bar { -fx-background-color: #087875; -fx-background-insets: 0; -fx-padding: 0; }
+.dark-mode .portfolio .ledger .tick:filled, .dark-mode .portfolio .stages .bar { -fx-background-color: #67cfbc; }
+.portfolio .stages .progress-bar { -fx-min-height: 5; -fx-pref-height: 5; -fx-max-height: 5; }
+
+.portfolio .numbers .metric .kpi-value {
+    -fx-font-family: "Times New Roman";
+    -fx-font-size: 46px;
+    -fx-font-weight: normal;
+    -fx-text-fill: -ink;
+}
+.portfolio .numbers .metric .kpi-title {
+    -fx-font-size: 14px; -fx-text-fill: -ink; -fx-font-weight: normal;
+}
+.portfolio .numbers .metric:hover { -fx-background-color: -wash; }
+.portfolio .alerts-strip {
+    -fx-border-width: 1 0; -fx-border-color: -rule;
+}
+.portfolio .paper .alerts-strip .alert-row {
+    -fx-background-color: transparent; -fx-border-color: -rule;
+    -fx-border-width: 0 1 0 0; -fx-border-radius: 0;
+    -fx-background-radius: 0; -fx-effect: null; -fx-cursor: hand;
+}
+.portfolio .paper .alerts-strip .alert-row:hover { -fx-background-color: -wash; }
+.portfolio .alerts-strip .alert-title {
+    -fx-font-size: 16px; -fx-font-family: "Georgia";
+    -fx-font-weight: normal; -fx-text-fill: -ink;
+}
+.portfolio .alerts-strip .alert-description { -fx-text-fill: -quiet; -fx-font-size: 12px; }
+.portfolio .alerts-strip .alert-icon-blue { -fx-background-color: #ddefe9; }

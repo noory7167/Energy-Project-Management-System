@@ -4,8 +4,8 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.image.*?>
-<ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.energy.pmu.controllers.ReportsController" fitToWidth="true" hbarPolicy="NEVER" styleClass="dashboard-scroll">
-    <content><VBox spacing="8"><padding><Insets top="10" right="20" bottom="10" left="20"/></padding><StackPane minHeight="105" prefHeight="105" styleClass="report-builder-hero"><HBox spacing="16" alignment="CENTER_LEFT" style="-fx-padding: 20;"><VBox spacing="5" HBox.hgrow="ALWAYS"><Label text="Report Builder" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: white;"/><Label text="Configure a report using live project data." styleClass="analytics-caption" style="-fx-text-fill: white;"/></VBox></HBox></StackPane><VBox spacing="3" styleClass="report-surface" style="-fx-padding: 8 14;">
+<ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.energy.pmu.controllers.ReportsController" fitToWidth="true" hbarPolicy="NEVER" styleClass="dashboard-scroll" id="epmsReports" stylesheets="@reports-paper.css">
+    <content><VBox spacing="8"><padding><Insets top="10" right="20" bottom="10" left="20"/></padding><StackPane minHeight="105" prefHeight="105" styleClass="report-builder-hero"><HBox spacing="16" alignment="CENTER_LEFT" style="-fx-padding: 20;"><VBox spacing="5" HBox.hgrow="ALWAYS"><Label text="Report Builder" styleClass="paper-heading"/><Label text="Configure a report using live project data." styleClass="analytics-caption" style="-fx-text-fill: white;"/></VBox></HBox></StackPane><VBox spacing="3" styleClass="report-surface" style="-fx-padding: 8 14;">
                 <HBox alignment="CENTER_LEFT">
                     <Label text="Report Filters" styleClass="analytics-section-title"/>
                     <Region HBox.hgrow="ALWAYS"/>
@@ -72,7 +72,7 @@
                 <VBox spacing="4" styleClass="report-surface, report-chart-card" prefWidth="0" HBox.hgrow="ALWAYS" minWidth="0">
                     <Label text="Sector Distribution" styleClass="analytics-section-title"/>
                     <Label text="Projects by energy sector" styleClass="analytics-caption"/>
-                    <PieChart fx:id="chartSectors" prefHeight="190" animated="false" labelsVisible="true" legendVisible="true" minHeight="190" maxHeight="190" minWidth="0"/>
+                    <PieChart fx:id="chartSectors" prefHeight="190" animated="false" labelsVisible="false" legendVisible="true" minHeight="190" maxHeight="190" minWidth="0"/>
                 </VBox>
             </HBox>
             <HBox spacing="10">

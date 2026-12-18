@@ -3630,3 +3630,712 @@
 .dark-mode .sidebar {
     -fx-background-color: #0B121B;
 }
+
+
+/* EPMS Organizations | append once to theme.css */
+.org-directory, .org-dialog {
+    -org-paper: #fffaf3;
+    -org-card: #fffefa;
+    -org-line: #ded4c4;
+    -org-soft: #f4ecdf;
+    -org-ink: #142d49;
+    -org-muted: #526464;
+    -org-teal: #075563;
+    -org-gold: #b48b4a;
+    -fx-background-color: -org-paper;
+}
+.dark-mode .org-directory, .dark-mode .org-dialog {
+    -org-paper: #122526;
+    -org-card: #1b3335;
+    -org-line: #425c5d;
+    -org-soft: #284447;
+    -org-ink: #edf4ef;
+    -org-muted: #bed2ce;
+    -org-teal: #a4e1d8;
+    -org-gold: #ddb773;
+    -fx-background-color: -org-paper;
+}
+.org-directory #directoryScroll, .org-directory #directoryScroll > .viewport,
+.org-directory #cards, .org-dialog .scroll-pane, .org-dialog .scroll-pane > .viewport,
+.org-dialog .button-bar { -fx-background-color: -org-paper; -fx-background-insets: 0; }
+.org-directory #directoryScroll { -fx-padding: 0; }
+.org-directory .organizations-hero {
+    -fx-padding: 8 24; -fx-spacing: 5;
+    -fx-border-color: -org-gold; -fx-border-width: 0 0 2 0;
+}
+.org-directory .org-hero-eyebrow { -fx-text-fill: #ffe2a4; -fx-font-weight: bold; }
+.org-directory .org-hero-title {
+    -fx-font-family: "Georgia"; -fx-font-weight: normal; -fx-font-size: 27px;
+    -fx-text-fill: white; -fx-effect: dropshadow(gaussian, #10263b, 6, 0.6, 0, 1);
+}
+.org-directory .org-hero-subtitle { -fx-text-fill: white; -fx-effect: dropshadow(gaussian, #10263b, 4, 0.8, 0, 1); }
+.org-directory .org-role-filter, .org-directory .secondary-button,
+.org-dialog .button-bar .button {
+    -fx-background-color: -org-card; -fx-text-fill: -org-ink;
+    -fx-border-color: -org-line; -fx-border-radius: 6; -fx-background-radius: 6;
+}
+.org-directory .org-role-filter { -fx-padding: 11 8; -fx-border-width: 1 1 2 1; }
+.org-directory .org-role-filter:hover, .org-directory .secondary-button:hover,
+.org-dialog .button-bar .button:hover {
+    -fx-background-color: -org-soft; -fx-border-color: -org-gold;
+}
+.org-directory .org-role-filter:selected, .org-directory .org-role-filter:selected:hover,
+.dark-mode .org-directory .org-role-filter:selected {
+    -fx-background-color: #142d49; -fx-text-fill: #fffaf3;
+    -fx-border-color: #142d49 #142d49 #dab56e #142d49;
+}
+.org-directory .org-role-filter:selected .ikonli-font-icon { -fx-icon-color: #ffdb92; }
+.org-directory .org-partner-card {
+    -fx-background-color: -org-card; -fx-border-color: -org-line;
+    -fx-background-radius: 7; -fx-border-radius: 7; -fx-effect: null;
+    -fx-padding: 13; -fx-spacing: 7;
+}
+.org-directory .org-partner-card:hover {
+    -fx-border-color: -org-gold;
+    -fx-effect: dropshadow(gaussian, rgba(20,45,73,0.10), 7, 0, 0, 2);
+}
+.org-directory .org-avatar { -fx-background-color: -org-soft; -fx-background-radius: 7; }
+.org-directory .org-name {
+    -fx-font-family: "Georgia"; -fx-font-size: 16px;
+    -fx-font-weight: normal; -fx-text-fill: -org-ink;
+}
+.org-directory .org-divider { -fx-background-color: -org-line; }
+.org-directory .small-text, .org-directory #resultCount, .org-dialog .small-text { -fx-text-fill: -org-muted; }
+.org-directory .org-partner-card .status-success { -fx-background-color: #dbefe8; -fx-text-fill: #12574a; }
+.org-directory .org-partner-card .status-info { -fx-background-color: #e2eaf3; -fx-text-fill: #203e60; }
+.org-directory .org-partner-card .status-warning { -fx-background-color: #f8eace; -fx-text-fill: #704e17; }
+.org-directory .text-button, .org-dialog .text-button { -fx-text-fill: -org-teal; }
+.org-directory .text-button:hover, .org-dialog .text-button:hover { -fx-underline: true; }
+.org-directory .primary-button, .org-dialog .button-bar .primary-button {
+    -fx-background-color: #075563; -fx-border-color: #075563;
+    -fx-text-fill: white; -fx-background-radius: 6; -fx-border-radius: 6;
+}
+.org-directory .organizations-hero .primary-button { -fx-border-color: #dec18a; }
+.org-directory .primary-button:hover, .org-dialog .button-bar .primary-button:hover {
+    -fx-background-color: #142d49; -fx-border-color: -org-gold;
+}
+.org-directory #search, .org-directory #category, .org-dialog .text-field,
+.org-dialog .text-area, .org-dialog .combo-box {
+    -fx-control-inner-background: -org-card; -fx-background-color: -org-card;
+    -fx-text-fill: -org-ink; -fx-prompt-text-fill: -org-muted;
+    -fx-border-color: -org-line; -fx-background-radius: 5; -fx-border-radius: 5;
+    -fx-selection-bar: #142d49; -fx-selection-bar-text: white;
+    -fx-accent: #142d49; -fx-highlight-fill: #142d49; -fx-highlight-text-fill: white;
+}
+.org-directory #category > .list-cell, .org-dialog .combo-box > .list-cell {
+    -fx-background-color: transparent; -fx-text-fill: -org-ink;
+}
+.org-dialog .combo-box .text-field, .org-dialog .text-area .content {
+    -fx-border-width: 0; -fx-background-color: transparent;
+}
+.org-directory #search:focused, .org-directory #category:focused,
+.org-dialog .text-field:focused, .org-dialog .text-area:focused, .org-dialog .combo-box:focused {
+    -fx-border-color: -org-gold;
+}
+.org-dialog .section-title {
+    -fx-font-family: "Georgia"; -fx-font-size: 19px; -fx-font-weight: normal; -fx-text-fill: -org-teal;
+}
+.org-dialog .form-label, .org-dialog .check-box { -fx-text-fill: -org-ink; }
+.org-dialog .org-role-box { -fx-background-color: -org-soft; -fx-background-radius: 5; }
+.org-dialog .check-box:selected .box { -fx-background-color: #142d49; -fx-border-color: #142d49; }
+.org-dialog .check-box:selected .mark { -fx-background-color: white; }
+.org-dialog .organization-profile-cover { -fx-border-color: -org-gold; -fx-border-width: 0 0 2 0; }
+.org-directory .button:focused, .org-directory .org-role-filter:focused, .org-dialog .button:focused {
+    -fx-effect: dropshadow(gaussian, -org-gold, 4, 0.55, 0, 0);
+}
+/* Organizations Banner */
+
+.org-directory .organizations-hero {
+    -fx-min-height: 185px;
+    -fx-pref-height: 185px;
+    -fx-background-size: cover;
+    -fx-background-position: center 55%;
+    -fx-background-repeat: no-repeat;
+    -fx-padding: 18 28;
+    -fx-spacing: 8;
+}
+
+/* Add Organization Button */
+
+.org-directory .organizations-hero .primary-button {
+    -fx-background-color: #E8C98D;
+    -fx-text-fill: #142D49;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-background-radius: 7;
+    -fx-border-radius: 7;
+    -fx-border-color: #F3DBAD;
+    -fx-padding: 10 20;
+    -fx-cursor: hand;
+}
+
+.org-directory .organizations-hero .primary-button:hover {
+    -fx-background-color: #F5DDAE;
+    -fx-text-fill: #142D49;
+}
+
+.org-directory .organizations-hero .primary-button:pressed {
+    -fx-background-color: #D5AF6B;
+}
+.org-directory .organizations-hero {
+    -fx-background-size: 100% auto;
+    -fx-background-position: 50% 42%;
+    -fx-background-repeat: no-repeat;
+    -fx-min-height: 210px;
+    -fx-pref-height: 210px;
+    -fx-max-height: 210px;
+}
+
+/* EPMS | Funding only. Append to theme.css */
+.funding-page, .dialog-pane.funding-dialog {
+    -ledger-bg: #fff9f1;
+    -ledger-paper: #fffefa;
+    -ledger-ink: #142d49;
+    -ledger-teal: #075563;
+    -ledger-muted: #506365;
+    -ledger-line: #ded6c6;
+    -ledger-head: #f3ecde;
+    -ledger-hover: #edf5f1;
+    -ledger-select: #d9ebe6;
+    -fx-background-color: -ledger-bg;
+}
+.dark-mode .funding-page, .dark-mode .funding-dialog, .funding-dialog.dark-mode {
+    -ledger-bg: #101820;
+    -ledger-paper: #1c2935;
+    -ledger-ink: #f4f6f7;
+    -ledger-teal: #8cdbd1;
+    -ledger-muted: #c0cdd2;
+    -ledger-line: #415261;
+    -ledger-head: #263948;
+    -ledger-hover: #24414a;
+    -ledger-select: #265454;
+}
+/* Inherit the photograph, crop, padding and dimensions. */
+.funding-page .funding-hero .funding-hero-title {
+    -fx-font-family: "Georgia";
+    -fx-font-weight: normal;
+    -fx-text-fill: white;
+}
+.funding-page .funding-hero .funding-eyebrow { -fx-text-fill: #ffe1a3; }
+.funding-page .funding-hero #btnAddFunding {
+    -fx-background-color: #e8c98d;
+    -fx-text-fill: #142d49;
+    -fx-background-radius: 7;
+    -fx-font-weight: bold;
+}
+.funding-page .funding-hero #btnAddFunding:hover { -fx-background-color: #f5ddae; }
+.funding-page .funding-hero #btnAddFunding:pressed { -fx-background-color: #d5af6b; }
+.funding-page .funding-hero #btnAddFunding:focused {
+    -fx-effect: dropshadow(gaussian, white, 6, 0.45, 0, 0);
+}
+.funding-page .funding-summary-panel, .funding-page .funding-register {
+    -fx-background-color: -ledger-paper;
+    -fx-border-color: -ledger-line;
+    -fx-border-radius: 7;
+    -fx-background-radius: 7;
+    -fx-effect: null;
+}
+.funding-page .section-title, .funding-dialog .section-title {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 19px;
+    -fx-font-weight: normal;
+    -fx-text-fill: -ledger-teal;
+}
+.funding-page .section-subtitle, .funding-page .funding-metric-label,
+.funding-dialog .small-text, .funding-dialog .section-subtitle {
+    -fx-text-fill: -ledger-muted;
+}
+.funding-page .separator .line, .funding-dialog .separator .line {
+    -fx-border-color: -ledger-line;
+    -fx-border-width: 1 0 0 0;
+}
+.funding-page .funding-amount, .funding-page .funding-positive-amount {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 18px;
+    -fx-font-weight: normal;
+    -fx-text-fill: -ledger-ink;
+}
+.funding-page .funding-positive-amount { -fx-text-fill: -ledger-teal; -fx-font-weight: bold; }
+.funding-page .funding-progress-panel {
+    -fx-background-color: linear-gradient(to bottom right, #142d49, #074e51);
+    -fx-background-radius: 7;
+    -fx-border-color: transparent transparent #c49a56 transparent;
+    -fx-border-width: 0 0 2 0;
+    -fx-border-radius: 7;
+}
+.funding-page .funding-progress-panel .funding-percentage {
+    -fx-font-family: "Georgia";
+    -fx-font-weight: normal;
+    -fx-text-fill: white;
+}
+.funding-page .funding-progress-panel .funding-remaining { -fx-text-fill: #f5d699; }
+.funding-page #overallProgress .track { -fx-background-color: #426165; }
+.funding-page #overallProgress .bar { -fx-background-color: #edcd90; -fx-background-insets: 0; }
+.funding-page .text-field, .funding-page .combo-box, .funding-page .secondary-button,
+.funding-dialog .date-picker, .funding-dialog .date-picker .arrow-button {
+    -fx-background-color: -ledger-paper;
+    -fx-border-color: -ledger-line;
+    -fx-text-fill: -ledger-ink;
+    -fx-background-radius: 5;
+    -fx-border-radius: 5;
+}
+.funding-page .text-field:focused, .funding-page .combo-box:focused,
+.funding-page .secondary-button:focused, .funding-page .secondary-button:hover {
+    -fx-border-color: #b58a48;
+    -fx-background-color: -ledger-head;
+}
+.funding-page .combo-box > .list-cell, .funding-dialog .form-label { -fx-text-fill: -ledger-ink; }
+.funding-page #btnDetails, .funding-dialog .button.primary-button {
+    -fx-background-color: -ledger-teal;
+    -fx-text-fill: -ledger-paper;
+    -fx-border-color: transparent;
+}
+.funding-page #btnDetails:hover, .funding-dialog .button.primary-button:hover {
+    -fx-background-color: #142d49;
+    -fx-text-fill: white;
+}
+.funding-page #btnDetails:disabled { -fx-opacity: 0.55; }
+.funding-page #fundingTable {
+    -fx-background-color: -ledger-paper;
+    -fx-control-inner-background: -ledger-paper;
+    -fx-table-cell-border-color: transparent;
+    -fx-border-color: -ledger-line transparent;
+    -fx-border-width: 1 0;
+}
+.funding-page #fundingTable .column-header-background,
+.funding-page #fundingTable .column-header, .funding-page #fundingTable .filler {
+    -fx-background-color: -ledger-head;
+    -fx-border-color: transparent;
+}
+.funding-page #fundingTable .column-header .label { -fx-text-fill: -ledger-teal; }
+.funding-page #fundingTable .table-row-cell {
+    -fx-background-color: -ledger-paper;
+    -fx-border-color: transparent;
+    -fx-border-width: 0 0 1 0;
+}
+.funding-page #fundingTable .table-row-cell:filled { -fx-border-color: -ledger-line; }
+.funding-page #fundingTable .table-row-cell:filled:hover { -fx-background-color: -ledger-hover; }
+.funding-page #fundingTable .table-row-cell:filled:selected { -fx-background-color: -ledger-select; }
+.funding-page #fundingTable .table-row-cell .table-cell {
+    -fx-text-fill: -ledger-ink;
+    -fx-border-color: transparent;
+}
+.funding-page #fundingTable .small-text { -fx-text-fill: -ledger-muted; }
+.funding-page #fundingTable .text-button { -fx-text-fill: -ledger-teal; }
+.funding-page #fundingTable .funding-table-progress .track { -fx-background-color: -ledger-line; }
+.funding-page #fundingTable .funding-table-progress .bar { -fx-background-color: -ledger-teal; }
+/* End EPMS Funding */
+
+/* EPMS Tenders | append once to theme.css */
+.tenders-page, .tender-details-page {
+    -proc-bg: #fff9f1;
+    -proc-paper: #fffefa;
+    -proc-ink: #142d49;
+    -proc-teal: #075563;
+    -proc-muted: #506365;
+    -proc-line: #ded6c6;
+    -proc-head: #f3ecde;
+    -proc-hover: #edf5f1;
+    -proc-select: #d9ebe6;
+    -fx-background-color: -proc-bg;
+}
+.dark-mode .tenders-page, .dark-mode .tender-details-page {
+    -proc-bg: #101820;
+    -proc-paper: #1c2935;
+    -proc-ink: #f4f6f7;
+    -proc-teal: #8cdbd1;
+    -proc-muted: #c0cdd2;
+    -proc-line: #415261;
+    -proc-head: #263948;
+    -proc-hover: #24414a;
+    -proc-select: #265454;
+}
+.tenders-page .tenders-hero > * {
+    -fx-background-color: linear-gradient(to right, rgba(9,34,51,0.92) 0%, rgba(9,34,51,0.75) 28%, transparent 56%);
+    -fx-background-insets: -20 -24;
+}
+.tenders-page .tenders-hero-title, .tender-details-page .tender-details-title {
+    -fx-font-family: "Georgia";
+    -fx-font-weight: normal;
+    -fx-text-fill: white;
+}
+.tenders-page .tenders-eyebrow, .tender-details-page .tender-details-reference {
+    -fx-text-fill: #ffe0a3;
+}
+.tenders-page .tenders-hero-subtitle, .tender-details-page .tender-details-subtitle {
+    -fx-text-fill: #fffaf3;
+}
+.tenders-page .tender-workflow, .tenders-page .tender-register {
+    -fx-background-color: -proc-paper;
+    -fx-border-color: -proc-line;
+    -fx-border-radius: 7;
+    -fx-background-radius: 7;
+    -fx-effect: null;
+}
+.tenders-page .section-title,
+.tender-details-page .section-title {
+    -fx-font-family: "Georgia";
+    -fx-font-weight: normal;
+    -fx-font-size: 19px;
+    -fx-text-fill: -proc-teal;
+}
+.tenders-page .small-text,
+.tenders-page .workflow-hint,
+.tenders-page .tender-info-label,
+.tender-details-page .small-text,
+.tender-details-page .workflow-hint,
+.tender-details-page .tender-info-label {
+    -fx-text-fill: -proc-muted;
+}
+.tenders-page .workflow-connector {
+    -fx-background-color: -proc-line;
+    -fx-pref-height: 2;
+}
+.tenders-page .workflow-circle {
+    -fx-background-color: -proc-head;
+    -fx-border-color: -proc-line;
+    -fx-border-width: 1;
+}
+.tenders-page .workflow-count {
+    -fx-font-family: "Georgia";
+    -fx-font-weight: normal;
+    -fx-font-size: 21px;
+    -fx-text-fill: -proc-ink;
+}
+.tenders-page .workflow-label {
+    -fx-text-fill: -proc-muted;
+}
+.tenders-page .workflow-step:hover .workflow-circle {
+    -fx-border-color: #b58a48;
+    -fx-background-color: -proc-hover;
+}
+.tenders-page .workflow-step-active .workflow-circle {
+    -fx-background-color: #142d49;
+    -fx-border-color: #dfbb79;
+    -fx-border-width: 2;
+}
+.tenders-page .workflow-step-active .workflow-count {
+    -fx-text-fill: #ffe2a9;
+}
+.tenders-page .workflow-step-active .workflow-label {
+    -fx-text-fill: -proc-teal;
+    -fx-underline: true;
+}
+.tenders-page #lblTotalTenders {
+    -fx-text-fill: -proc-ink;
+    -fx-background-color: -proc-head;
+    -fx-background-radius: 16;
+    -fx-padding: 3 10;
+}
+.tenders-page .text-field,
+.tenders-page .combo-box,
+.tenders-page .secondary-button,
+.tender-details-page .text-field,
+.tender-details-page .combo-box,
+.tender-details-page .secondary-button {
+    -fx-background-color: -proc-paper;
+    -fx-border-color: -proc-line;
+    -fx-border-radius: 7;
+    -fx-background-radius: 7;
+    -fx-effect: null;
+    -fx-text-fill: -proc-ink;
+    -fx-prompt-text-fill: -proc-muted;
+}
+.tenders-page .combo-box > .list-cell,
+.tenders-page .tender-info-value,
+.tender-details-page .combo-box > .list-cell,
+.tender-details-page .tender-info-value {
+    -fx-text-fill: -proc-ink;
+}
+.tenders-page .secondary-button:hover,
+.tenders-page .text-field:focused,
+.tenders-page .combo-box:focused,
+.tenders-page .secondary-button:focused,
+.tender-details-page .secondary-button:hover,
+.tender-details-page .text-field:focused,
+.tender-details-page .combo-box:focused,
+.tender-details-page .secondary-button:focused {
+    -fx-border-color: #b58a48;
+    -fx-background-color: -proc-head;
+}
+.tenders-page .primary-button,
+.tender-details-page .primary-button {
+    -fx-background-color: #075563;
+    -fx-text-fill: white;
+    -fx-background-radius: 6;
+}
+.tenders-page .primary-button:hover,
+.tender-details-page .primary-button:hover {
+    -fx-background-color: #142d49;
+}
+.tenders-page .primary-button:focused,
+.tender-details-page .primary-button:focused {
+    -fx-border-color: #e8c98d;
+    -fx-border-radius: 6;
+}
+.tenders-page #btnAddTender {
+    -fx-background-color: #e8c98d;
+    -fx-text-fill: #142d49;
+}
+.tenders-page #btnAddTender:hover {
+    -fx-background-color: #f5ddae;
+}
+.tenders-page #btnAddTender:pressed {
+    -fx-background-color: #d5af6b;
+}
+.tenders-page #btnAddTender:focused {
+    -fx-border-color: #142d49;
+}
+.tenders-page .tender-table,
+.tender-details-page .tender-table {
+    -fx-background-color: -proc-paper;
+    -fx-control-inner-background: -proc-paper;
+    -fx-table-cell-border-color: transparent;
+}
+.tenders-page .tender-table .column-header-background,
+.tenders-page .tender-table .column-header,
+.tenders-page .tender-table .filler,
+.tender-details-page .tender-table .column-header-background,
+.tender-details-page .tender-table .column-header,
+.tender-details-page .tender-table .filler {
+    -fx-background-color: -proc-head;
+    -fx-border-color: transparent;
+}
+.tenders-page .tender-table .column-header .label,
+.tender-details-page .tender-table .column-header .label {
+    -fx-text-fill: -proc-teal;
+}
+.tenders-page .tender-table .table-cell,
+.tender-details-page .tender-table .table-cell {
+    -fx-border-color: transparent;
+    -fx-text-fill: -proc-ink;
+}
+.tenders-page .tender-table .table-row-cell,
+.tender-details-page .tender-table .table-row-cell {
+    -fx-background-color: -proc-paper;
+    -fx-border-color: transparent;
+    -fx-border-width: 0 0 1 0;
+}
+.tenders-page .tender-table .table-row-cell:filled,
+.tender-details-page .tender-table .table-row-cell:filled {
+    -fx-border-color: -proc-line;
+}
+.tenders-page .tender-table .table-row-cell:filled:hover,
+.tender-details-page .tender-table .table-row-cell:filled:hover {
+    -fx-background-color: -proc-hover;
+}
+.tenders-page .tender-table .table-row-cell:filled:selected,
+.tender-details-page .tender-table .table-row-cell:filled:selected {
+    -fx-background-color: -proc-select;
+}
+.tender-details-page .tender-details-header {
+    -fx-background-color: linear-gradient(to right, #142d49, #074e51);
+    -fx-border-color: transparent transparent #c39d59 transparent;
+}
+.tender-details-page .tender-details-content,
+.tender-details-page .tender-details-scroll,
+.tender-details-page .tender-details-scroll > .viewport,
+.tender-details-page .tender-details-footer,
+.tender-details-page .tab-content-area {
+    -fx-background-color: -proc-paper;
+}
+.tender-details-page .tender-details-tabs,
+.tender-details-page .tab-header-background,
+.tender-details-page .tab {
+    -fx-background-color: -proc-head;
+}
+.tender-details-page .tab .tab-label {
+    -fx-text-fill: -proc-muted;
+}
+.tender-details-page .tab:selected {
+    -fx-background-color: -proc-paper;
+    -fx-border-color: transparent transparent #b58a48 transparent;
+    -fx-border-width: 0 0 3 0;
+}
+.tender-details-page .tab:selected .tab-label {
+    -fx-text-fill: -proc-teal;
+}
+.tender-details-page .separator .line {
+    -fx-border-color: -proc-line;
+}
+.tender-details-page .offer-evaluation-panel,
+.tender-details-page .text-area .content {
+    -fx-background-color: -proc-bg;
+}
+.tender-details-page .text-area {
+    -fx-text-fill: -proc-ink;
+    -fx-background-color: -proc-line;
+}
+/* End EPMS Tenders */
+
+/* EPMS Activities | append once */
+.activities-page {
+    -act-bg: #fff9f1;
+    -act-paper: #fffefa;
+    -act-ink: #142d49;
+    -act-teal: #075563;
+    -act-soft: #536666;
+    -act-rule: #ded6c6;
+    -act-wash: #f4eddf;
+    -fx-background-color: -act-bg;
+}
+.dark-mode .activities-page {
+    -act-bg: #101820;
+    -act-paper: #1c2935;
+    -act-ink: #fff9f1;
+    -act-teal: #8fddd3;
+    -act-soft: #c0cdd2;
+    -act-rule: #415261;
+    -act-wash: #273b48;
+}
+.activities-page .activities-hero-title {
+    -fx-font-family: "Georgia";
+    -fx-font-weight: normal;
+    -fx-text-fill: white;
+}
+.activities-page .activities-eyebrow {
+    -fx-text-fill: #ffe1a3;
+}
+.activities-page .activities-hero .label {
+    -fx-effect: dropshadow(gaussian, rgba(4,24,35,0.96), 7, 0.58, 0, 1);
+}
+.activities-page .activities-hero-subtitle {
+    -fx-text-fill: white;
+}
+.activities-page .activities-toolbar,
+.activities-page .activity-timeline-panel,
+.activities-page .activity-details-panel {
+    -fx-background-color: -act-paper;
+    -fx-border-color: -act-rule;
+    -fx-background-radius: 7;
+    -fx-border-radius: 7;
+    -fx-effect: null;
+}
+.activities-page .activities-workspace,
+.activities-page .activities-scroll,
+.activities-page .activities-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+.activities-page .section-title,
+.activities-page .activity-empty-title {
+    -fx-font-family: "Georgia";
+    -fx-font-weight: normal;
+    -fx-font-size: 19px;
+    -fx-text-fill: -act-teal;
+}
+.activities-page .activity-section-title {
+    -fx-font-family: "Georgia";
+    -fx-font-weight: normal;
+    -fx-font-size: 16px;
+    -fx-text-fill: -act-teal;
+}
+.activities-page .activity-detail-title {
+    -fx-font-family: "Georgia";
+    -fx-font-weight: normal;
+    -fx-font-size: 23px;
+    -fx-text-fill: -act-ink;
+}
+.activities-page .small-text,
+.activities-page .activity-info-label,
+.activities-page .activity-timeline-project,
+.activities-page .activity-timeline-meta {
+    -fx-text-fill: -act-soft;
+}
+.activities-page .activity-timeline-name,
+.activities-page .activity-info-value {
+    -fx-text-fill: -act-ink;
+}
+.activities-page .activity-project-name,
+.activities-page .activity-timeline-date {
+    -fx-text-fill: -act-teal;
+    -fx-font-weight: bold;
+}
+.activities-page .separator .line {
+    -fx-border-color: -act-rule;
+    -fx-border-width: 1 0 0 0;
+}
+.activities-page .activity-timeline-line {
+    -fx-background-color: -act-rule;
+}
+.activities-page .activity-timeline-item:hover {
+    -fx-background-color: -act-wash;
+}
+.activities-page .activity-timeline-item-selected,
+.activities-page .activity-timeline-item-selected:hover {
+    -fx-background-color: #142d49;
+    -fx-border-color: transparent transparent transparent #e8c98d;
+    -fx-border-width: 0 0 0 3;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+}
+.activities-page .activity-timeline-item-selected .activity-timeline-name {
+    -fx-text-fill: #fffefa;
+}
+.activities-page .activity-timeline-item-selected .activity-timeline-project {
+    -fx-text-fill: #f5d699;
+}
+.activities-page .activity-timeline-item-selected .activity-timeline-meta {
+    -fx-text-fill: #d8e4ee;
+}
+.activities-page .activities-toolbar .text-field,
+.activities-page .activities-toolbar .combo-box,
+.activities-page .secondary-button {
+    -fx-background-color: -act-paper;
+    -fx-border-color: -act-rule;
+    -fx-text-fill: -act-ink;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+}
+.activities-page .activities-toolbar .text-field {
+    -fx-prompt-text-fill: -act-soft;
+}
+.activities-page .activities-toolbar .combo-box > .list-cell {
+    -fx-text-fill: -act-ink;
+}
+.activities-page .activities-toolbar .text-field:focused,
+.activities-page .activities-toolbar .combo-box:focused,
+.activities-page .secondary-button:hover,
+.activities-page .secondary-button:focused {
+    -fx-border-color: #b58a48;
+    -fx-background-color: -act-wash;
+}
+.activities-page .primary-button {
+    -fx-background-color: #075563;
+    -fx-text-fill: white;
+    -fx-background-radius: 6;
+}
+.activities-page .primary-button:hover {
+    -fx-background-color: #142d49;
+}
+.activities-page #btnAddActivity {
+    -fx-background-color: #e8c98d;
+    -fx-text-fill: #142d49;
+}
+.activities-page #btnAddActivity:hover {
+    -fx-background-color: #f5ddae;
+}
+.activities-page #btnAddActivity:pressed {
+    -fx-background-color: #d5af6b;
+}
+.activities-page .primary-button:focused {
+    -fx-effect: dropshadow(gaussian, #b58a48, 5, 0.45, 0, 0);
+}
+.activities-page .assessment-outcome,
+.activities-page .activity-progress-section {
+    -fx-background-color: -act-wash;
+}
+.activities-page .assessment-outcome {
+    -fx-text-fill: -act-ink;
+}
+.activities-page .activity-achievement {
+    -fx-font-family: "Georgia";
+    -fx-font-weight: normal;
+    -fx-text-fill: -act-teal;
+}
+.activities-page .activity-achievement-bar > .track {
+    -fx-background-color: -act-rule;
+}
+.activities-page .activity-achievement-bar > .bar {
+    -fx-background-color: -act-teal;
+}
+/* End EPMS Activities */

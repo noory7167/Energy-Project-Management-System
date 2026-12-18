@@ -1,0 +1,117 @@
+.main-layout, .portfolio {
+    -paper: #fffaf3;
+    -ink: #074e51;
+    -quiet: #506364;
+    -rule: #dfd4c4;
+    -wash: #f2eadb;
+}
+.dark-mode .main-layout, .main-layout.dark-mode, .dark-mode .portfolio {
+    -paper: #122526;
+    -ink: #e3f4ed;
+    -quiet: #bad1ca;
+    -rule: #385555;
+    -wash: #26413f;
+}
+.main-layout .ribbon, .main-layout .top-bar, .portfolio {
+    -fx-background-color: -paper;
+    -fx-effect: null;
+}
+.main-layout .ribbon {
+    -fx-padding: 0 12;
+    -fx-border-color: -rule;
+    -fx-border-width: 1 0;
+}
+.main-layout .ribbon .nav-button {
+    -fx-padding: 0 6;
+    -fx-font-size: 13px;
+    -fx-alignment: center;
+    -fx-text-fill: -ink;
+    -fx-background-color: transparent;
+    -fx-background-radius: 0;
+    -fx-border-width: 0 0 2 0;
+    -fx-border-color: transparent;
+}
+.main-layout .ribbon .nav-button:hover, .main-layout .ribbon .nav-button:focused {
+    -fx-background-color: -wash;
+}
+.main-layout .ribbon .nav-button.active {
+    -fx-border-color: #ba8c43;
+    -fx-font-weight: bold;
+}
+.main-layout .mast {
+    -fx-border-width: 0 1 0 0;
+    -fx-border-color: -rule;
+    -fx-padding: 0 18 0 0;
+}
+.mast .brand-icon { -fx-background-color: #075563; }
+.mast .wordmark { -fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: -ink; }
+.main-layout .top-bar .page-title, .main-layout .top-bar .profile-name { -fx-text-fill: -ink; }
+.main-layout .top-bar .page-subtitle, .main-layout .top-bar .profile-role { -fx-text-fill: -quiet; }
+.portfolio .landscape {
+    -fx-background-image: url("hills.png");
+    -fx-background-size: cover;
+    -fx-background-position: center center;
+    -fx-background-repeat: no-repeat;
+}
+.portfolio .veil {
+    -fx-padding: 12 36;
+    -fx-background-color: linear-gradient(to right, #fffaf3 0%, rgba(255,250,243,0.91) 23%, transparent 63%);
+}
+.dark-mode .portfolio .veil {
+    -fx-background-color: linear-gradient(to right, #122526 0%, rgba(18,37,38,0.96) 29%, rgba(18,37,38,0.32) 85%);
+}
+.portfolio .veil .label { -fx-text-fill: -ink; -fx-effect: null; }
+.portfolio .veil .energy-hero-title, .portfolio .metric .kpi-value, .portfolio .paper .section-title {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 44px;
+    -fx-font-weight: normal;
+    -fx-text-fill: -ink;
+}
+.portfolio .veil .energy-hero-button {
+    -fx-background-color: #075563;
+    -fx-text-fill: white;
+    -fx-background-radius: 4;
+    -fx-padding: 8 16;
+}
+.portfolio .veil .energy-hero-button:hover { -fx-background-color: #107372; }
+.portfolio .metric, .portfolio .paper {
+    -fx-border-color: -rule;
+    -fx-border-width: 0 0 1 0;
+    -fx-background-color: -paper;
+}
+.portfolio .metric { -fx-border-width: 0 1 1 0; }
+.portfolio .metric:hover { -fx-background-color: -wash; }
+.portfolio .metric .kpi-value { -fx-font-size: 34px; }
+.portfolio .metric .kpi-title, .portfolio .paper .section-subtitle, .portfolio .paper .funding-caption { -fx-text-fill: -quiet; }
+.portfolio .paper .section-title { -fx-font-size: 23px; }
+.portfolio .paper .text-button, .portfolio .paper .funding-percentage { -fx-text-fill: -ink; }
+.portfolio .chart-bar { -fx-bar-fill: #087673; -fx-background-color: #087673; }
+
+.main-layout .notification-banner {
+    -fx-background-color: linear-gradient(to right, #093f44, #17615f);
+    -fx-border-color: #bb965e; -fx-border-width: 0 0 2 0;
+    -fx-background-radius: 4;
+}
+.main-layout .notification-banner .account-banner-name {
+    -fx-font-family: "Georgia"; -fx-font-weight: normal; -fx-text-fill: #fffaf3;
+}
+.main-layout .notification-stat-card, .main-layout .notification-item {
+    -fx-background-color: -paper; -fx-border-color: -rule;
+    -fx-border-radius: 4; -fx-background-radius: 4; -fx-effect: null;
+}
+.main-layout .notification-item.notification-unread {
+    -fx-background-color: -wash; -fx-border-color: -rule -rule -rule #b38c4e;
+    -fx-border-width: 1 1 1 3;
+}
+.main-layout .notification-item:hover { -fx-border-color: #348982; }
+.main-layout .notification-item-title, .main-layout .notification-stat-value,
+.main-layout .notification-stat-card .account-field-label { -fx-text-fill: -ink; }
+.main-layout .notification-item-description { -fx-text-fill: -quiet; }
+.portfolio .landscape {
+    -fx-background-size: 100% auto;
+    -fx-background-position: 50% 70%;
+    -fx-background-repeat: no-repeat;
+    -fx-min-height: 260px;
+    -fx-pref-height: 260px;
+    -fx-max-height: 260px;
+}

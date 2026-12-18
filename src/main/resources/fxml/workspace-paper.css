@@ -1,0 +1,184 @@
+/* ProjectWorkspace.fxml only */
+#epmsWorkspace {
+    -ws-bg: #fffaf3;
+    -ws-panel: #fffdfa;
+    -ws-ink: #074e51;
+    -ws-copy: #263f40;
+    -ws-muted: #526665;
+    -ws-tint: #f4ecdf;
+    -ws-rule: #e1d5c1;
+    -ws-accent: #b58a48;
+    -ws-ok: #d6eee6;
+    -fx-background-color: -ws-bg;
+    -fx-background-insets: 0;
+}
+.dark-mode #epmsWorkspace {
+    -ws-bg: #122526;
+    -ws-panel: #193032;
+    -ws-ink: #e3f4ed;
+    -ws-copy: #e0edeb;
+    -ws-muted: #b7cdc8;
+    -ws-tint: #263e3f;
+    -ws-rule: #425b5b;
+    -ws-accent: #d9b06f;
+    -ws-ok: #26524a;
+}
+#epmsWorkspace > .viewport, #epmsWorkspace .dashboard-content,
+#epmsWorkspace .workspace-tab-content, #epmsWorkspace .workspace-tabs {
+    -fx-background-color: -ws-bg;
+}
+#epmsWorkspace .dashboard-content { -fx-spacing: 14; -fx-padding: 16 26 24 26; }
+#epmsWorkspace .workspace-card {
+    -fx-background-color: -ws-panel;
+    -fx-background-radius: 5; -fx-border-radius: 5;
+    -fx-border-color: -ws-rule; -fx-border-width: 1;
+    -fx-padding: 16 20; -fx-effect: null;
+}
+#epmsWorkspace .workspace-title, #epmsWorkspace .section-title {
+    -fx-font-family: "Georgia"; -fx-font-size: 22px;
+    -fx-font-weight: normal; -fx-text-fill: -ws-ink;
+}
+#epmsWorkspace .workspace-title { -fx-font-size: 30px; }
+#epmsWorkspace .workspace-reference {
+    -fx-background-color: -ws-tint; -fx-text-fill: -ws-ink;
+    -fx-border-width: 0 0 0 2; -fx-border-color: -ws-accent;
+    -fx-padding: 4 10; -fx-font-size: 12px;
+}
+#epmsWorkspace .workspace-field-label, #epmsWorkspace .section-subtitle,
+#epmsWorkspace .workspace-subtitle, #epmsWorkspace .workspace-stat-label,
+#epmsWorkspace .lifecycle-label { -fx-text-fill: -ws-muted; }
+#epmsWorkspace .workspace-field-value { -fx-text-fill: -ws-copy; }
+#epmsWorkspace .workspace-description {
+    -fx-text-fill: -ws-copy; -fx-background-color: -ws-tint;
+    -fx-padding: 12 14; -fx-background-radius: 4;
+}
+#epmsWorkspace .workspace-stat-card {
+    -fx-background-color: -ws-bg; -fx-border-radius: 0; -fx-background-radius: 0;
+    -fx-border-width: 1 0 1 0; -fx-border-color: -ws-rule transparent -ws-accent transparent;
+    -fx-padding: 12 16; -fx-spacing: 6; -fx-effect: null;
+}
+#epmsWorkspace .workspace-stat-value {
+    -fx-font-family: "Georgia"; -fx-font-size: 21px;
+    -fx-font-weight: normal; -fx-text-fill: -ws-ink;
+}
+#epmsWorkspace .lifecycle-step {
+    -fx-background-color: -ws-tint; -fx-text-fill: -ws-muted;
+}
+#epmsWorkspace .lifecycle-step-completed {
+    -fx-background-color: -ws-ok; -fx-text-fill: -ws-ink;
+}
+#epmsWorkspace .lifecycle-step-active {
+    -fx-background-color: #075563; -fx-text-fill: white;
+    -fx-border-color: -ws-accent; -fx-border-radius: 50; -fx-border-width: 1;
+}
+#epmsWorkspace .lifecycle-line { -fx-background-color: -ws-rule; }
+#epmsWorkspace .lifecycle-line-completed { -fx-background-color: -ws-accent; }
+#epmsWorkspace .workspace-tabs .tab-header-background { -fx-background-color: -ws-tint; }
+#epmsWorkspace .workspace-tabs .tab {
+    -fx-background-color: transparent; -fx-border-width: 0 0 3 0;
+    -fx-border-color: transparent; -fx-padding: 9 12;
+}
+#epmsWorkspace .workspace-tabs .tab .tab-label { -fx-text-fill: -ws-muted; }
+#epmsWorkspace .workspace-tabs .tab:hover, #epmsWorkspace .workspace-tabs .tab:selected {
+    -fx-background-color: -ws-panel; -fx-border-color: -ws-accent;
+}
+#epmsWorkspace .workspace-tabs .tab:selected .tab-label { -fx-text-fill: -ws-ink; }
+#epmsWorkspace .workspace-progress > .bar { -fx-background-color: #128078; }
+#epmsWorkspace .workspace-progress > .track { -fx-background-color: -ws-tint; }
+#epmsWorkspace .primary-button {
+    -fx-background-color: #075563; -fx-text-fill: white; -fx-background-radius: 5;
+}
+#epmsWorkspace .primary-button:hover { -fx-background-color: #106e70; }
+#epmsWorkspace .secondary-button {
+    -fx-background-color: -ws-panel; -fx-border-color: -ws-rule;
+    -fx-background-radius: 5; -fx-border-radius: 5; -fx-text-fill: -ws-ink;
+}
+#epmsWorkspace .secondary-button:hover { -fx-background-color: -ws-tint; -fx-border-color: -ws-accent; }
+#epmsWorkspace .button:focused { -fx-effect: dropshadow(gaussian, -ws-accent, 4, 0.5, 0, 0); }
+
+/* Overview and proposal */
+#epmsWorkspace .separator:horizontal .line {
+    -fx-border-color: -ws-rule; -fx-border-width: 1 0 0 0;
+}
+#epmsWorkspace .workspace-tabs .section-title { -fx-font-size: 20px; }
+#epmsWorkspace .workspace-tabs .workspace-title { -fx-font-size: 24px; }
+#epmsWorkspace .concept-eyebrow { -fx-text-fill: -ws-muted; -fx-font-size: 11px; -fx-font-weight: bold; }
+#epmsWorkspace .concept-section-title {
+    -fx-font-family: "Georgia"; -fx-font-weight: normal; -fx-font-size: 18px;
+    -fx-text-fill: -ws-ink; -fx-padding: 0 0 0 10;
+    -fx-border-color: -ws-accent; -fx-border-width: 0 0 0 2;
+}
+#epmsWorkspace .concept-paragraph { -fx-text-fill: -ws-copy; -fx-line-spacing: 3px; }
+#epmsWorkspace .concept-cost-panel, #epmsWorkspace .funding-progress-panel {
+    -fx-background-color: linear-gradient(to right, #063f44, #075b60);
+    -fx-background-radius: 6; -fx-border-color: -ws-accent; -fx-border-width: 0 0 2 0;
+    -fx-padding: 16; -fx-effect: null;
+}
+#epmsWorkspace .concept-cost-caption, #epmsWorkspace .funding-progress-caption {
+    -fx-text-fill: #f4dfba; -fx-font-size: 12px;
+}
+#epmsWorkspace .concept-cost-value, #epmsWorkspace .funding-progress-panel .funding-percentage {
+    -fx-font-family: "Georgia"; -fx-font-weight: normal; -fx-font-size: 26px; -fx-text-fill: #fffaf3;
+}
+#epmsWorkspace .funding-progress-title, #epmsWorkspace .funding-remaining { -fx-text-fill: #fffaf3; }
+#epmsWorkspace .funding-progress-bar > .track { -fx-background-color: #387779; }
+#epmsWorkspace .funding-progress-bar > .bar { -fx-background-color: #f4d290; }
+#epmsWorkspace .funding-summary-panel, #epmsWorkspace .activity-timeline-panel,
+#epmsWorkspace .activity-details-panel, #epmsWorkspace .activities-toolbar {
+    -fx-background-color: -ws-panel; -fx-background-radius: 5; -fx-effect: null;
+    -fx-border-radius: 5; -fx-border-color: -ws-rule; -fx-border-width: 1; -fx-padding: 14;
+}
+#epmsWorkspace .funding-amount, #epmsWorkspace .activity-info-value { -fx-text-fill: -ws-copy; }
+#epmsWorkspace .funding-positive-amount, #epmsWorkspace .activity-achievement { -fx-text-fill: -ws-ink; }
+#epmsWorkspace .funding-metric-label, #epmsWorkspace .small-text,
+#epmsWorkspace .activity-timeline-project, #epmsWorkspace .activity-timeline-meta,
+#epmsWorkspace .activity-info-label, #epmsWorkspace .activity-project-name { -fx-text-fill: -ws-muted; }
+
+/* Beneficiaries, documents, tenders and agreements */
+#epmsWorkspace .table-view {
+    -fx-background-color: -ws-panel; -fx-control-inner-background: -ws-panel;
+    -fx-border-width: 1 0; -fx-border-color: -ws-rule; -fx-padding: 0;
+}
+#epmsWorkspace .table-view .column-header-background, #epmsWorkspace .table-view .filler,
+#epmsWorkspace .table-view .column-header { -fx-background-color: -ws-tint; }
+#epmsWorkspace .table-view .column-header .label { -fx-text-fill: -ws-ink; -fx-font-size: 13px; }
+#epmsWorkspace .table-view .table-row-cell { -fx-background-color: -ws-panel; }
+#epmsWorkspace .table-view .table-row-cell:filled {
+    -fx-border-width: 0 0 1 0; -fx-border-color: -ws-rule;
+}
+#epmsWorkspace .table-view .table-cell { -fx-text-fill: -ws-copy; -fx-border-color: transparent; }
+#epmsWorkspace .table-view .placeholder .label { -fx-text-fill: -ws-muted; }
+#epmsWorkspace .table-view .table-row-cell:filled:hover { -fx-background-color: -ws-tint; }
+#epmsWorkspace .table-view .table-row-cell:filled:selected { -fx-background-color: -ws-ok; }
+#epmsWorkspace #btnDelete, #epmsWorkspace #btnRemove { -fx-text-fill: #aa3434; }
+.dark-mode #epmsWorkspace #btnDelete, .dark-mode #epmsWorkspace #btnRemove { -fx-text-fill: #ffa39b; }
+
+/* Embedded activities only */
+#epmsWorkspace .activities-page, #epmsWorkspace .activities-workspace,
+#epmsWorkspace .activities-scroll, #epmsWorkspace .activities-scroll > .viewport {
+    -fx-background-color: -ws-bg;
+}
+#epmsWorkspace .activities-page { -fx-padding: 16 4; }
+#epmsWorkspace .activities-hero {
+    -fx-background-color: linear-gradient(to right, #084248, #176463);
+    -fx-background-radius: 5; -fx-border-color: -ws-accent; -fx-border-width: 0 0 2 0;
+}
+#epmsWorkspace .activities-hero-title { -fx-font-family: "Georgia"; -fx-text-fill: #fffaf3; }
+#epmsWorkspace .activities-eyebrow { -fx-text-fill: #f4d290; }
+#epmsWorkspace .activities-hero-subtitle { -fx-text-fill: #f4f7f3; }
+#epmsWorkspace .activity-section-title, #epmsWorkspace .activity-detail-title,
+#epmsWorkspace .activity-empty-title { -fx-text-fill: -ws-ink; -fx-font-family: "Georgia"; }
+#epmsWorkspace .activity-timeline-name, #epmsWorkspace .activity-timeline-date { -fx-text-fill: -ws-ink; }
+#epmsWorkspace .activity-timeline-item { -fx-background-color: -ws-panel; }
+#epmsWorkspace .activity-timeline-item:hover, #epmsWorkspace .activity-progress-section {
+    -fx-background-color: -ws-tint;
+}
+#epmsWorkspace .activity-timeline-item-selected {
+    -fx-background-color: -ws-ok; -fx-border-color: -ws-accent; -fx-border-width: 0 0 0 3;
+}
+#epmsWorkspace .activity-achievement-bar > .bar { -fx-background-color: #128078; }
+#epmsWorkspace .activities-toolbar .text-field, #epmsWorkspace .activities-toolbar .combo-box {
+    -fx-background-color: -ws-bg; -fx-border-color: -ws-rule; -fx-border-radius: 4;
+    -fx-background-radius: 4; -fx-text-fill: -ws-copy; -fx-prompt-text-fill: -ws-muted;
+}
+#epmsWorkspace .activities-toolbar .combo-box > .list-cell { -fx-text-fill: -ws-copy; }

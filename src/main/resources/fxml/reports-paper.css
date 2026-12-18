@@ -1,0 +1,235 @@
+/* Reports.fxml only */
+#epmsReports {
+    -rp-bg: #fff9f1;
+    -rp-paper: #fffefa;
+    -rp-muted: #536466;
+    -rp-teal: #075563;
+    -rp-ink: #142d49;
+    -rp-line: #ded6c6;
+    -rp-tint: #f4eddf;
+    -rp-selection: #d9ebe6;
+    -rp-alert: #a43532;
+    -rp-gold: #805414;
+    -fx-background-color: -rp-bg;
+}
+.dark-mode #epmsReports {
+    -rp-bg: #101820;
+    -rp-paper: #1c2935;
+    -rp-muted: #c1cdd2;
+    -rp-teal: #85dcd1;
+    -rp-ink: #fff9f1;
+    -rp-line: #415261;
+    -rp-tint: #273b48;
+    -rp-selection: #255451;
+    -rp-alert: #ffaaa3;
+    -rp-gold: #f5d699;
+    -fx-background-color: -rp-bg;
+}
+#epmsReports > .viewport,
+#epmsReports .report-analytics-content,
+#epmsReports .tab-content-area {
+    -fx-background-color: -rp-bg;
+}
+#epmsReports .paper-heading {
+    -fx-font-family: "Georgia";
+    -fx-font-weight: normal;
+    -fx-font-size: 25px;
+    -fx-text-fill: white;
+}
+#epmsReports .report-surface,
+#epmsReports .report-metrics {
+    -fx-background-color: -rp-paper;
+    -fx-border-color: -rp-line;
+    -fx-border-radius: 7;
+    -fx-background-radius: 7;
+    -fx-effect: null;
+}
+#epmsReports .report-metric {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent -rp-line transparent transparent;
+}
+#epmsReports .report-metric-last {
+    -fx-border-color: transparent;
+}
+#epmsReports .analytics-section-title {
+    -fx-font-family: "Georgia";
+    -fx-font-weight: normal;
+    -fx-font-size: 18px;
+    -fx-text-fill: -rp-teal;
+}
+#epmsReports .analytics-value {
+    -fx-font-family: "Georgia";
+    -fx-font-weight: normal;
+    -fx-font-size: 21px;
+    -fx-text-fill: -rp-ink;
+}
+#epmsReports .analytics-caption {
+    -fx-text-fill: -rp-muted;
+}
+#epmsReports .analytics-label {
+    -fx-text-fill: -rp-ink;
+}
+#epmsReports .report-review-card > .label {
+    -fx-text-fill: -rp-ink;
+}
+#epmsReports #lblFundingGap,
+#epmsReports #lblGapCount {
+    -fx-text-fill: -rp-gold;
+}
+#epmsReports #lblOverdueCount {
+    -fx-text-fill: -rp-alert;
+}
+#epmsReports .separator .line {
+    -fx-border-color: -rp-line;
+    -fx-border-width: 1 0 0 0;
+}
+#epmsReports .tab-header-background,
+#epmsReports .tab {
+    -fx-background-color: -rp-paper;
+}
+#epmsReports .tab {
+    -fx-border-width: 0 0 3 0;
+    -fx-border-color: transparent;
+}
+#epmsReports .tab .tab-label,
+#epmsReports .combo-box > .list-cell {
+    -fx-text-fill: -rp-ink;
+}
+#epmsReports .tab:selected {
+    -fx-border-color: transparent transparent #bc914d transparent;
+    -fx-background-color: -rp-tint;
+}
+#epmsReports .tab:selected .tab-label,
+#epmsReports .text-button {
+    -fx-text-fill: -rp-teal;
+    -fx-font-weight: bold;
+}
+#epmsReports .text-button:hover,
+#epmsReports .text-button:focused {
+    -fx-underline: true;
+}
+#epmsReports .secondary-button,
+#epmsReports .combo-box {
+    -fx-background-color: -rp-paper;
+    -fx-border-color: -rp-line;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-text-fill: -rp-ink;
+}
+#epmsReports .secondary-button:hover,
+#epmsReports .combo-box:focused,
+#epmsReports .secondary-button:focused {
+    -fx-border-color: #b58a48;
+    -fx-background-color: -rp-tint;
+}
+#epmsReports #btnExportOverview {
+    -fx-background-color: #075563;
+    -fx-text-fill: white;
+    -fx-background-radius: 6;
+}
+#epmsReports #btnExportOverview:hover {
+    -fx-background-color: #142d49;
+}
+#epmsReports #btnExportOverview:focused {
+    -fx-effect: dropshadow(gaussian,#d4aa63,6,0.6,0,0);
+}
+#epmsReports #tblReportPreview {
+    -fx-background-color: -rp-paper;
+    -fx-control-inner-background: -rp-paper;
+    -fx-table-cell-border-color: transparent;
+}
+#epmsReports .column-header-background,
+#epmsReports .column-header,
+#epmsReports .filler {
+    -fx-background-color: -rp-tint;
+    -fx-border-color: transparent;
+}
+#epmsReports .column-header .label {
+    -fx-text-fill: -rp-teal;
+}
+#epmsReports .table-row-cell {
+    -fx-background-color: -rp-paper;
+    -fx-border-color: transparent;
+    -fx-border-width: 0 0 1 0;
+}
+#epmsReports .table-row-cell:filled {
+    -fx-border-color: -rp-line;
+}
+#epmsReports .table-row-cell:filled:hover {
+    -fx-background-color: -rp-tint;
+}
+#epmsReports .table-row-cell:filled:selected {
+    -fx-background-color: -rp-selection;
+}
+#epmsReports .table-cell {
+    -fx-text-fill: -rp-ink;
+    -fx-border-color: transparent;
+}
+#epmsReports .chart-plot-background,
+#epmsReports .chart-legend {
+    -fx-background-color: transparent;
+}
+#epmsReports .axis {
+    -fx-tick-label-fill: -rp-muted;
+}
+#epmsReports .axis-label,
+#epmsReports .chart-legend-item {
+    -fx-text-fill: -rp-ink;
+}
+#epmsReports .chart-horizontal-grid-lines,
+#epmsReports .chart-vertical-grid-lines {
+    -fx-stroke: -rp-line;
+    -fx-stroke-dash-array: 3 5;
+}
+#epmsReports .chart .default-color0.chart-bar,
+#epmsReports .chart .default-color0.chart-pie {
+    -fx-bar-fill: #10776f;
+    -fx-pie-color: #10776f;
+    -fx-background-color: #10776f;
+}
+#epmsReports .chart .default-color1.chart-bar,
+#epmsReports .chart .default-color1.chart-pie {
+    -fx-bar-fill: -rp-ink;
+    -fx-pie-color: -rp-ink;
+    -fx-background-color: -rp-ink;
+}
+#epmsReports .chart .default-color2.chart-bar,
+#epmsReports .chart .default-color2.chart-pie {
+    -fx-bar-fill: #c59843;
+    -fx-pie-color: #c59843;
+    -fx-background-color: #c59843;
+}
+#epmsReports .chart .default-color3.chart-bar,
+#epmsReports .chart .default-color3.chart-pie {
+    -fx-bar-fill: #8974a6;
+    -fx-pie-color: #8974a6;
+    -fx-background-color: #8974a6;
+}
+#epmsReports .chart .default-color4.chart-bar,
+#epmsReports .chart .default-color4.chart-pie {
+    -fx-bar-fill: #bf7157;
+    -fx-pie-color: #bf7157;
+    -fx-background-color: #bf7157;
+}
+#epmsReports .chart .default-color5.chart-bar,
+#epmsReports .chart .default-color5.chart-pie {
+    -fx-bar-fill: #598ca9;
+    -fx-pie-color: #598ca9;
+    -fx-background-color: #598ca9;
+}
+#epmsReports .chart .default-color6.chart-bar,
+#epmsReports .chart .default-color6.chart-pie {
+    -fx-bar-fill: #76833e;
+    -fx-pie-color: #76833e;
+    -fx-background-color: #76833e;
+}
+#epmsReports .chart .default-color7.chart-bar,
+#epmsReports .chart .default-color7.chart-pie {
+    -fx-bar-fill: #af5777;
+    -fx-pie-color: #af5777;
+    -fx-background-color: #af5777;
+}
+#epmsReports .chart-bar {
+    -fx-background-insets: 0;
+    -fx-background-radius: 3;
+}

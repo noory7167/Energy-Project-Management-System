@@ -1,0 +1,51 @@
+#epmsProfile {
+ -pf-bg: #fff9f1;
+ -pf-card: #fffefa;
+ -pf-ink: #142d49;
+ -pf-title: #075563;
+ -pf-note: #526669;
+ -pf-line: #ded6c6;
+}
+.dark-mode #epmsProfile {
+ -pf-bg: #101820;
+ -pf-card: #1c2935;
+ -pf-ink: #fff9f1;
+ -pf-title: #8cddd1;
+ -pf-note: #c1ccd6;
+ -pf-line: #455965;
+}
+#epmsProfile > .viewport, #epmsProfile .dashboard-content { -fx-background-color: -pf-bg; }
+#epmsProfile .dashboard-content { -fx-padding: 18 22; }
+#epmsProfile .account-banner {
+ -fx-background-color: linear-gradient(to right,#093d45,#12615e);
+ -fx-background-radius: 6;
+ -fx-border-color: transparent transparent #bc9454 transparent;
+ -fx-border-width: 0 0 2 0;
+ -fx-padding: 22 26;
+ -fx-min-height: 134;
+}
+#epmsProfile .account-avatar { -fx-background-color: #fff9f1; -fx-background-radius: 60; -fx-border-color: #e8c98d; -fx-border-radius: 60; -fx-border-width: 2; }
+#epmsProfile .account-initials { -fx-font-family: Georgia; -fx-text-fill: #075563; -fx-font-size: 28px; }
+#epmsProfile .account-banner-name { -fx-font-family: Georgia; -fx-font-weight: normal; -fx-font-size: 29px; -fx-text-fill: white; }
+#epmsProfile .account-banner-caption { -fx-text-fill: #ffe0a6; }
+#epmsProfile .account-banner-subtitle { -fx-text-fill: #edf8f6; }
+#epmsProfile .account-role { -fx-background-color: #e8c98d; -fx-text-fill: #142d49; -fx-padding: 6 14; -fx-background-radius: 18; }
+#epmsProfile .account-card {
+ -fx-background-color: -pf-card; -fx-border-color: -pf-line;
+ -fx-border-radius: 7; -fx-background-radius: 7; -fx-padding: 18 22; -fx-effect: null;
+}
+#epmsProfile .account-section-title { -fx-font-family: Georgia; -fx-font-weight: normal; -fx-font-size: 21px; -fx-text-fill: -pf-title; }
+#epmsProfile .section-subtitle { -fx-text-fill: -pf-note; }
+#epmsProfile .account-field-label { -fx-text-fill: -pf-ink; }
+#epmsProfile .separator .line { -fx-border-color: -pf-line; -fx-border-width: 1 0 0 0; }
+#epmsProfile .account-field, #epmsProfile .secondary-button {
+ -fx-background-color: -pf-card; -fx-text-fill: -pf-ink; -fx-border-color: -pf-line;
+ -fx-border-radius: 5; -fx-background-radius: 5; -fx-prompt-text-fill: -pf-note;
+}
+#epmsProfile .account-field:readonly { -fx-background-color: -pf-bg; -fx-opacity: 1; }
+#epmsProfile .secondary-button:hover, #epmsProfile .secondary-button:focused, #epmsProfile .account-field:focused { -fx-border-color: #b58a48; }
+#epmsProfile #btnEdit { -fx-background-color: #e8c98d; -fx-text-fill: #142d49; }
+#epmsProfile #btnEdit:hover { -fx-background-color: #f5ddae; }
+#epmsProfile .primary-button { -fx-background-color: #075563; -fx-text-fill: white; -fx-background-radius: 5; }
+#epmsProfile .primary-button:hover { -fx-background-color: #142d49; }
+#epmsProfile .primary-button:focused { -fx-effect: dropshadow(gaussian,#bd9656,5,0.7,0,0); }

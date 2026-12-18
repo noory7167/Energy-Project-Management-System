@@ -1,216 +1,67 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-
-<ScrollPane xmlns="http://javafx.com/javafx/21"
-            xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.energy.pmu.controllers.NotificationsController"
-            fitToWidth="true"
-            hbarPolicy="NEVER"
-            styleClass="dashboard-scroll">
-
-    <content>
-
-        <VBox spacing="20" styleClass="dashboard-content">
-
-            <padding>
-                <Insets top="24" right="24"
-                        bottom="24" left="24"/>
-            </padding>
-
-            <!-- =========================
-                 HEADER
-                 ========================= -->
-
-            <HBox alignment="CENTER_LEFT"
-                  spacing="20"
-                  styleClass="notification-banner">
-
-                <StackPane prefWidth="64"
-                           prefHeight="64"
-                           minWidth="64"
-                           minHeight="64"
-                           maxWidth="64"
-                           maxHeight="64"
-                           styleClass="notification-banner-icon">
-
-                    <Label fx:id="lblBellIcon"/>
-
-                </StackPane>
-
-                <VBox spacing="7" HBox.hgrow="ALWAYS">
-
-                    <Label text="NOTIFICATION CENTER"
-                           styleClass="account-banner-caption"/>
-
-                    <Label text="Stay informed"
-                           styleClass="account-banner-name"/>
-
-                    <Label text="Track deadlines, project activities and important updates."
-                           wrapText="true"
-                           styleClass="account-banner-subtitle"/>
-
-                </VBox>
-
-            </HBox>
-
-            <!-- =========================
-                 STATISTICS
-                 ========================= -->
-
-            <GridPane hgap="16">
-
-                <columnConstraints>
-
-                    <ColumnConstraints percentWidth="25"
-                                       hgrow="ALWAYS"/>
-
-                    <ColumnConstraints percentWidth="25"
-                                       hgrow="ALWAYS"/>
-
-                    <ColumnConstraints percentWidth="25"
-                                       hgrow="ALWAYS"/>
-
-                    <ColumnConstraints percentWidth="25"
-                                       hgrow="ALWAYS"/>
-
-                </columnConstraints>
-
-                <VBox spacing="8"
-                      GridPane.columnIndex="0"
-                      styleClass="notification-stat-card">
-
-                    <Label text="Total Notifications"
-                           wrapText="true"
-                           styleClass="account-field-label"/>
-
-                    <Label fx:id="lblTotal"
-                           text="0"
-                           styleClass="notification-stat-value"/>
-
-                </VBox>
-
-                <VBox spacing="8"
-                      GridPane.columnIndex="1"
-                      styleClass="notification-stat-card">
-
-                    <Label text="Unread"
-                           styleClass="account-field-label"/>
-
-                    <Label fx:id="lblUnread"
-                           text="0"
-                           styleClass="notification-stat-green"/>
-
-                </VBox>
-
-                <VBox spacing="8"
-                      GridPane.columnIndex="2"
-                      styleClass="notification-stat-card">
-
-                    <Label text="Urgent"
-                           styleClass="account-field-label"/>
-
-                    <Label fx:id="lblUrgent"
-                           text="0"
-                           styleClass="notification-stat-red"/>
-
-                </VBox>
-
-                <VBox spacing="8"
-                      GridPane.columnIndex="3"
-                      styleClass="notification-stat-card">
-
-                    <Label text="Upcoming"
-                           styleClass="account-field-label"/>
-
-                    <Label fx:id="lblUpcoming"
-                           text="0"
-                           styleClass="notification-stat-orange"/>
-
-                </VBox>
-
-            </GridPane>
-
-            <!-- =========================
-                 NOTIFICATIONS CARD
-                 ========================= -->
-
-            <VBox spacing="18" styleClass="account-card">
-
-                <HBox spacing="12" alignment="CENTER_LEFT">
-
-                    <VBox spacing="4">
-
-                        <Label text="All Notifications"
-                               styleClass="account-section-title"/>
-
-                        <Label text="Review your latest alerts"
-                               styleClass="section-subtitle"/>
-
-                    </VBox>
-
-                    <Region HBox.hgrow="ALWAYS"/>
-
-                    <Button fx:id="btnRefresh"
-                            text="Refresh"
-                            onAction="#refreshNotifications"
-                            styleClass="secondary-button"/>
-
-                    <Button text="Mark all as read"
-                            onAction="#markAllAsRead"
-                            styleClass="primary-button"/>
-
-                </HBox>
-
-                <Separator/>
-
-                <!-- =========================
-                     SEARCH AND FILTERS
-                     ========================= -->
-
-                <FlowPane hgap="12"
-                          vgap="12"
-                          alignment="CENTER_LEFT">
-
-                    <TextField fx:id="txtSearch"
-                               promptText="Search notifications..."
-                               prefWidth="300"
-                               minWidth="200"
-                               prefHeight="43"
-                               styleClass="account-field"/>
-
-                    <ComboBox fx:id="cmbCategory"
-                              prefWidth="170"
-                              minWidth="170"
-                              prefHeight="43"/>
-
-                    <ComboBox fx:id="cmbStatus"
-                              prefWidth="140"
-                              minWidth="140"
-                              prefHeight="43"/>
-
-                    <ComboBox fx:id="cmbPriority"
-                              prefWidth="170"
-                              minWidth="170"
-                              prefHeight="43"/>
-
-                </FlowPane>
-
-                <!-- Feedback Message -->
-
-                <Label fx:id="lblMessage"
-                       wrapText="true"/>
-
-                <!-- Dynamic Notifications List -->
-
-                <VBox fx:id="notificationList"
-                      spacing="12"/>
-
-            </VBox>
-
-        </VBox>
-
-    </content>
-
+<ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+ fx:controller="com.energy.pmu.controllers.NotificationsController"
+ id="epmsNotices" stylesheets="@notifications-paper.css" fitToWidth="true"
+ hbarPolicy="NEVER" styleClass="dashboard-scroll">
+ <content>
+  <VBox spacing="14" styleClass="dashboard-content">
+   <HBox alignment="CENTER_LEFT" spacing="20" styleClass="notification-banner">
+    <StackPane prefWidth="64" prefHeight="64" minWidth="64" minHeight="64" maxWidth="64" maxHeight="64" styleClass="notification-banner-icon">
+     <Label fx:id="lblBellIcon"/>
+    </StackPane>
+    <VBox spacing="5" HBox.hgrow="ALWAYS">
+     <Label text="NOTIFICATION CENTER" styleClass="account-banner-caption"/>
+     <Label text="Stay informed" styleClass="account-banner-name"/>
+     <Label text="Track deadlines, project activities and important updates." wrapText="true" styleClass="account-banner-subtitle"/>
+    </VBox>
+   </HBox>
+   <GridPane styleClass="notice-strip">
+    <columnConstraints>
+     <ColumnConstraints percentWidth="25" hgrow="ALWAYS"/>
+     <ColumnConstraints percentWidth="25" hgrow="ALWAYS"/>
+     <ColumnConstraints percentWidth="25" hgrow="ALWAYS"/>
+     <ColumnConstraints percentWidth="25" hgrow="ALWAYS"/>
+    </columnConstraints>
+    <VBox spacing="2" alignment="CENTER" GridPane.columnIndex="0" styleClass="notification-stat-card" id="metric0">
+     <Label fx:id="lblTotal" text="0" styleClass="notification-stat-value"/>
+     <Label text="Total Notifications" wrapText="true" styleClass="account-field-label"/>
+    </VBox>
+    <VBox spacing="2" alignment="CENTER" GridPane.columnIndex="1" styleClass="notification-stat-card" id="metric1">
+     <Label fx:id="lblUnread" text="0" styleClass="notification-stat-green"/>
+     <Label text="Unread" wrapText="true" styleClass="account-field-label"/>
+    </VBox>
+    <VBox spacing="2" alignment="CENTER" GridPane.columnIndex="2" styleClass="notification-stat-card" id="metric2">
+     <Label fx:id="lblUrgent" text="0" styleClass="notification-stat-red"/>
+     <Label text="Urgent" wrapText="true" styleClass="account-field-label"/>
+    </VBox>
+    <VBox spacing="2" alignment="CENTER" GridPane.columnIndex="3" styleClass="notification-stat-card" id="metric3">
+     <Label fx:id="lblUpcoming" text="0" styleClass="notification-stat-orange"/>
+     <Label text="Upcoming" wrapText="true" styleClass="account-field-label"/>
+    </VBox>
+   </GridPane>
+   <VBox spacing="12" styleClass="account-card">
+    <HBox spacing="12" alignment="CENTER_LEFT">
+     <VBox spacing="4" HBox.hgrow="ALWAYS">
+      <Label text="All Notifications" styleClass="account-section-title"/>
+      <Label text="Review your latest alerts" styleClass="section-subtitle"/>
+     </VBox>
+     <Button fx:id="btnRefresh" text="Refresh" onAction="#refreshNotifications" styleClass="secondary-button"/>
+     <Button text="Mark all as read" onAction="#markAllAsRead" styleClass="primary-button"/>
+    </HBox>
+    <Separator/>
+    <FlowPane hgap="10" vgap="10" alignment="CENTER_LEFT">
+     <TextField fx:id="txtSearch" promptText="Search notifications..." prefWidth="300" minWidth="200" prefHeight="40" styleClass="account-field"/>
+     <ComboBox fx:id="cmbCategory" prefWidth="170" minWidth="170" prefHeight="40"/>
+     <ComboBox fx:id="cmbStatus" prefWidth="140" minWidth="140" prefHeight="40"/>
+     <ComboBox fx:id="cmbPriority" prefWidth="170" minWidth="170" prefHeight="40"/>
+    </FlowPane>
+    <VBox spacing="0">
+     <Label fx:id="lblMessage" wrapText="true"/>
+     <VBox fx:id="notificationList" spacing="8"/>
+    </VBox>
+   </VBox>
+  </VBox>
+ </content>
 </ScrollPane>
