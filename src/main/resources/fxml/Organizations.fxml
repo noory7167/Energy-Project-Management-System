@@ -6,20 +6,21 @@
 
 <VBox xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.energy.pmu.controllers.OrganizationsController"
-      spacing="14"
+      spacing="10"
       styleClass="org-directory">
 
     <padding>
-        <Insets top="18" right="18" bottom="18" left="18"/>
+        <Insets top="16" right="18" bottom="16" left="18"/>
     </padding>
 
     <!-- HERO BANNER -->
 
-    <VBox spacing="8"
+    <VBox spacing="5"
           alignment="CENTER_LEFT"
           styleClass="organizations-hero"
-          minHeight="140"
-          prefHeight="140">
+          minHeight="180"
+          prefHeight="180"
+          maxHeight="180">
 
         <Label text="INSTITUTIONAL NETWORK"
                styleClass="org-hero-eyebrow"/>
@@ -33,6 +34,8 @@
 
         <Button text="+ Add Organization"
                 onAction="#addOrganization"
+                minHeight="36"
+                prefHeight="36"
                 styleClass="primary-button"/>
 
     </VBox>
@@ -63,7 +66,7 @@
 
     </HBox>
 
-    <!-- SEARCH AND CATEGORY FILTER -->
+    <!-- SEARCH AND FILTER -->
 
     <HBox spacing="10"
           alignment="CENTER_LEFT">
@@ -82,23 +85,22 @@
 
     </HBox>
 
-    <!-- RESULT COUNT -->
-
     <Label fx:id="resultCount"
            styleClass="section-subtitle"/>
 
     <!-- ORGANIZATION CARDS -->
 
     <ScrollPane fx:id="directoryScroll"
+                styleClass="org-directory-scroll"
                 fitToWidth="true"
                 VBox.vgrow="ALWAYS"
                 hbarPolicy="NEVER">
 
         <TilePane fx:id="cards"
                   hgap="12"
-                  vgap="12"
+                  vgap="10"
                   prefTileWidth="310"
-                  prefTileHeight="245"
+                  prefTileHeight="210"
                   tileAlignment="TOP_LEFT"
                   alignment="TOP_LEFT"/>
 

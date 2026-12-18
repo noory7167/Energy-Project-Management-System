@@ -285,7 +285,7 @@ public class OrganizationsController {
 
         edit.setOnAction(e -> form(o));
 
-        VBox heading = new VBox(3, name, type);
+        VBox heading = new VBox(2, name, type);
 
         HBox.setHgrow(heading, Priority.ALWAYS);
 
@@ -303,7 +303,7 @@ public class OrganizationsController {
         line.getStyleClass().add("org-divider");
 
         VBox box = new VBox(
-                8,
+                5,
                 header,
                 badges,
                 line,

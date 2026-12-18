@@ -4339,3 +4339,514 @@
     -fx-background-color: -act-teal;
 }
 /* End EPMS Activities */
+/* =========================================
+   ORGANIZATIONS - FINAL REFINEMENT
+   ========================================= */
+
+.org-directory {
+    -fx-background-color: #FAF7EF;
+}
+
+.organizations-hero {
+    -fx-min-height: 180px;
+    -fx-pref-height: 180px;
+    -fx-max-height: 180px;
+    -fx-padding: 16px 28px;
+}
+
+.organizations-hero .primary-button {
+    -fx-min-height: 36px;
+    -fx-pref-height: 36px;
+    -fx-padding: 6px 20px;
+}
+
+.org-role-filter {
+    -fx-min-height: 40px;
+    -fx-pref-height: 40px;
+}
+
+.org-role-filter:selected {
+    -fx-background-color: #075460;
+    -fx-text-fill: white;
+    -fx-border-color: transparent transparent #B79455 transparent;
+    -fx-border-width: 0 0 2px 0;
+}
+
+.org-partner-card {
+    -fx-background-color: #FDFBF7;
+    -fx-border-color: #DAD6C9;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+    -fx-padding: 12px;
+    -fx-min-height: 210px;
+    -fx-pref-height: 210px;
+    -fx-effect: null;
+}
+
+.org-partner-card:hover {
+    -fx-border-color: #B79455;
+    -fx-effect: null;
+}
+
+.org-name {
+    -fx-text-fill: #075460;
+    -fx-font-size: 17px;
+}
+
+.org-avatar {
+    -fx-background-color: #EFEBDD;
+    -fx-background-radius: 5px;
+    -fx-padding: 9px;
+}
+
+.org-directory-scroll,
+.org-directory-scroll > .viewport {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.org-partner-card .secondary-button,
+.org-partner-card .text-button {
+    -fx-min-height: 32px;
+    -fx-pref-height: 32px;
+    -fx-padding: 5px 12px;
+}
+/* =========================================
+   FUNDING PAGE - FINAL REFINEMENT
+   ========================================= */
+
+.funding-page {
+    -fx-background-color: #FBF7EE;
+}
+
+.funding-page .funding-summary-panel,
+.funding-page .funding-register {
+    -fx-background-color: #FCFBF7;
+    -fx-border-color: #DDD8CA;
+    -fx-border-width: 1;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+    -fx-padding: 14 16 14 16;
+}
+
+.funding-page .funding-progress-panel {
+    -fx-background-color: #0C535D;
+    -fx-background-radius: 5;
+    -fx-border-radius: 5;
+    -fx-border-color: transparent transparent #B99A5C transparent;
+    -fx-border-width: 0 0 2 0;
+    -fx-padding: 14 16 14 16;
+}
+
+.funding-page .funding-percentage {
+    -fx-font-size: 32px;
+    -fx-text-fill: #FFFFFF;
+}
+
+.funding-page .funding-progress-title {
+    -fx-text-fill: #FFFFFF;
+}
+
+.funding-page .funding-progress-caption {
+    -fx-text-fill: #D1E1DF;
+}
+
+.funding-page .funding-remaining {
+    -fx-text-fill: #EACB89;
+}
+
+.funding-page .funding-progress-bar > .bar {
+    -fx-background-color: #EACB89;
+}
+
+.funding-page .funding-progress-bar > .track {
+    -fx-background-color: #42777B;
+}
+
+.funding-page .table-row-cell:empty,
+.funding-page .table-row-cell:empty .table-cell {
+    -fx-border-color: transparent;
+    -fx-background-color: transparent;
+}
+
+
+/* =========================================
+   FUNDING PAGE - DARK MODE
+   ========================================= */
+
+.dark-mode .funding-page {
+    -fx-background-color: #132526 !important;
+}
+
+.dark-mode .funding-page .funding-summary-panel,
+.dark-mode .funding-page .funding-register {
+    -fx-background-color: #1B3034 !important;
+    -fx-border-color: #395255 !important;
+}
+
+.dark-mode .funding-page .section-title {
+    -fx-text-fill: #F4F1E8 !important;
+}
+
+.dark-mode .funding-page .section-subtitle,
+.dark-mode .funding-page .funding-metric-label {
+    -fx-text-fill: #B7CBC9 !important;
+}
+
+.dark-mode .funding-page .funding-amount {
+    -fx-text-fill: #F4F1E8 !important;
+}
+
+.dark-mode .funding-page .funding-positive-amount {
+    -fx-text-fill: #8AC9B9 !important;
+}
+
+.dark-mode .funding-page .funding-progress-panel {
+    -fx-background-color: #0C535D !important;
+}
+
+.dark-mode .funding-page .funding-percentage {
+    -fx-text-fill: #FFFFFF !important;
+}
+
+.dark-mode .funding-page .funding-remaining {
+    -fx-text-fill: #EACB89 !important;
+}
+
+.dark-mode .funding-page .table-view,
+.dark-mode .funding-page .table-row-cell {
+    -fx-background-color: #1B3034 !important;
+}
+
+.dark-mode .funding-page .table-view .column-header,
+.dark-mode .funding-page .table-view .column-header-background,
+.dark-mode .funding-page .table-view .filler {
+    -fx-background-color: #253E40 !important;
+}
+
+.dark-mode .funding-page .table-cell {
+    -fx-text-fill: #DCE8E6 !important;
+    -fx-border-color: transparent transparent #395255 transparent;
+}
+
+.dark-mode .funding-page .table-row-cell:filled:hover {
+    -fx-background-color: #294648 !important;
+}
+
+.dark-mode .funding-page .table-row-cell:filled:selected {
+    -fx-background-color: #315356 !important;
+}
+
+.dark-mode .funding-page .table-row-cell:empty,
+.dark-mode .funding-page .table-row-cell:empty .table-cell {
+    -fx-background-color: transparent !important;
+    -fx-border-color: transparent !important;
+}
+
+.dark-mode .funding-page .text-field,
+.dark-mode .funding-page .combo-box {
+    -fx-background-color: #132526 !important;
+    -fx-border-color: #395255 !important;
+}
+/* ========================================
+   TENDERS - FINAL DESIGN REFINEMENT
+   ======================================== */
+
+.tenders-page {
+    -fx-background-color: #FAF7EF;
+}
+
+.tenders-page .tender-workflow,
+.tenders-page .tender-register {
+    -fx-background-color: #FDFCF8;
+    -fx-border-color: #DAD6C8;
+    -fx-background-radius: 5;
+    -fx-border-radius: 5;
+    -fx-padding: 14;
+}
+
+.tenders-page .workflow-circle {
+    -fx-background-color: #F0EBDD;
+    -fx-border-color: #DAD6C8;
+}
+
+.tenders-page .workflow-count {
+    -fx-text-fill: #0B505A;
+}
+
+.tenders-page .workflow-connector {
+    -fx-background-color: #DAD6C8;
+}
+
+.tenders-page .workflow-label {
+    -fx-text-fill: #405657;
+}
+
+.tenders-page .tender-table .table-row-cell:empty {
+    -fx-border-color: transparent;
+}
+
+.tenders-page .tender-table .table-row-cell:empty .table-cell {
+    -fx-border-color: transparent;
+}
+
+
+/* ========================================
+   TENDERS - DARK MODE
+   ======================================== */
+
+.dark-mode .tenders-page {
+    -fx-background-color: #132525;
+}
+
+.dark-mode .tenders-page .tender-workflow,
+.dark-mode .tenders-page .tender-register {
+    -fx-background-color: #1B3034;
+    -fx-border-color: #385154;
+}
+
+.dark-mode .tenders-page .section-title {
+    -fx-text-fill: #F5F3EA;
+}
+
+.dark-mode .tenders-page .small-text,
+.dark-mode .tenders-page .workflow-hint {
+    -fx-text-fill: #AEC3C3;
+}
+
+.dark-mode .tenders-page .workflow-circle {
+    -fx-background-color: #254044;
+    -fx-border-color: #3D595B;
+}
+
+.dark-mode .tenders-page .workflow-count {
+    -fx-text-fill: #F5F3EA;
+}
+
+.dark-mode .tenders-page .workflow-label {
+    -fx-text-fill: #D4E3E1;
+}
+
+.dark-mode .tenders-page .workflow-connector {
+    -fx-background-color: #40595B;
+}
+
+.dark-mode .tenders-page .tender-table {
+    -fx-background-color: #1B3034;
+}
+
+.dark-mode .tenders-page .tender-table .column-header,
+.dark-mode .tenders-page .tender-table .filler {
+    -fx-background-color: #253E42;
+}
+
+.dark-mode .tenders-page .tender-table .table-row-cell {
+    -fx-background-color: #1B3034;
+}
+
+.dark-mode .tenders-page .tender-table .table-row-cell:odd {
+    -fx-background-color: #20363A;
+}
+
+.dark-mode .tenders-page .tender-table .table-row-cell:filled:hover {
+    -fx-background-color: #29474A;
+}
+
+.dark-mode .tenders-page .tender-table .table-row-cell:filled:selected {
+    -fx-background-color: #315457;
+}
+
+.dark-mode .tenders-page .tender-table .table-row-cell:empty {
+    -fx-background-color: #1B3034;
+    -fx-border-color: transparent;
+}
+/* =========================================
+   TENDERS - FINAL THEME POLISH
+   ========================================= */
+
+/* Light Mode - Deadline */
+
+.tender-table .table-cell.deadline-overdue {
+    -fx-text-fill: #C62828 !important;
+    -fx-font-weight: bold;
+}
+
+.tender-table .table-cell.deadline-upcoming {
+    -fx-text-fill: #B7791F !important;
+    -fx-font-weight: bold;
+}
+
+/* Dark Mode - Table */
+
+.dark-mode .tenders-page .tender-table .table-row-cell {
+    -fx-background-color: #192F33 !important;
+    -fx-border-color: transparent transparent #344B4E transparent;
+}
+
+.dark-mode .tenders-page .tender-table .table-row-cell:odd {
+    -fx-background-color: #1D3539 !important;
+}
+
+.dark-mode .tenders-page .tender-table .table-row-cell:hover {
+    -fx-background-color: #254348 !important;
+}
+
+.dark-mode .tenders-page .tender-table .table-row-cell:selected {
+    -fx-background-color: #305359 !important;
+}
+
+/* Dark Mode - Search and Filters */
+
+.dark-mode .tenders-page .text-field,
+.dark-mode .tenders-page .combo-box,
+.dark-mode .tenders-page .secondary-button {
+    -fx-background-color: #142729 !important;
+    -fx-border-color: #344B4E !important;
+    -fx-text-fill: #E5EEEB !important;
+}
+
+.dark-mode .tenders-page .combo-box .list-cell {
+    -fx-text-fill: #E5EEEB !important;
+}
+
+/* Dark Mode - Deadline */
+
+.dark-mode .tender-table .table-cell.deadline-overdue {
+    -fx-text-fill: #F87171 !important;
+    -fx-font-weight: bold;
+}
+
+.dark-mode .tender-table .table-cell.deadline-upcoming {
+    -fx-text-fill: #EAC77D !important;
+    -fx-font-weight: bold;
+}
+/* =========================================
+   ACTIVITIES - FINAL THEME POLISH
+   ========================================= */
+
+.activities-page {
+    -fx-background-color: #FAF7EF;
+}
+
+.activities-page .activities-toolbar,
+.activities-page .activity-timeline-panel,
+.activities-page .activity-details-panel {
+    -fx-background-color: #FCFBF7;
+    -fx-background-radius: 5;
+    -fx-border-radius: 5;
+    -fx-border-color: #D9D6CA;
+    -fx-padding: 14;
+}
+
+.activities-page .activities-workspace {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.activities-page .split-pane-divider {
+    -fx-background-color: transparent;
+    -fx-padding: 0 5 0 5;
+}
+
+.activities-page .activities-scroll,
+.activities-page .activities-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+/* Light Mode - Timeline */
+
+.activities-page .timeline-item:selected,
+.activities-page .timeline-item-selected {
+    -fx-background-color: #0D505B;
+    -fx-border-color: transparent transparent
+                     transparent #C6A15B;
+}
+
+/* =========================================
+   ACTIVITIES - DARK MODE
+   ========================================= */
+
+.dark-mode .activities-page {
+    -fx-background-color: #132729 !important;
+}
+
+.dark-mode .activities-page .activities-toolbar,
+.dark-mode .activities-page .activity-timeline-panel,
+.dark-mode .activities-page .activity-details-panel {
+    -fx-background-color: #192F33 !important;
+    -fx-border-color: #344B4E !important;
+}
+
+.dark-mode .activities-page .section-title,
+.dark-mode .activities-page .activity-detail-title,
+.dark-mode .activities-page .activity-section-title {
+    -fx-text-fill: #F1F3EB !important;
+}
+
+.dark-mode .activities-page .activity-project-name {
+    -fx-text-fill: #A1D0C5 !important;
+}
+
+.dark-mode .activities-page .activity-info-label {
+    -fx-text-fill: #B5C7C4 !important;
+}
+
+.dark-mode .activities-page .activity-info-value {
+    -fx-text-fill: #E5EEEB !important;
+}
+
+/* Search and Filters */
+
+.dark-mode .activities-page .text-field,
+.dark-mode .activities-page .combo-box,
+.dark-mode .activities-page .secondary-button {
+    -fx-background-color: #142729 !important;
+    -fx-border-color: #344B4E !important;
+    -fx-text-fill: #E5EEEB !important;
+}
+
+.dark-mode .activities-page .combo-box .list-cell {
+    -fx-text-fill: #E5EEEB !important;
+}
+
+/* Timeline */
+
+.dark-mode .activities-page .timeline-item {
+    -fx-background-color: transparent;
+}
+
+.dark-mode .activities-page .timeline-item:hover {
+    -fx-background-color: #233E42;
+}
+
+.dark-mode .activities-page .timeline-item:selected,
+.dark-mode .activities-page .timeline-item-selected {
+    -fx-background-color: #25484A !important;
+    -fx-border-color: transparent transparent
+                     transparent #EAC77D;
+}
+
+/* Progress Section */
+
+.dark-mode .activities-page .activity-progress-section {
+    -fx-background-color: #233D40 !important;
+    -fx-border-color: #344B4E;
+    -fx-background-radius: 5;
+    -fx-border-radius: 5;
+}
+
+.dark-mode .activities-page .activity-achievement {
+    -fx-text-fill: #EAC77D !important;
+}
+
+.dark-mode .activities-page .activity-achievement-bar .track {
+    -fx-background-color: #344B4E;
+}
+
+.dark-mode .activities-page .activity-achievement-bar .bar {
+    -fx-background-color: #EAC77D;
+}
+
+.dark-mode .activities-page .separator .line {
+    -fx-border-color: #344B4E transparent transparent transparent;
+}

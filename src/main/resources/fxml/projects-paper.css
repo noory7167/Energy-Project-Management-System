@@ -114,7 +114,7 @@
 #epmsProjects .projects-table {
     -fx-background-color: -pr-sheet; -fx-border-color: -pr-rule;
     -fx-border-width: 1 0; -fx-border-radius: 0; -fx-background-radius: 0;
-    -fx-pref-height: 306; -fx-fixed-cell-size: 42px;
+    -fx-fixed-cell-size: 38px;
 }
 #epmsProjects .projects-table .column-header-background,
 #epmsProjects .projects-table .column-header, #epmsProjects .projects-table .filler {
@@ -178,4 +178,270 @@
 #epmsEdit .workspace-subtitle { -fx-text-fill: -pr-muted; }
 #epmsCreate .wizard-step-active, #epmsEdit .wizard-step-active {
  -fx-border-color: -pr-gold; -fx-border-radius: 50; -fx-border-width: 1;
+}
+/* Compact Projects Layout */
+
+#epmsProjects .dashboard-content {
+    -fx-spacing: 12;
+    -fx-padding: 16 20 16 20;
+}
+
+#epmsProjects .projects-page-heading {
+    -fx-font-size: 28px;
+}
+
+#epmsProjects .section-title {
+    -fx-font-size: 22px;
+}
+
+#epmsProjects .project-stat-card {
+    -fx-spacing: 10;
+    -fx-padding: 6 10;
+    -fx-min-height: 64;
+    -fx-pref-height: 64;
+    -fx-max-height: 64;
+}
+
+#epmsProjects .project-stat-value,
+#epmsProjects .project-stat-overdue {
+    -fx-font-size: 36px;
+}
+
+#epmsProjects .project-stat-label {
+    -fx-font-size: 12px;
+    -fx-font-weight: normal;
+}
+
+#epmsProjects .chart-card {
+    -fx-padding: 14 16;
+    -fx-spacing: 10;
+}
+
+#epmsProjects .primary-button,
+#epmsProjects .secondary-button,
+#epmsProjects .project-filter {
+    -fx-min-height: 34;
+    -fx-pref-height: 34;
+    -fx-max-height: 34;
+    -fx-font-size: 12px;
+}
+
+#epmsProjects .projects-table .column-header,
+#epmsProjects .projects-table .filler {
+    -fx-pref-height: 34;
+}
+
+#epmsProjects .projects-table .table-cell {
+    -fx-font-size: 12px;
+    -fx-padding: 0 9;
+}
+
+#epmsProjects #colProjectName.table-cell {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 15px;
+}
+/* Projects Directory - Final Visual Refinement */
+
+#epmsProjects .dashboard-content {
+    -fx-padding: 18 24 22 24;
+    -fx-spacing: 16;
+}
+
+/* Statistics */
+
+#epmsProjects .project-stat-card,
+.dark-mode #epmsProjects .project-stat-card {
+    -fx-background-color: -pr-page;
+    -fx-background-radius: 0;
+    -fx-border-radius: 0;
+    -fx-border-color: -pr-rule;
+    -fx-border-width: 1 1 1 0;
+    -fx-effect: null;
+    -fx-min-height: 72;
+    -fx-pref-height: 72;
+    -fx-padding: 8 14;
+    -fx-spacing: 12;
+}
+
+#epmsProjects .project-stat-card:hover,
+.dark-mode #epmsProjects .project-stat-card:hover {
+    -fx-background-color: -pr-tint;
+}
+
+#epmsProjects .project-stat-value,
+#epmsProjects .project-stat-overdue {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 34px;
+    -fx-font-weight: normal;
+}
+
+#epmsProjects .project-stat-label {
+    -fx-font-size: 13px;
+    -fx-text-fill: -pr-muted;
+}
+
+/* Directory panel */
+
+#epmsProjects .chart-card,
+.dark-mode #epmsProjects .chart-card {
+    -fx-background-color: -pr-page;
+    -fx-border-color: -pr-rule;
+    -fx-border-width: 1 0 0 0;
+    -fx-background-radius: 0;
+    -fx-border-radius: 0;
+    -fx-effect: null;
+    -fx-padding: 16 0 0 0;
+    -fx-spacing: 12;
+}
+
+#epmsProjects .section-title {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 24px;
+    -fx-font-weight: normal;
+}
+
+/* Table */
+
+#epmsProjects .projects-table,
+.dark-mode #epmsProjects .projects-table {
+    -fx-background-color: -pr-page;
+    -fx-control-inner-background: -pr-page;
+    -fx-control-inner-background-alt: -pr-page;
+    -fx-border-color: -pr-rule;
+    -fx-border-width: 1 0;
+    -fx-background-radius: 0;
+    -fx-border-radius: 0;
+    -fx-padding: 0;
+    -fx-fixed-cell-size: 40px;
+}
+
+#epmsProjects .projects-table .column-header-background,
+#epmsProjects .projects-table .column-header,
+#epmsProjects .projects-table .filler,
+.dark-mode #epmsProjects .projects-table .column-header-background,
+.dark-mode #epmsProjects .projects-table .column-header,
+.dark-mode #epmsProjects .projects-table .filler {
+    -fx-background-color: -pr-tint;
+}
+
+#epmsProjects .projects-table .column-header .label {
+    -fx-font-size: 13px;
+    -fx-text-fill: -pr-title;
+}
+
+#epmsProjects .projects-table .table-row-cell,
+#epmsProjects .projects-table .table-row-cell:odd,
+#epmsProjects .projects-table .table-row-cell:even,
+.dark-mode #epmsProjects .projects-table .table-row-cell,
+.dark-mode #epmsProjects .projects-table .table-row-cell:odd,
+.dark-mode #epmsProjects .projects-table .table-row-cell:even {
+    -fx-background-color: -pr-page;
+    -fx-background-insets: 0;
+}
+
+#epmsProjects .projects-table .table-row-cell:filled {
+    -fx-border-color: -pr-rule;
+    -fx-border-width: 0 0 1 0;
+}
+
+#epmsProjects .projects-table .table-row-cell:filled:hover,
+.dark-mode #epmsProjects .projects-table .table-row-cell:filled:hover {
+    -fx-background-color: -pr-hover;
+}
+
+#epmsProjects .projects-table .table-row-cell:filled:selected,
+.dark-mode #epmsProjects .projects-table .table-row-cell:filled:selected {
+    -fx-background-color: -pr-selected;
+}
+
+#epmsProjects .projects-table .table-cell,
+.dark-mode #epmsProjects .projects-table .table-cell {
+    -fx-text-fill: -pr-text;
+    -fx-border-color: transparent;
+    -fx-padding: 0 12;
+}
+
+#epmsProjects .projects-table .table-row-cell:empty {
+    -fx-border-color: transparent;
+}
+
+#epmsProjects #colProjectName.table-cell {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 16px;
+    -fx-text-fill: -pr-title;
+}
+
+/* Search and filters */
+
+#epmsProjects .project-filter,
+.dark-mode #epmsProjects .project-filter {
+    -fx-background-color: -pr-sheet;
+    -fx-border-color: -pr-rule;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-text-fill: -pr-text;
+    -fx-prompt-text-fill: -pr-muted;
+}
+
+#epmsProjects .project-filter:focused {
+    -fx-border-color: -pr-gold;
+}
+/* Projects - Dark Mode Correction */
+
+.dark-mode #epmsProjects .project-stat-card {
+    -fx-background-color: transparent !important;
+    -fx-border-color: #405758 !important;
+    -fx-effect: null;
+}
+
+.dark-mode #epmsProjects .chart-card {
+    -fx-background-color: #122526 !important;
+    -fx-border-color: #405758 !important;
+    -fx-effect: null;
+}
+
+.dark-mode #epmsProjects .projects-table {
+    -fx-background-color: #122526 !important;
+    -fx-control-inner-background: #122526;
+    -fx-border-color: #405758;
+}
+
+.dark-mode #epmsProjects .projects-table .table-row-cell,
+.dark-mode #epmsProjects .projects-table .table-row-cell:odd {
+    -fx-background-color: #122526 !important;
+    -fx-border-color: transparent transparent #405758 transparent;
+}
+
+.dark-mode #epmsProjects .projects-table .table-row-cell:filled:hover {
+    -fx-background-color: #244747 !important;
+}
+
+.dark-mode #epmsProjects .projects-table .table-row-cell:filled:selected {
+    -fx-background-color: #295954 !important;
+}
+
+.dark-mode #epmsProjects .projects-table .column-header-background,
+.dark-mode #epmsProjects .projects-table .column-header,
+.dark-mode #epmsProjects .projects-table .filler {
+    -fx-background-color: #263e3f !important;
+}
+
+.dark-mode #epmsProjects .projects-table .table-cell {
+    -fx-text-fill: #e3efed !important;
+}
+
+.dark-mode #epmsProjects .projects-table .column-header .label {
+    -fx-text-fill: #e3f4ed !important;
+}
+
+.dark-mode #epmsProjects .project-stat-card:hover {
+    -fx-background-color: #193032 !important;
+}
+
+.dark-mode #epmsProjects .secondary-button .ikonli-font-icon {
+    -fx-icon-color: #b7cdc8;
+}
+
+#epmsProjects .secondary-button .ikonli-font-icon {
+    -fx-icon-color: -pr-title;
 }

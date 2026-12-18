@@ -665,3 +665,50 @@
     -fx-border-color: #713A42;
     -fx-text-fill: #FCA5A5;
 }
+/* =========================================
+   ORGANIZATIONS - DARK REFINEMENT
+   ========================================= */
+
+.dark-mode .org-directory {
+    -fx-background-color: #132526 !important;
+}
+
+.dark-mode .org-partner-card {
+    -fx-background-color: #1B3034 !important;
+    -fx-border-color: #385154 !important;
+    -fx-effect: null;
+}
+
+.dark-mode .org-partner-card:hover {
+    -fx-border-color: #C5A66B !important;
+}
+
+.dark-mode .org-name {
+    -fx-text-fill: #F1F3ED !important;
+}
+
+.dark-mode .org-avatar {
+    -fx-background-color: #284347 !important;
+}
+
+.dark-mode .org-role-filter {
+    -fx-background-color: #1B3034 !important;
+    -fx-border-color: #385154 !important;
+    -fx-text-fill: #E7EFEB !important;
+}
+
+.dark-mode .org-role-filter:selected {
+    -fx-background-color: #075460 !important;
+    -fx-border-color: transparent transparent #C5A66B transparent !important;
+    -fx-border-width: 0 0 2px 0;
+    -fx-text-fill: white !important;
+}
+
+.dark-mode .org-divider {
+    -fx-background-color: #385154 !important;
+}
+
+.dark-mode .org-directory-scroll,
+.dark-mode .org-directory-scroll > .viewport {
+    -fx-background-color: transparent !important;
+}

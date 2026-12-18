@@ -4,7 +4,8 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<ScrollPane id="epmsWorkspace" stylesheets="@workspace-paper.css"
+<ScrollPane id="epmsWorkspace"
+            stylesheets="@workspace-paper.css"
             xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.energy.pmu.controllers.ProjectWorkspaceController"
@@ -15,57 +16,59 @@
 
     <content>
 
-        <VBox spacing="12" styleClass="dashboard-content">
+        <VBox spacing="8" styleClass="dashboard-content">
 
             <padding>
-                <Insets top="20" right="20"
-                        bottom="20" left="20"/>
+                <Insets top="10" right="24"
+                        bottom="16" left="24"/>
             </padding>
 
-            <!-- Back Navigation -->
+            <!-- Project Navigation -->
 
-            <HBox alignment="CENTER_LEFT" spacing="10">
+            <HBox alignment="CENTER_LEFT" spacing="8">
 
                 <Button fx:id="btnBack"
                         text="Back to Projects"
+                        prefHeight="30"
                         styleClass="secondary-button"/>
 
                 <Region HBox.hgrow="ALWAYS"/>
 
                 <Button fx:id="btnRefresh"
                         text="Refresh"
+                        prefHeight="30"
                         styleClass="secondary-button"/>
 
                 <Button fx:id="btnEditProject"
                         text="Edit Project"
+                        prefHeight="30"
                         styleClass="primary-button"/>
 
             </HBox>
 
-            <!-- Project Header -->
+            <!-- Project Identity -->
 
-            <VBox spacing="12"
-                  styleClass="workspace-card">
+            <VBox spacing="4"
+                  styleClass="workspace-header-compact"
+                  style="-fx-padding: 4 0 4 0;">
 
-                <HBox alignment="CENTER_LEFT"
-                      spacing="10">
+                <HBox alignment="CENTER_LEFT" spacing="12">
 
                     <Label fx:id="lblReference"
                            styleClass="workspace-reference"/>
 
-                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="lblProjectName"
+                           wrapText="true"
+                           maxWidth="Infinity"
+                           HBox.hgrow="ALWAYS"
+                           styleClass="workspace-title"/>
 
                     <Label fx:id="lblStatus"
                            styleClass="workspace-status"/>
 
                 </HBox>
 
-                <Label fx:id="lblProjectName"
-                       wrapText="true"
-                       styleClass="workspace-title"/>
-
-                <HBox alignment="CENTER_LEFT"
-                      spacing="8">
+                <HBox alignment="CENTER_LEFT" spacing="7">
 
                     <Label fx:id="lblAreaIcon"/>
 
@@ -84,111 +87,117 @@
 
                 <Separator/>
 
-                <Label text="Project Lifecycle"
-                       styleClass="section-title"/>
+                <!-- Compact Lifecycle -->
 
-                <!-- Lifecycle Indicator -->
+                <HBox alignment="CENTER_LEFT" spacing="14">
 
-                <HBox alignment="CENTER"
-                      spacing="8">
+                    <Label text="Project Lifecycle"
+                           minWidth="-Infinity"
+                           styleClass="section-title"
+                           style="-fx-font-size: 18px;"/>
 
-                    <VBox alignment="CENTER"
-                          spacing="6"
+                    <HBox alignment="CENTER"
+                          spacing="8"
+                          maxWidth="Infinity"
                           HBox.hgrow="ALWAYS">
 
-                        <Label fx:id="stagePlanning"
-                               text="1"
-                               styleClass="lifecycle-step"/>
+                        <VBox alignment="CENTER" spacing="2">
 
-                        <Label text="Planning"
-                               styleClass="lifecycle-label"/>
+                            <Label fx:id="stagePlanning"
+                                   text="1"
+                                   styleClass="lifecycle-step"/>
 
-                    </VBox>
+                            <Label text="Planning"
+                                   styleClass="lifecycle-label"/>
 
-                    <Region fx:id="linePlanning"
-                            styleClass="lifecycle-line"
-                            HBox.hgrow="ALWAYS"/>
+                        </VBox>
 
-                    <VBox alignment="CENTER"
-                          spacing="6"
-                          HBox.hgrow="ALWAYS">
+                        <Region fx:id="linePlanning"
+                                minWidth="12"
+                                maxWidth="Infinity"
+                                HBox.hgrow="ALWAYS"
+                                styleClass="lifecycle-line"/>
 
-                        <Label fx:id="stageFunding"
-                               text="2"
-                               styleClass="lifecycle-step"/>
+                        <VBox alignment="CENTER" spacing="2">
 
-                        <Label text="Funding"
-                               styleClass="lifecycle-label"/>
+                            <Label fx:id="stageFunding"
+                                   text="2"
+                                   styleClass="lifecycle-step"/>
 
-                    </VBox>
+                            <Label text="Funding"
+                                   styleClass="lifecycle-label"/>
 
-                    <Region fx:id="lineFunding"
-                            styleClass="lifecycle-line"
-                            HBox.hgrow="ALWAYS"/>
+                        </VBox>
 
-                    <VBox alignment="CENTER"
-                          spacing="6"
-                          HBox.hgrow="ALWAYS">
+                        <Region fx:id="lineFunding"
+                                minWidth="12"
+                                maxWidth="Infinity"
+                                HBox.hgrow="ALWAYS"
+                                styleClass="lifecycle-line"/>
 
-                        <Label fx:id="stageTendering"
-                               text="3"
-                               styleClass="lifecycle-step"/>
+                        <VBox alignment="CENTER" spacing="2">
 
-                        <Label text="Tendering"
-                               styleClass="lifecycle-label"/>
+                            <Label fx:id="stageTendering"
+                                   text="3"
+                                   styleClass="lifecycle-step"/>
 
-                    </VBox>
+                            <Label text="Tendering"
+                                   styleClass="lifecycle-label"/>
 
-                    <Region fx:id="lineTendering"
-                            styleClass="lifecycle-line"
-                            HBox.hgrow="ALWAYS"/>
+                        </VBox>
 
-                    <VBox alignment="CENTER"
-                          spacing="6"
-                          HBox.hgrow="ALWAYS">
+                        <Region fx:id="lineTendering"
+                                minWidth="12"
+                                maxWidth="Infinity"
+                                HBox.hgrow="ALWAYS"
+                                styleClass="lifecycle-line"/>
 
-                        <Label fx:id="stageExecution"
-                               text="4"
-                               styleClass="lifecycle-step"/>
+                        <VBox alignment="CENTER" spacing="2">
 
-                        <Label text="Execution"
-                               styleClass="lifecycle-label"/>
+                            <Label fx:id="stageExecution"
+                                   text="4"
+                                   styleClass="lifecycle-step"/>
 
-                    </VBox>
+                            <Label text="Execution"
+                                   styleClass="lifecycle-label"/>
 
-                    <Region fx:id="lineExecution"
-                            styleClass="lifecycle-line"
-                            HBox.hgrow="ALWAYS"/>
+                        </VBox>
 
-                    <VBox alignment="CENTER"
-                          spacing="6"
-                          HBox.hgrow="ALWAYS">
+                        <Region fx:id="lineExecution"
+                                minWidth="12"
+                                maxWidth="Infinity"
+                                HBox.hgrow="ALWAYS"
+                                styleClass="lifecycle-line"/>
 
-                        <Label fx:id="stageClosed"
-                               text="5"
-                               styleClass="lifecycle-step"/>
+                        <VBox alignment="CENTER" spacing="2">
 
-                        <Label text="Closed"
-                               styleClass="lifecycle-label"/>
+                            <Label fx:id="stageClosed"
+                                   text="5"
+                                   styleClass="lifecycle-step"/>
 
-                    </VBox>
+                            <Label text="Closed"
+                                   styleClass="lifecycle-label"/>
+
+                        </VBox>
+
+                    </HBox>
 
                 </HBox>
 
             </VBox>
 
-            <!-- Financial Summary Cards -->
+            <!-- Financial Indicators -->
 
             <HBox spacing="12">
 
-                <VBox spacing="10"
+                <VBox spacing="2"
                       prefWidth="0"
                       maxWidth="Infinity"
                       HBox.hgrow="ALWAYS"
-                      styleClass="workspace-stat-card">
+                      styleClass="workspace-stat-card"
+                      style="-fx-padding: 8 14 8 14;">
 
-                    <HBox alignment="CENTER_LEFT"
-                          spacing="8">
+                    <HBox alignment="CENTER_LEFT" spacing="7">
 
                         <Label fx:id="lblBudgetIcon"/>
 
@@ -198,7 +207,6 @@
                     </HBox>
 
                     <Label fx:id="lblEffectiveBudget"
-                           text="—"
                            wrapText="true"
                            styleClass="workspace-stat-value"/>
 
@@ -207,14 +215,14 @@
 
                 </VBox>
 
-                <VBox spacing="10"
+                <VBox spacing="2"
                       prefWidth="0"
                       maxWidth="Infinity"
                       HBox.hgrow="ALWAYS"
-                      styleClass="workspace-stat-card">
+                      styleClass="workspace-stat-card"
+                      style="-fx-padding: 8 14 8 14;">
 
-                    <HBox alignment="CENTER_LEFT"
-                          spacing="8">
+                    <HBox alignment="CENTER_LEFT" spacing="7">
 
                         <Label fx:id="lblFundingIcon"/>
 
@@ -224,7 +232,6 @@
                     </HBox>
 
                     <Label fx:id="lblApprovedFunding"
-                           text="—"
                            wrapText="true"
                            styleClass="workspace-stat-value"/>
 
@@ -233,14 +240,14 @@
 
                 </VBox>
 
-                <VBox spacing="10"
+                <VBox spacing="2"
                       prefWidth="0"
                       maxWidth="Infinity"
                       HBox.hgrow="ALWAYS"
-                      styleClass="workspace-stat-card">
+                      styleClass="workspace-stat-card"
+                      style="-fx-padding: 8 14 8 14;">
 
-                    <HBox alignment="CENTER_LEFT"
-                          spacing="8">
+                    <HBox alignment="CENTER_LEFT" spacing="7">
 
                         <Label fx:id="lblDisbursementIcon"/>
 
@@ -250,7 +257,6 @@
                     </HBox>
 
                     <Label fx:id="lblDisbursement"
-                           text="—"
                            styleClass="workspace-stat-value"/>
 
                     <Label text="Percentage of approved funding"
@@ -261,397 +267,480 @@
 
             </HBox>
 
-            <!-- Project Workspace Tabs -->
+            <!-- Workspace Tabs -->
 
             <TabPane fx:id="workspaceTabs"
                      tabClosingPolicy="UNAVAILABLE"
+                     tabMinHeight="28"
+                     tabMaxHeight="28"
                      styleClass="workspace-tabs">
 
                 <tabs>
 
-                    <!-- Overview Tab -->
+                    <!-- Overview -->
 
                     <Tab text="Overview">
 
                         <content>
 
-                            <VBox spacing="16"
+                            <VBox spacing="8"
                                   styleClass="workspace-tab-content">
 
-                                <!-- Project Information -->
+                                <GridPane hgap="12"
+                                          vgap="10"
+                                          alignment="TOP_LEFT">
 
-                                <VBox spacing="14"
-                                      styleClass="workspace-card">
+                                    <columnConstraints>
 
-                                    <Label text="Project Information"
-                                           styleClass="section-title"/>
+                                        <ColumnConstraints
+                                                percentWidth="56"
+                                                hgrow="ALWAYS"
+                                                fillWidth="true"/>
 
-                                    <Label text="General details and project identification"
-                                           styleClass="workspace-subtitle"/>
+                                        <ColumnConstraints
+                                                percentWidth="44"
+                                                hgrow="ALWAYS"
+                                                fillWidth="true"/>
 
-                                    <Separator/>
+                                    </columnConstraints>
 
-                                    <GridPane hgap="24"
-                                              vgap="16">
+                                    <!-- LEFT COLUMN -->
 
-                                        <columnConstraints>
-                                            <ColumnConstraints percentWidth="50"/>
-                                            <ColumnConstraints percentWidth="50"/>
-                                        </columnConstraints>
+                                    <VBox spacing="10"
+                                          GridPane.columnIndex="0"
+                                          GridPane.rowIndex="0"
+                                          GridPane.valignment="TOP"
+                                          styleClass="workspace-card"
+                                          style="-fx-padding: 14;">
 
-                                        <VBox spacing="5"
-                                              GridPane.columnIndex="0"
-                                              GridPane.rowIndex="0">
-
-                                            <Label text="Project Reference"
-                                                   styleClass="workspace-field-label"/>
-
-                                            <Label fx:id="infoReference"
-                                                   styleClass="workspace-field-value"/>
-
-                                        </VBox>
-
-                                        <VBox spacing="5"
-                                              GridPane.columnIndex="1"
-                                              GridPane.rowIndex="0">
-
-                                            <Label text="Project Name"
-                                                   styleClass="workspace-field-label"/>
-
-                                            <Label fx:id="infoName"
-                                                   wrapText="true"
-                                                   styleClass="workspace-field-value"/>
-
-                                        </VBox>
-
-                                        <VBox spacing="5"
-                                              GridPane.columnIndex="0"
-                                              GridPane.rowIndex="1">
-
-                                            <Label text="Project Type"
-                                                   styleClass="workspace-field-label"/>
-
-                                            <Label fx:id="infoType"
-                                                   wrapText="true"
-                                                   styleClass="workspace-field-value"/>
-
-                                        </VBox>
-
-                                        <VBox spacing="5"
-                                              GridPane.columnIndex="1"
-                                              GridPane.rowIndex="1">
-
-                                            <Label text="Area"
-                                                   styleClass="workspace-field-label"/>
-
-                                            <Label fx:id="infoArea"
-                                                   wrapText="true"
-                                                   styleClass="workspace-field-value"/>
-
-                                        </VBox>
-
-                                        <VBox spacing="5"
-                                              GridPane.columnIndex="0"
-                                              GridPane.rowIndex="2">
-
-                                            <Label text="Current Status"
-                                                   styleClass="workspace-field-label"/>
-
-                                            <Label fx:id="infoStatus"
-                                                   wrapText="true"
-                                                   styleClass="workspace-field-value"/>
-
-                                        </VBox>
-
-                                        <VBox spacing="5"
-                                              GridPane.columnIndex="1"
-                                              GridPane.rowIndex="2">
-
-                                            <Label text="Project ID"
-                                                   styleClass="workspace-field-label"/>
-
-                                            <Label fx:id="infoProjectId"
-                                                   styleClass="workspace-field-value"/>
-
-                                        </VBox>
-
-                                    </GridPane>
-
-                                    <Separator/>
-
-                                    <Label text="Project Description"
-                                           styleClass="workspace-field-label"/>
-
-                                    <Label fx:id="infoDescription"
-                                           wrapText="true"
-                                           maxWidth="Infinity"
-                                           styleClass="workspace-description"/>
-
-                                </VBox>
-
-                                <!-- Project Timeline -->
-
-                                <VBox spacing="14"
-                                      styleClass="workspace-card">
-
-                                    <HBox alignment="CENTER_LEFT"
-                                          spacing="8">
-
-                                        <Label fx:id="lblTimelineIcon"/>
-
-                                        <Label text="Project Timeline"
+                                        <Label text="Project Information"
                                                styleClass="section-title"/>
 
-                                    </HBox>
+                                        <Label text="General details and project identification"
+                                               wrapText="true"
+                                               styleClass="workspace-subtitle"/>
 
-                                    <Separator/>
+                                        <Separator/>
 
-                                    <GridPane hgap="24"
-                                              vgap="16">
+                                        <GridPane hgap="16" vgap="16">
 
-                                        <columnConstraints>
-                                            <ColumnConstraints percentWidth="50"/>
-                                            <ColumnConstraints percentWidth="50"/>
-                                        </columnConstraints>
+                                            <columnConstraints>
 
-                                        <VBox spacing="5"
-                                              GridPane.columnIndex="0"
-                                              GridPane.rowIndex="0">
+                                                <ColumnConstraints
+                                                        percentWidth="50"/>
 
-                                            <Label text="Start Date"
-                                                   styleClass="workspace-field-label"/>
+                                                <ColumnConstraints
+                                                        percentWidth="50"/>
 
-                                            <Label fx:id="infoStartDate"
-                                                   styleClass="workspace-field-value"/>
+                                            </columnConstraints>
 
-                                        </VBox>
+                                            <!-- Reference -->
 
-                                        <VBox spacing="5"
-                                              GridPane.columnIndex="1"
-                                              GridPane.rowIndex="0">
+                                            <VBox spacing="4"
+                                                  GridPane.columnIndex="0"
+                                                  GridPane.rowIndex="0">
 
-                                            <Label text="Expected Completion"
-                                                   styleClass="workspace-field-label"/>
+                                                <Label text="Project Reference"
+                                                       styleClass="workspace-field-label"/>
 
-                                            <Label fx:id="infoExpectedDate"
-                                                   styleClass="workspace-field-value"/>
+                                                <Label fx:id="infoReference"
+                                                       wrapText="true"
+                                                       styleClass="workspace-field-value"/>
 
-                                        </VBox>
+                                            </VBox>
 
-                                        <VBox spacing="5"
-                                              GridPane.columnIndex="0"
-                                              GridPane.rowIndex="1">
+                                            <!-- ID -->
 
-                                            <Label text="Actual Completion"
-                                                   styleClass="workspace-field-label"/>
+                                            <VBox spacing="4"
+                                                  GridPane.columnIndex="1"
+                                                  GridPane.rowIndex="0">
 
-                                            <Label fx:id="infoActualDate"
-                                                   styleClass="workspace-field-value"/>
+                                                <Label text="Project ID"
+                                                       styleClass="workspace-field-label"/>
 
-                                        </VBox>
+                                                <Label fx:id="infoProjectId"
+                                                       styleClass="workspace-field-value"/>
 
-                                        <VBox spacing="5"
-                                              GridPane.columnIndex="1"
-                                              GridPane.rowIndex="1">
+                                            </VBox>
 
-                                            <Label text="Planned Duration"
-                                                   styleClass="workspace-field-label"/>
+                                            <!-- Name -->
 
-                                            <Label fx:id="infoDuration"
-                                                   styleClass="workspace-field-value"/>
+                                            <VBox spacing="4"
+                                                  GridPane.columnIndex="0"
+                                                  GridPane.rowIndex="1">
 
-                                        </VBox>
+                                                <Label text="Project Name"
+                                                       styleClass="workspace-field-label"/>
 
-                                    </GridPane>
+                                                <Label fx:id="infoName"
+                                                       wrapText="true"
+                                                       styleClass="workspace-field-value"/>
 
-                                    <HBox fx:id="timelineAlert"
-                                          alignment="CENTER_LEFT"
-                                          spacing="10"
-                                          visible="false"
-                                          managed="false"
-                                          styleClass="workspace-warning">
+                                            </VBox>
 
-                                        <Label fx:id="lblTimelineAlertIcon"/>
+                                            <!-- Type -->
 
-                                        <Label fx:id="lblTimelineAlert"
-                                               wrapText="true"/>
+                                            <VBox spacing="4"
+                                                  GridPane.columnIndex="1"
+                                                  GridPane.rowIndex="1">
 
-                                    </HBox>
+                                                <Label text="Project Type"
+                                                       styleClass="workspace-field-label"/>
 
-                                </VBox>
+                                                <Label fx:id="infoType"
+                                                       wrapText="true"
+                                                       styleClass="workspace-field-value"/>
 
-                                <!-- Financial Details -->
+                                            </VBox>
 
-                                <VBox spacing="14"
-                                      styleClass="workspace-card">
+                                            <!-- Area -->
 
-                                    <HBox alignment="CENTER_LEFT"
-                                          spacing="8">
+                                            <VBox spacing="4"
+                                                  GridPane.columnIndex="0"
+                                                  GridPane.rowIndex="2">
 
-                                        <Label fx:id="lblFinancialIcon"/>
+                                                <Label text="Area"
+                                                       styleClass="workspace-field-label"/>
 
-                                        <Label text="Financial Summary"
-                                               styleClass="section-title"/>
+                                                <Label fx:id="infoArea"
+                                                       wrapText="true"
+                                                       styleClass="workspace-field-value"/>
 
-                                    </HBox>
+                                            </VBox>
 
-                                    <Separator/>
+                                            <!-- Status -->
 
-                                    <GridPane hgap="24"
-                                              vgap="16">
+                                            <VBox spacing="4"
+                                                  GridPane.columnIndex="1"
+                                                  GridPane.rowIndex="2">
 
-                                        <columnConstraints>
-                                            <ColumnConstraints percentWidth="50"/>
-                                            <ColumnConstraints percentWidth="50"/>
-                                        </columnConstraints>
+                                                <Label text="Current Status"
+                                                       styleClass="workspace-field-label"/>
 
-                                        <VBox spacing="5"
-                                              GridPane.columnIndex="0"
-                                              GridPane.rowIndex="0">
+                                                <Label fx:id="infoStatus"
+                                                       wrapText="true"
+                                                       styleClass="workspace-field-value"/>
 
-                                            <Label text="Initial Estimated Budget"
-                                                   styleClass="workspace-field-label"/>
+                                            </VBox>
 
-                                            <Label fx:id="infoInitialBudget"
-                                                   styleClass="workspace-field-value"/>
+                                        </GridPane>
 
-                                        </VBox>
+                                        <Separator/>
 
-                                        <VBox spacing="5"
-                                              GridPane.columnIndex="1"
-                                              GridPane.rowIndex="0">
-
-                                            <Label text="Adjusted Budget"
-                                                   styleClass="workspace-field-label"/>
-
-                                            <Label fx:id="infoAdjustedBudget"
-                                                   styleClass="workspace-field-value"/>
-
-                                        </VBox>
-
-                                        <VBox spacing="5"
-                                              GridPane.columnIndex="0"
-                                              GridPane.rowIndex="1">
-
-                                            <Label text="Budget Currency"
-                                                   styleClass="workspace-field-label"/>
-
-                                            <Label fx:id="infoCurrency"
-                                                   styleClass="workspace-field-value"/>
-
-                                        </VBox>
-
-                                        <VBox spacing="5"
-                                              GridPane.columnIndex="1"
-                                              GridPane.rowIndex="1">
-
-                                            <Label text="Disbursed Amount"
-                                                   styleClass="workspace-field-label"/>
-
-                                            <Label fx:id="infoDisbursedAmount"
-                                                   styleClass="workspace-field-value"/>
-
-                                        </VBox>
-
-                                    </GridPane>
-
-                                    <Separator/>
-
-                                    <HBox alignment="CENTER_LEFT">
-
-                                        <Label text="Funding Disbursement"
+                                        <Label text="Project Description"
                                                styleClass="workspace-field-label"/>
 
-                                        <Region HBox.hgrow="ALWAYS"/>
+                                        <Label fx:id="infoDescription"
+                                               wrapText="true"
+                                               maxWidth="Infinity"
+                                               styleClass="workspace-description"/>
 
-                                        <Label fx:id="lblFundingPercentage"
-                                               text="—"
-                                               styleClass="workspace-field-value"/>
+                                    </VBox>
 
-                                    </HBox>
+                                    <!-- RIGHT COLUMN -->
 
-                                    <ProgressBar fx:id="fundingProgress"
-                                                 progress="0"
-                                                 maxWidth="Infinity"
-                                                 styleClass="workspace-progress"/>
+                                    <VBox spacing="10"
+                                          GridPane.columnIndex="1"
+                                          GridPane.rowIndex="0"
+                                          GridPane.valignment="TOP">
 
-                                    <HBox fx:id="fundingAlert"
-                                          alignment="CENTER_LEFT"
-                                          spacing="10"
-                                          visible="false"
-                                          managed="false"
-                                          styleClass="workspace-warning">
+                                        <!-- Project Timeline -->
 
-                                        <Label fx:id="lblFundingAlertIcon"/>
+                                        <VBox spacing="8"
+                                              styleClass="workspace-card"
+                                              style="-fx-padding: 14;">
 
-                                        <Label fx:id="lblFundingAlert"
-                                               wrapText="true"/>
+                                            <HBox alignment="CENTER_LEFT"
+                                                  spacing="8">
 
-                                    </HBox>
+                                                <Label fx:id="lblTimelineIcon"/>
 
-                                </VBox>
+                                                <Label text="Project Timeline"
+                                                       styleClass="section-title"/>
+
+                                            </HBox>
+
+                                            <Separator/>
+
+                                            <GridPane hgap="12" vgap="10">
+
+                                                <columnConstraints>
+
+                                                    <ColumnConstraints
+                                                            percentWidth="52"/>
+
+                                                    <ColumnConstraints
+                                                            percentWidth="48"/>
+
+                                                </columnConstraints>
+
+                                                <Label text="Start Date"
+                                                       styleClass="workspace-field-label"
+                                                       GridPane.columnIndex="0"
+                                                       GridPane.rowIndex="0"/>
+
+                                                <Label fx:id="infoStartDate"
+                                                       styleClass="workspace-field-value"
+                                                       GridPane.columnIndex="1"
+                                                       GridPane.rowIndex="0"/>
+
+                                                <Label text="Expected Completion"
+                                                       wrapText="true"
+                                                       styleClass="workspace-field-label"
+                                                       GridPane.columnIndex="0"
+                                                       GridPane.rowIndex="1"/>
+
+                                                <Label fx:id="infoExpectedDate"
+                                                       wrapText="true"
+                                                       styleClass="workspace-field-value"
+                                                       GridPane.columnIndex="1"
+                                                       GridPane.rowIndex="1"/>
+
+                                                <Label text="Actual Completion"
+                                                       wrapText="true"
+                                                       styleClass="workspace-field-label"
+                                                       GridPane.columnIndex="0"
+                                                       GridPane.rowIndex="2"/>
+
+                                                <Label fx:id="infoActualDate"
+                                                       wrapText="true"
+                                                       styleClass="workspace-field-value"
+                                                       GridPane.columnIndex="1"
+                                                       GridPane.rowIndex="2"/>
+
+                                                <Label text="Planned Duration"
+                                                       styleClass="workspace-field-label"
+                                                       GridPane.columnIndex="0"
+                                                       GridPane.rowIndex="3"/>
+
+                                                <Label fx:id="infoDuration"
+                                                       styleClass="workspace-field-value"
+                                                       GridPane.columnIndex="1"
+                                                       GridPane.rowIndex="3"/>
+
+                                            </GridPane>
+
+                                            <HBox fx:id="timelineAlert"
+                                                  alignment="CENTER_LEFT"
+                                                  spacing="8"
+                                                  visible="false"
+                                                  managed="false"
+                                                  styleClass="workspace-warning">
+
+                                                <Label fx:id="lblTimelineAlertIcon"/>
+
+                                                <Label fx:id="lblTimelineAlert"
+                                                       wrapText="true"
+                                                       maxWidth="Infinity"
+                                                       HBox.hgrow="ALWAYS"/>
+
+                                            </HBox>
+
+                                        </VBox>
+
+                                        <!-- Financial Summary -->
+
+                                        <VBox spacing="8"
+                                              styleClass="workspace-card"
+                                              style="-fx-padding: 14;">
+
+                                            <HBox alignment="CENTER_LEFT"
+                                                  spacing="8">
+
+                                                <Label fx:id="lblFinancialIcon"/>
+
+                                                <Label text="Financial Summary"
+                                                       styleClass="section-title"/>
+
+                                            </HBox>
+
+                                            <Separator/>
+
+                                            <GridPane hgap="12" vgap="10">
+
+                                                <columnConstraints>
+
+                                                    <ColumnConstraints
+                                                            percentWidth="52"/>
+
+                                                    <ColumnConstraints
+                                                            percentWidth="48"/>
+
+                                                </columnConstraints>
+
+                                                <Label text="Initial Estimated Budget"
+                                                       wrapText="true"
+                                                       styleClass="workspace-field-label"
+                                                       GridPane.columnIndex="0"
+                                                       GridPane.rowIndex="0"/>
+
+                                                <Label fx:id="infoInitialBudget"
+                                                       wrapText="true"
+                                                       styleClass="workspace-field-value"
+                                                       GridPane.columnIndex="1"
+                                                       GridPane.rowIndex="0"/>
+
+                                                <Label text="Adjusted Budget"
+                                                       styleClass="workspace-field-label"
+                                                       GridPane.columnIndex="0"
+                                                       GridPane.rowIndex="1"/>
+
+                                                <Label fx:id="infoAdjustedBudget"
+                                                       wrapText="true"
+                                                       styleClass="workspace-field-value"
+                                                       GridPane.columnIndex="1"
+                                                       GridPane.rowIndex="1"/>
+
+                                                <Label text="Budget Currency"
+                                                       styleClass="workspace-field-label"
+                                                       GridPane.columnIndex="0"
+                                                       GridPane.rowIndex="2"/>
+
+                                                <Label fx:id="infoCurrency"
+                                                       styleClass="workspace-field-value"
+                                                       GridPane.columnIndex="1"
+                                                       GridPane.rowIndex="2"/>
+
+                                                <Label text="Disbursed Amount"
+                                                       styleClass="workspace-field-label"
+                                                       GridPane.columnIndex="0"
+                                                       GridPane.rowIndex="3"/>
+
+                                                <Label fx:id="infoDisbursedAmount"
+                                                       wrapText="true"
+                                                       styleClass="workspace-field-value"
+                                                       GridPane.columnIndex="1"
+                                                       GridPane.rowIndex="3"/>
+
+                                            </GridPane>
+
+                                            <Separator/>
+
+                                            <HBox alignment="CENTER_LEFT">
+
+                                                <Label text="Funding Disbursement"
+                                                       styleClass="workspace-field-label"/>
+
+                                                <Region HBox.hgrow="ALWAYS"/>
+
+                                                <Label fx:id="lblFundingPercentage"
+                                                       text="—"
+                                                       styleClass="workspace-field-value"/>
+
+                                            </HBox>
+
+                                            <ProgressBar fx:id="fundingProgress"
+                                                         progress="0"
+                                                         maxWidth="Infinity"
+                                                         prefHeight="8"
+                                                         styleClass="workspace-progress"/>
+
+                                            <HBox fx:id="fundingAlert"
+                                                  alignment="CENTER_LEFT"
+                                                  spacing="8"
+                                                  visible="false"
+                                                  managed="false"
+                                                  styleClass="workspace-warning">
+
+                                                <Label fx:id="lblFundingAlertIcon"/>
+
+                                                <Label fx:id="lblFundingAlert"
+                                                       wrapText="true"
+                                                       maxWidth="Infinity"
+                                                       HBox.hgrow="ALWAYS"/>
+
+                                            </HBox>
+
+                                        </VBox>
+
+                                    </VBox>
+
+                                </GridPane>
 
                             </VBox>
 
                         </content>
 
                     </Tab>
-<Tab text="Concept Note">
 
-    <content>
+                    <!-- Concept Note -->
 
-        <fx:include fx:id="conceptNoteView"
-                    source="ConceptNote.fxml"/>
+                    <Tab text="Concept Note">
 
-    </content>
+                        <content>
 
-</Tab>
-<Tab text="Beneficiaries">
-    <content>
-        <fx:include fx:id="beneficiariesView"
-                    source="Beneficiaries.fxml"/>
-    </content>
-</Tab>
-<Tab text="Funding">
+                            <fx:include fx:id="conceptNoteView"
+                                        source="ConceptNote.fxml"/>
 
-    <content>
+                        </content>
 
-        <fx:include fx:id="projectFundingView"
-                    source="ProjectFunding.fxml"/>
+                    </Tab>
 
-    </content>
+                    <!-- Beneficiaries -->
 
-</Tab>
-<Tab text="Tender">
+                    <Tab text="Beneficiaries">
 
-    <content>
+                        <content>
 
-        <fx:include fx:id="projectTenderView"
-                    source="ProjectTender.fxml"/>
+                            <fx:include fx:id="beneficiariesView"
+                                        source="Beneficiaries.fxml"/>
 
-    </content>
+                        </content>
 
-</Tab>
-<Tab text="Activities">
+                    </Tab>
 
-    <content>
+                    <!-- Funding -->
 
-        <fx:include fx:id="projectActivitiesView"
-                    source="Activities.fxml"/>
+                    <Tab text="Funding">
 
-    </content>
+                        <content>
 
-</Tab>
-<Tab text="Documents">
+                            <fx:include fx:id="projectFundingView"
+                                        source="ProjectFunding.fxml"/>
 
-    <content>
+                        </content>
 
-        <fx:include fx:id="projectDocumentsView"
-                    source="Documents.fxml"/>
+                    </Tab>
 
-    </content>
+                    <!-- Tender -->
 
-</Tab>
+                    <Tab text="Tender">
+
+                        <content>
+
+                            <fx:include fx:id="projectTenderView"
+                                        source="ProjectTender.fxml"/>
+
+                        </content>
+
+                    </Tab>
+
+                    <!-- Activities -->
+
+                    <Tab text="Activities">
+
+                        <content>
+
+                            <fx:include fx:id="projectActivitiesView"
+                                        source="Activities.fxml"/>
+
+                        </content>
+
+                    </Tab>
+
+                    <!-- Documents -->
+
+                    <Tab text="Documents">
+
+                        <content>
+
+                            <fx:include fx:id="projectDocumentsView"
+                                        source="Documents.fxml"/>
+
+                        </content>
+
+                    </Tab>
+
                 </tabs>
 
             </TabPane>

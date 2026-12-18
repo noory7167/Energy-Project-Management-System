@@ -6,21 +6,26 @@
 
 <VBox xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.energy.pmu.controllers.FundingController"
-      spacing="14" styleClass="funding-page">
+      spacing="10"
+      styleClass="funding-page">
 
     <padding>
-        <Insets top="18" right="18" bottom="18" left="18"/>
+        <Insets top="14" right="14" bottom="14" left="14"/>
     </padding>
 
     <!-- Funding Banner -->
 
     <HBox styleClass="funding-hero"
           alignment="CENTER_LEFT"
-          minHeight="125" prefHeight="125"
-          spacing="20">
+          minHeight="110"
+          prefHeight="110"
+          maxHeight="110"
+          spacing="16">
 
-<VBox spacing="7" alignment="CENTER_LEFT"
-      styleClass="funding-hero-content">
+        <VBox spacing="5"
+              alignment="CENTER_LEFT"
+              styleClass="funding-hero-content">
+
             <Label text="FINANCIAL CONTROL CENTER"
                    styleClass="funding-eyebrow"/>
 
@@ -43,14 +48,16 @@
 
     <!-- Financial Overview -->
 
-    <HBox alignment="CENTER_LEFT" spacing="12">
+    <HBox alignment="CENTER_LEFT" spacing="10">
 
-        <VBox spacing="3">
+        <VBox spacing="2">
+
             <Label text="Financial Overview"
                    styleClass="section-title"/>
 
             <Label text="Approved funding and disbursement performance"
                    styleClass="section-subtitle"/>
+
         </VBox>
 
         <Region HBox.hgrow="ALWAYS"/>
@@ -66,9 +73,9 @@
 
     <!-- Financial Summary -->
 
-    <HBox spacing="14" minHeight="190">
+    <HBox spacing="12">
 
-        <VBox spacing="12"
+        <VBox spacing="7"
               HBox.hgrow="ALWAYS"
               styleClass="funding-summary-panel">
 
@@ -76,43 +83,56 @@
                    styleClass="section-title"/>
 
             <HBox alignment="CENTER_LEFT">
+
                 <Label text="Approved Funding"
                        styleClass="funding-metric-label"/>
+
                 <Region HBox.hgrow="ALWAYS"/>
+
                 <Label fx:id="lblApproved"
                        text="0.00"
                        styleClass="funding-amount"/>
+
             </HBox>
 
             <Separator/>
 
             <HBox alignment="CENTER_LEFT">
+
                 <Label text="Committed Amount"
                        styleClass="funding-metric-label"/>
+
                 <Region HBox.hgrow="ALWAYS"/>
+
                 <Label fx:id="lblCommitted"
                        text="0.00"
                        styleClass="funding-amount"/>
+
             </HBox>
 
             <Separator/>
 
             <HBox alignment="CENTER_LEFT">
+
                 <Label text="Disbursed Amount"
                        styleClass="funding-metric-label"/>
+
                 <Region HBox.hgrow="ALWAYS"/>
+
                 <Label fx:id="lblDisbursed"
                        text="0.00"
                        styleClass="funding-positive-amount"/>
+
             </HBox>
 
         </VBox>
 
         <!-- Disbursement Performance -->
 
-        <VBox spacing="10"
+        <VBox spacing="6"
               prefWidth="300"
               minWidth="240"
+              alignment="CENTER_LEFT"
               styleClass="funding-progress-panel">
 
             <Label text="Disbursement Performance"
@@ -140,19 +160,21 @@
 
     <!-- Funding Register -->
 
-    <VBox spacing="12"
+    <VBox spacing="9"
           VBox.vgrow="ALWAYS"
           styleClass="funding-register">
 
         <HBox alignment="CENTER_LEFT">
 
-            <VBox spacing="3">
+            <VBox spacing="2">
+
                 <Label text="Funding Register"
                        styleClass="section-title"/>
 
                 <Label fx:id="lblResultCount"
                        text="0 funding records"
                        styleClass="section-subtitle"/>
+
             </VBox>
 
             <Region HBox.hgrow="ALWAYS"/>
@@ -167,7 +189,8 @@
 
         <!-- Filters -->
 
-        <HBox spacing="10" alignment="CENTER_LEFT">
+        <HBox spacing="10"
+              alignment="CENTER_LEFT">
 
             <TextField fx:id="txtSearch"
                        promptText="Search project or donor..."
@@ -187,8 +210,8 @@
 
         <TableView fx:id="fundingTable"
                    VBox.vgrow="ALWAYS"
-                   minHeight="180"
-                   fixedCellSize="48">
+                   minHeight="140"
+                   fixedCellSize="40">
 
             <columns>
 

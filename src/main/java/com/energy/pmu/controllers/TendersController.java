@@ -251,51 +251,53 @@ public void initialize() {
 
     private void setupDeadlineColumn() {
 
-        colDeadline.setCellFactory(column ->
-                new TableCell<Tender, String>() {
+    colDeadline.setCellFactory(column ->
+            new TableCell<Tender, String>() {
 
-            @Override
-            protected void updateItem(String value, boolean empty) {
+        @Override
+        protected void updateItem(String value, boolean empty) {
 
-                super.updateItem(value, empty);
+            super.updateItem(value, empty);
 
-                setText(null);
-                setStyle("");
+            setText(null);
+            setStyle("");
 
-                if (empty || value == null) {
-                    return;
-                }
+            getStyleClass().removeAll(
+                    "deadline-overdue",
+                    "deadline-upcoming"
+            );
 
-                setText(value);
+            if (empty || value == null) {
+                return;
+            }
 
-                Tender tender = getTableRow().getItem();
+            setText(value);
 
-                if (tender == null) {
-                    return;
-                }
+            Tender tender = getTableRow() == null
+                    ? null : getTableRow().getItem();
 
-                LocalDate deadline = tender.getSubmissionDeadline();
+            if (tender == null) {
+                return;
+            }
 
-                if (deadline != null
-                        && "Published".equals(tender.getTenderStatus())) {
+            LocalDate deadline = tender.getSubmissionDeadline();
 
-                    if (deadline.isBefore(LocalDate.now())) {
+            if (deadline != null
+                    && "Published".equals(tender.getTenderStatus())) {
 
-                        setStyle(
-                                "-fx-text-fill: #DC2626;"
-                                + "-fx-font-weight: bold;");
+                if (deadline.isBefore(LocalDate.now())) {
 
-                    } else if (!deadline.isAfter(
-                            LocalDate.now().plusDays(7))) {
+                    getStyleClass().add("deadline-overdue");
 
-                        setStyle(
-                                "-fx-text-fill: #D97706;"
-                                + "-fx-font-weight: bold;");
-                    }
+                } else if (!deadline.isAfter(
+                        LocalDate.now().plusDays(7))) {
+
+                    getStyleClass().add("deadline-upcoming");
                 }
             }
-        });
-    }
+        }
+    });
+}
 
     private void setupActionsColumn() {
 

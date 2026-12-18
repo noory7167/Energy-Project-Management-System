@@ -115,3 +115,104 @@
     -fx-pref-height: 260px;
     -fx-max-height: 260px;
 }
+/* ================= COMPACT LAYOUT ================= */
+
+.main-layout .top-bar {
+    -fx-min-height: 56px;
+    -fx-pref-height: 56px;
+    -fx-max-height: 56px;
+    -fx-spacing: 10px;
+}
+
+.main-layout .mast {
+    -fx-padding: 0 14 0 0;
+}
+
+.main-layout .mast .brand-icon {
+    -fx-min-width: 34px;
+    -fx-pref-width: 34px;
+    -fx-max-width: 34px;
+    -fx-min-height: 34px;
+    -fx-pref-height: 34px;
+    -fx-max-height: 34px;
+}
+
+.main-layout .mast .wordmark {
+    -fx-font-size: 19px;
+}
+
+.main-layout .top-bar .page-title {
+    -fx-font-size: 19px;
+}
+
+.main-layout .top-bar .page-subtitle {
+    -fx-font-size: 11px;
+}
+
+.main-layout .ribbon .nav-button {
+    -fx-min-height: 34px;
+    -fx-pref-height: 34px;
+    -fx-max-height: 34px;
+    -fx-font-size: 12px;
+}
+
+/* Dashboard */
+
+.portfolio .landscape {
+    -fx-min-height: 180px;
+-fx-pref-height: 180px;
+-fx-max-height: 180px;
+}
+
+.portfolio .veil {
+    -fx-padding: 12 26;
+}
+
+.portfolio .veil .energy-hero-title {
+    -fx-font-size: 34px;
+}
+
+.portfolio .metric {
+    -fx-padding: 10 16;
+}
+
+.portfolio .metric .kpi-value {
+    -fx-font-size: 29px;
+}
+
+.portfolio .metric .kpi-title {
+    -fx-font-size: 12px;
+}
+
+.portfolio .paper .section-title {
+    -fx-font-size: 21px;
+}
+
+.portfolio .paper .funding-percentage {
+    -fx-font-size: 32px;
+}
+/* Compact Dashboard */
+
+.portfolio .metric .kpi-value {
+    -fx-font-size: 30px;
+}
+
+.portfolio .ledger .funding-percentage {
+    -fx-font-size: 36px;
+}
+
+.portfolio .headline {
+    -fx-font-size: 23px;
+}
+
+.portfolio .story-title {
+    -fx-font-size: 18px;
+}
+
+.portfolio .metric {
+    -fx-padding: 6 12;
+}
+
+.portfolio .alert-row {
+    -fx-padding: 8 10;
+}

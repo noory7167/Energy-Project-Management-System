@@ -7,20 +7,20 @@
 <VBox xmlns="http://javafx.com/javafx/21"
       xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.energy.pmu.controllers.ActivitiesController"
-      spacing="14"
+      spacing="10"
       styleClass="activities-page">
 
     <padding>
-        <Insets top="18" right="18"
-                bottom="18" left="18"/>
+        <Insets top="14" right="14"
+                bottom="14" left="14"/>
     </padding>
 
     <!-- Hero Banner -->
 
-    <VBox  fx:id="activitiesHero"
-        spacing="7"
-          minHeight="130"
-          prefHeight="130"
+    <VBox fx:id="activitiesHero"
+          spacing="7"
+          minHeight="110"
+          prefHeight="110"
           styleClass="activities-hero">
 
         <Label text="PROJECT MONITORING &amp; EVALUATION"
@@ -37,7 +37,7 @@
 
     <!-- Search and Filters -->
 
-    <VBox spacing="12"
+    <VBox spacing="8"
           styleClass="activities-toolbar">
 
         <HBox alignment="CENTER_LEFT"
@@ -98,7 +98,7 @@
 
             <!-- Left: Activity Timeline -->
 
-            <VBox spacing="12"
+            <VBox spacing="8"
                   minWidth="260"
                   styleClass="activity-timeline-panel">
 
@@ -141,7 +141,7 @@
 
             <!-- Right: Activity Details -->
 
-            <VBox spacing="12"
+            <VBox spacing="8"
                   minWidth="340"
                   styleClass="activity-details-panel">
 
@@ -171,7 +171,7 @@
                     <VBox fx:id="detailsContent"
                           visible="false"
                           managed="false"
-                          spacing="12">
+                          spacing="8">
 
                         <HBox alignment="CENTER_LEFT"
                               spacing="10">
@@ -203,12 +203,12 @@
 
                             <content>
 
-                                <VBox spacing="16">
+                                <VBox spacing="12">
 
                                     <!-- General Information -->
 
                                     <GridPane hgap="20"
-                                              vgap="12">
+                                              vgap="8">
 
                                         <columnConstraints>
 
@@ -240,6 +240,8 @@
                                                styleClass="activity-info-value"/>
 
                                     </GridPane>
+
+                                    <!-- Description -->
 
                                     <VBox spacing="7">
 

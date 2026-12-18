@@ -7,23 +7,26 @@
 <VBox xmlns="http://javafx.com/javafx/21"
       xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.energy.pmu.controllers.TendersController"
-      spacing="16"
+      spacing="10"
       styleClass="tenders-page"
       stylesheets="@../com/energy/pmu/styles/theme.css">
 
     <padding>
-        <Insets top="18" right="20" bottom="18" left="20"/>
+        <Insets top="14" right="14" bottom="14" left="14"/>
     </padding>
 
     <!-- Hero Banner -->
 
     <HBox alignment="CENTER_LEFT"
-          minHeight="140"
-          prefHeight="140"
-          spacing="20"
+          minHeight="110"
+          prefHeight="110"
+          maxHeight="110"
+          spacing="16"
           styleClass="tenders-hero">
 
-        <VBox spacing="7" HBox.hgrow="ALWAYS">
+        <VBox spacing="5"
+              alignment="CENTER_LEFT"
+              HBox.hgrow="ALWAYS">
 
             <Label text="PROCUREMENT &amp; CONTRACTING"
                    styleClass="tenders-eyebrow"/>
@@ -41,7 +44,7 @@
 
     <!-- Procurement Workflow -->
 
-    <VBox spacing="12"
+    <VBox spacing="7"
           styleClass="tender-workflow">
 
         <HBox alignment="CENTER_LEFT">
@@ -63,7 +66,7 @@
 
             <VBox fx:id="cardPreparation"
                   alignment="TOP_CENTER"
-                  spacing="7"
+                  spacing="4"
                   minWidth="105"
                   styleClass="workflow-step">
 
@@ -98,7 +101,7 @@
 
             <VBox fx:id="cardPublished"
                   alignment="TOP_CENTER"
-                  spacing="7"
+                  spacing="4"
                   minWidth="105"
                   styleClass="workflow-step">
 
@@ -133,7 +136,7 @@
 
             <VBox fx:id="cardEvaluation"
                   alignment="TOP_CENTER"
-                  spacing="7"
+                  spacing="4"
                   minWidth="130"
                   styleClass="workflow-step">
 
@@ -168,7 +171,7 @@
 
             <VBox fx:id="cardAwarded"
                   alignment="TOP_CENTER"
-                  spacing="7"
+                  spacing="4"
                   minWidth="105"
                   styleClass="workflow-step">
 
@@ -200,13 +203,13 @@
 
     <!-- Tender Register -->
 
-    <VBox spacing="12"
+    <VBox spacing="8"
           VBox.vgrow="ALWAYS"
           styleClass="tender-register">
 
         <HBox alignment="CENTER_LEFT" spacing="10">
 
-            <VBox spacing="4">
+            <VBox spacing="2">
 
                 <Label text="Tender Register"
                        styleClass="section-title"/>
@@ -239,7 +242,8 @@
 
             <ComboBox fx:id="cmbStatus"
                       prefWidth="165"
-                      promptText="All Statuses"/>
+                      promptText="All Statuses"
+                      styleClass="project-filter"/>
 
             <Button text="Reset"
                     onAction="#handleReset"
@@ -254,6 +258,7 @@
         <TableView fx:id="tblTenders"
                    VBox.vgrow="ALWAYS"
                    minHeight="180"
+                   fixedCellSize="40"
                    styleClass="tender-table">
 
             <columnResizePolicy>

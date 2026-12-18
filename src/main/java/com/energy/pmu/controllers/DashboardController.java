@@ -531,7 +531,7 @@ colStatus.setPrefWidth(220);
         });
         for (int i=0; i<40; i++) {
             javafx.scene.layout.Region tick = new javafx.scene.layout.Region();
-            tick.setPrefSize(4,18);
+            tick.setPrefSize(4,12);
             HBox.setHgrow(tick, javafx.scene.layout.Priority.ALWAYS);
             tick.getStyleClass().add("tick");
             meter.getChildren().add(tick);
@@ -544,10 +544,12 @@ colStatus.setPrefWidth(220);
             HBox line = new HBox(14);
             line.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
             line.getStyleClass().add("story");
-            line.setMinHeight(80);
+            line.setMinHeight(56);
+            line.setPrefHeight(56);
             Label index = caption(String.format(java.util.Locale.ROOT, "%02d",
                     stories.getChildren().size()+1), "detail");
             index.setStyle("-fx-font-family: 'Times New Roman'; -fx-font-size: 30px; -fx-text-fill: #AC803A;");
+
             index.setMinWidth(42);
             Label area = caption(project.getArea(), "detail");
             setAlertIcon(area, Feather.MAP_PIN, "#AC803A", 14);
