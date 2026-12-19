@@ -4,7 +4,7 @@ package com.energy.pmu.controllers;
 import com.energy.pmu.dao.TenderDAO;
 import com.energy.pmu.models.Project;
 import com.energy.pmu.models.Tender;
-
+import com.energy.pmu.App;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
@@ -640,7 +640,9 @@ if (workspaceProject == null) {
                             "/fxml/TenderDetails.fxml"));
 
             Parent root = loader.load();
-
+            if (App.isDarkMode()) {
+    root.getStyleClass().add("dark-mode");
+}
             TenderDetailsController controller =
                     loader.getController();
 
@@ -686,6 +688,9 @@ if (workspaceProject == null) {
                         .toExternalForm());
 
         pane.getStyleClass().add("org-dialog");
+        if (App.isDarkMode()) {
+    pane.getStyleClass().add("dark-mode");
+}
 
         ButtonType saveType = new ButtonType(
                 editing ? "Save Changes" : "Create Tender",

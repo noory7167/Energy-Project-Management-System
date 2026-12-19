@@ -350,18 +350,23 @@ public class OrganizationsController {
 
     private void styleDialog(Dialog<?> d) {
 
-        d.initOwner(cards.getScene().getWindow());
+    d.initOwner(cards.getScene().getWindow());
 
-        d.getDialogPane().getStylesheets().add(
-                getClass().getResource(
-                        "/com/energy/pmu/styles/theme.css")
-                        .toExternalForm());
+    DialogPane pane = d.getDialogPane();
 
-        d.getDialogPane().getStyleClass().add(
-                "org-dialog");
+    pane.getStylesheets().add(
+            getClass().getResource(
+                    "/com/energy/pmu/styles/theme.css")
+                    .toExternalForm());
 
-        d.setResizable(true);
+    pane.getStyleClass().add("org-dialog");
+
+    if (com.energy.pmu.App.isDarkMode()) {
+        pane.getStyleClass().add("dark-mode");
     }
+
+    d.setResizable(true);
+}
 
     private Label heading(String s) {
 

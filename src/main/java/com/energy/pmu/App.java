@@ -1,11 +1,13 @@
-
 package com.energy.pmu;
 
 import javafx.application.Application;
+import javafx.application.Platform;
+import javafx.collections.ListChangeListener;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import javafx.stage.Window;
 
 import java.io.IOException;
 import java.util.prefs.Preferences;
@@ -24,6 +26,8 @@ public class App extends Application {
     public void start(Stage stage) throws IOException {
 
         scene = new Scene(loadFXML("login"), 1200, 750);
+
+        setupWindowThemeListener();
 
         applyTheme();
 
@@ -58,23 +62,67 @@ public class App extends Application {
         applyTheme();
     }
 
+    private static void setupWindowThemeListener() {
+
+        Window.getWindows().addListener(
+                (ListChangeListener<Window>) change -> {
+
+            while (change.next()) {
+
+                if (change.wasAdded()) {
+
+                    for (Window window : change.getAddedSubList()) {
+
+                        Platform.runLater(() ->
+                                applyThemeToWindow(window)
+                        );
+                    }
+                }
+            }
+        });
+    }
+
     private static void applyTheme() {
 
-    if (scene == null) {
-        return;
+        if (scene != null) {
+
+            applyThemeToScene(scene);
+        }
+
+        for (Window window : Window.getWindows()) {
+
+            applyThemeToWindow(window);
+        }
     }
 
-    Parent root = scene.getRoot();
+    private static void applyThemeToWindow(Window window) {
 
-    root.getStyleClass().remove("dark-mode");
+        if (window == null || window.getScene() == null) {
+            return;
+        }
 
-    if (darkMode) {
-        root.getStyleClass().add("dark-mode");
+        applyThemeToScene(window.getScene());
     }
 
-    root.applyCss();
-    root.requestLayout();
-}
+    private static void applyThemeToScene(Scene targetScene) {
+
+        if (targetScene == null || targetScene.getRoot() == null) {
+            return;
+        }
+
+        Parent root = targetScene.getRoot();
+
+        root.getStyleClass().remove("dark-mode");
+
+        if (darkMode) {
+
+            root.getStyleClass().add("dark-mode");
+        }
+
+        root.applyCss();
+        root.requestLayout();
+    }
+
     private static Parent loadFXML(String fxml)
             throws IOException {
 

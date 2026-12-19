@@ -1,0 +1,183 @@
+/* =========================================
+   EPMS - LOGIN PAGE
+   ========================================= */
+
+.login-page {
+    -fx-background-image: url("images/solar.png");
+    -fx-background-size: cover;
+    -fx-background-position: center center;
+    -fx-background-repeat: no-repeat;
+    -fx-background-color: #123D43;
+    -fx-font-family: "Segoe UI";
+}
+
+/* Background overlay */
+
+.login-overlay {
+    -fx-background-color: linear-gradient(
+        to right,
+        rgba(9, 35, 40, 0.60),
+        rgba(9, 35, 40, 0.12)
+    );
+}
+
+/* Project identity */
+
+.login-brand {
+    -fx-padding: 25;
+}
+
+.login-eyebrow {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #E8C98D;
+}
+
+.login-project-title {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 43px;
+    -fx-font-weight: normal;
+    -fx-text-fill: #FFF9F1;
+}
+
+.login-gold-line {
+    -fx-background-color: #BC9454;
+}
+
+.login-brand-subtitle {
+    -fx-font-size: 16px;
+    -fx-text-fill: #E3EFED;
+}
+
+/* Login card */
+
+.login-card {
+    -fx-background-color: #F8F7F2;
+    -fx-background-radius: 7;
+    -fx-border-color: #DFD4C4;
+    -fx-border-radius: 7;
+    -fx-border-width: 1;
+    -fx-padding: 32;
+    -fx-effect: dropshadow(
+        gaussian, rgba(0, 0, 0, 0.18),
+        24, 0.08, 0, 5
+    );
+}
+
+.login-card-eyebrow {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #9B753A;
+}
+
+.login-title {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 32px;
+    -fx-font-weight: normal;
+    -fx-text-fill: #075563;
+}
+
+.login-subtitle {
+    -fx-font-size: 13px;
+    -fx-text-fill: #526669;
+}
+
+.login-card .separator .line {
+    -fx-border-color: #DFD4C4;
+    -fx-border-width: 1 0 0 0;
+}
+
+/* Input fields */
+
+.login-field-label {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #233F40;
+}
+
+.login-field-container {
+    -fx-background-color: #FFFEFA;
+    -fx-background-radius: 5;
+    -fx-border-color: #D8D2C6;
+    -fx-border-radius: 5;
+    -fx-border-width: 1;
+    -fx-padding: 0 12 0 0;
+    -fx-min-height: 44;
+}
+
+.login-field-container:focus-within {
+    -fx-border-color: #B58A48;
+}
+
+.login-card .login-field {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-background-insets: 0;
+    -fx-font-size: 13px;
+    -fx-text-fill: #233F40;
+    -fx-prompt-text-fill: #859291;
+    -fx-padding: 12;
+    -fx-effect: null;
+}
+
+/* Remember username */
+
+.login-card .login-remember {
+    -fx-font-size: 12px;
+    -fx-text-fill: #526669;
+    -fx-cursor: hand;
+}
+
+.login-remember .box {
+    -fx-background-color: #FFFEFA;
+    -fx-border-color: #B8C3BE;
+    -fx-border-radius: 3;
+    -fx-background-radius: 3;
+}
+
+.login-remember:selected .box {
+    -fx-background-color: #075563;
+    -fx-border-color: #075563;
+}
+
+.login-remember:selected .mark {
+    -fx-background-color: white;
+}
+
+/* Sign in button */
+
+.login-card .login-sign-in {
+    -fx-background-color: #075563;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 5;
+    -fx-border-radius: 5;
+    -fx-min-height: 44;
+    -fx-cursor: hand;
+}
+
+.login-card .login-sign-in:hover {
+    -fx-background-color: #126B70;
+}
+
+.login-card .login-sign-in:pressed {
+    -fx-background-color: #093D45;
+}
+
+.login-card .login-sign-in:focused {
+    -fx-border-color: #BC9454;
+    -fx-border-width: 1;
+}
+
+/* Messages and footer */
+
+.login-error {
+    -fx-font-size: 12px;
+    -fx-text-fill: #B63C36;
+}
+
+.login-footer {
+    -fx-font-size: 11px;
+    -fx-text-fill: #71817E;
+}

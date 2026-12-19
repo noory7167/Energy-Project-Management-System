@@ -1,51 +1,293 @@
+/* =========================================
+   EPMS - MY PROFILE
+   ========================================= */
+
 #epmsProfile {
- -pf-bg: #fff9f1;
- -pf-card: #fffefa;
- -pf-ink: #142d49;
- -pf-title: #075563;
- -pf-note: #526669;
- -pf-line: #ded6c6;
+    -pf-bg: #F8F7F2;
+    -pf-card: #FFFEFA;
+    -pf-ink: #233F40;
+    -pf-title: #075563;
+    -pf-note: #526669;
+    -pf-line: #DFD4C4;
+    -pf-tint: #F2EDE3;
+
+    -fx-background-color: -pf-bg;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
 }
+
 .dark-mode #epmsProfile {
- -pf-bg: #101820;
- -pf-card: #1c2935;
- -pf-ink: #fff9f1;
- -pf-title: #8cddd1;
- -pf-note: #c1ccd6;
- -pf-line: #455965;
+    -pf-bg: #122526;
+    -pf-card: #193032;
+    -pf-ink: #E3EFED;
+    -pf-title: #A3DCD3;
+    -pf-note: #B7CDC8;
+    -pf-line: #405758;
+    -pf-tint: #253D3E;
 }
-#epmsProfile > .viewport, #epmsProfile .dashboard-content { -fx-background-color: -pf-bg; }
-#epmsProfile .dashboard-content { -fx-padding: 18 22; }
-#epmsProfile .account-banner {
- -fx-background-color: linear-gradient(to right,#093d45,#12615e);
- -fx-background-radius: 6;
- -fx-border-color: transparent transparent #bc9454 transparent;
- -fx-border-width: 0 0 2 0;
- -fx-padding: 22 26;
- -fx-min-height: 134;
+
+/* ================= BACKGROUND ================= */
+
+#epmsProfile > .viewport,
+#epmsProfile .profile-background {
+    -fx-background-color: -pf-bg;
 }
-#epmsProfile .account-avatar { -fx-background-color: #fff9f1; -fx-background-radius: 60; -fx-border-color: #e8c98d; -fx-border-radius: 60; -fx-border-width: 2; }
-#epmsProfile .account-initials { -fx-font-family: Georgia; -fx-text-fill: #075563; -fx-font-size: 28px; }
-#epmsProfile .account-banner-name { -fx-font-family: Georgia; -fx-font-weight: normal; -fx-font-size: 29px; -fx-text-fill: white; }
-#epmsProfile .account-banner-caption { -fx-text-fill: #ffe0a6; }
-#epmsProfile .account-banner-subtitle { -fx-text-fill: #edf8f6; }
-#epmsProfile .account-role { -fx-background-color: #e8c98d; -fx-text-fill: #142d49; -fx-padding: 6 14; -fx-background-radius: 18; }
-#epmsProfile .account-card {
- -fx-background-color: -pf-card; -fx-border-color: -pf-line;
- -fx-border-radius: 7; -fx-background-radius: 7; -fx-padding: 18 22; -fx-effect: null;
+
+#epmsProfile .profile-background {
+    -fx-padding: 24 30 30 30;
 }
-#epmsProfile .account-section-title { -fx-font-family: Georgia; -fx-font-weight: normal; -fx-font-size: 21px; -fx-text-fill: -pf-title; }
-#epmsProfile .section-subtitle { -fx-text-fill: -pf-note; }
-#epmsProfile .account-field-label { -fx-text-fill: -pf-ink; }
-#epmsProfile .separator .line { -fx-border-color: -pf-line; -fx-border-width: 1 0 0 0; }
-#epmsProfile .account-field, #epmsProfile .secondary-button {
- -fx-background-color: -pf-card; -fx-text-fill: -pf-ink; -fx-border-color: -pf-line;
- -fx-border-radius: 5; -fx-background-radius: 5; -fx-prompt-text-fill: -pf-note;
+
+#epmsProfile .profile-container {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
 }
-#epmsProfile .account-field:readonly { -fx-background-color: -pf-bg; -fx-opacity: 1; }
-#epmsProfile .secondary-button:hover, #epmsProfile .secondary-button:focused, #epmsProfile .account-field:focused { -fx-border-color: #b58a48; }
-#epmsProfile #btnEdit { -fx-background-color: #e8c98d; -fx-text-fill: #142d49; }
-#epmsProfile #btnEdit:hover { -fx-background-color: #f5ddae; }
-#epmsProfile .primary-button { -fx-background-color: #075563; -fx-text-fill: white; -fx-background-radius: 5; }
-#epmsProfile .primary-button:hover { -fx-background-color: #142d49; }
-#epmsProfile .primary-button:focused { -fx-effect: dropshadow(gaussian,#bd9656,5,0.7,0,0); }
+
+/* ================= PAGE HEADING ================= */
+
+#epmsProfile .profile-eyebrow {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #A47B3C;
+}
+
+.dark-mode #epmsProfile .profile-eyebrow {
+    -fx-text-fill: #E8C98D;
+}
+
+#epmsProfile .profile-page-title {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 32px;
+    -fx-font-weight: normal;
+    -fx-text-fill: -pf-title;
+}
+
+/* ================= EMPLOYEE CARD ================= */
+
+#epmsProfile .profile-identity {
+    -fx-background-color: #10494D;
+    -fx-background-radius: 6;
+    -fx-border-color: transparent transparent #BC9454 transparent;
+    -fx-border-width: 0 0 3 0;
+    -fx-border-radius: 6;
+    -fx-padding: 26 18;
+    -fx-spacing: 14;
+}
+
+.dark-mode #epmsProfile .profile-identity {
+    -fx-background-color: #203D3E;
+}
+
+/* ================= AVATAR ================= */
+
+#epmsProfile .account-avatar,
+.dark-mode #epmsProfile .account-avatar {
+    -fx-background-color: #F8F7F2;
+    -fx-background-radius: 50;
+    -fx-border-color: #E8C98D;
+    -fx-border-radius: 50;
+    -fx-border-width: 2;
+}
+
+#epmsProfile .account-initials,
+.dark-mode #epmsProfile .account-initials {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 34px;
+    -fx-font-weight: normal;
+    -fx-text-fill: #075563;
+}
+
+/* ================= IDENTITY TEXT ================= */
+
+#epmsProfile .account-banner-caption,
+.dark-mode #epmsProfile .account-banner-caption {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #E8C98D;
+}
+
+#epmsProfile .account-banner-name,
+.dark-mode #epmsProfile .account-banner-name {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 27px;
+    -fx-font-weight: normal;
+    -fx-text-fill: #FFFFFF;
+}
+
+#epmsProfile .account-banner-subtitle,
+.dark-mode #epmsProfile .account-banner-subtitle {
+    -fx-font-size: 13px;
+    -fx-text-fill: #D5E8E4;
+}
+
+#epmsProfile .account-role,
+.dark-mode #epmsProfile .account-role {
+    -fx-background-color: #E8C98D;
+    -fx-text-fill: #20383B;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 8 12;
+    -fx-background-radius: 4;
+    -fx-alignment: center;
+}
+
+/* ================= CONTENT PANELS ================= */
+
+#epmsProfile .profile-panel,
+.dark-mode #epmsProfile .profile-panel {
+    -fx-background-color: -pf-card;
+    -fx-border-color: -pf-line;
+    -fx-border-width: 1;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 22;
+    -fx-effect: null;
+}
+
+#epmsProfile .account-section-title,
+.dark-mode #epmsProfile .account-section-title {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 23px;
+    -fx-font-weight: normal;
+    -fx-text-fill: -pf-title;
+}
+
+#epmsProfile .section-subtitle,
+.dark-mode #epmsProfile .section-subtitle {
+    -fx-font-size: 12px;
+    -fx-text-fill: -pf-note;
+}
+
+#epmsProfile .account-field-label,
+.dark-mode #epmsProfile .account-field-label {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -pf-ink;
+}
+
+/* ================= INPUT FIELDS ================= */
+
+#epmsProfile .account-field,
+.dark-mode #epmsProfile .account-field {
+    -fx-background-color: -pf-card;
+    -fx-text-fill: -pf-ink;
+    -fx-prompt-text-fill: -pf-note;
+    -fx-border-color: -pf-line;
+    -fx-border-width: 1;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+    -fx-font-size: 13px;
+    -fx-padding: 10 12;
+    -fx-min-height: 42;
+    -fx-pref-height: 42;
+    -fx-highlight-fill: #075563;
+    -fx-highlight-text-fill: white;
+}
+
+#epmsProfile .account-field:readonly,
+.dark-mode #epmsProfile .account-field:readonly {
+    -fx-background-color: -pf-bg;
+    -fx-opacity: 1;
+}
+
+#epmsProfile .account-field:focused,
+.dark-mode #epmsProfile .account-field:focused {
+    -fx-border-color: #B58A48;
+    -fx-effect: null;
+}
+
+/* ================= ACCESS NOTE ================= */
+
+#epmsProfile .profile-note,
+.dark-mode #epmsProfile .profile-note {
+    -fx-background-color: -pf-tint;
+    -fx-border-color: transparent transparent transparent #BC9454;
+    -fx-border-width: 0 0 0 3;
+    -fx-padding: 12 14;
+    -fx-background-radius: 3;
+}
+
+/* ================= SEPARATORS ================= */
+
+#epmsProfile .separator .line,
+.dark-mode #epmsProfile .separator .line {
+    -fx-border-color: -pf-line;
+    -fx-border-width: 1 0 0 0;
+}
+
+/* ================= SECONDARY BUTTONS ================= */
+
+#epmsProfile .secondary-button,
+.dark-mode #epmsProfile .secondary-button {
+    -fx-background-color: -pf-card;
+    -fx-text-fill: -pf-title;
+    -fx-border-color: -pf-line;
+    -fx-border-width: 1;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 9 15;
+    -fx-min-height: 36;
+    -fx-cursor: hand;
+}
+
+#epmsProfile .secondary-button:hover,
+.dark-mode #epmsProfile .secondary-button:hover {
+    -fx-background-color: -pf-tint;
+    -fx-border-color: #B58A48;
+}
+
+/* ================= EDIT BUTTON ================= */
+
+#epmsProfile #btnEdit,
+.dark-mode #epmsProfile #btnEdit {
+    -fx-background-color: #E8C98D;
+    -fx-text-fill: #20383B;
+    -fx-border-color: #D3B47B;
+    -fx-background-radius: 5;
+    -fx-border-radius: 5;
+}
+
+#epmsProfile #btnEdit:hover,
+.dark-mode #epmsProfile #btnEdit:hover {
+    -fx-background-color: #F5DDAE;
+}
+
+/* ================= PRIMARY BUTTONS ================= */
+
+#epmsProfile .primary-button,
+.dark-mode #epmsProfile .primary-button {
+    -fx-background-color: #075563;
+    -fx-text-fill: white;
+    -fx-background-radius: 5;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 9 15;
+    -fx-min-height: 36;
+    -fx-cursor: hand;
+}
+
+#epmsProfile .primary-button:hover,
+.dark-mode #epmsProfile .primary-button:hover {
+    -fx-background-color: #106E70;
+}
+
+/* ================= BUTTON FOCUS ================= */
+
+#epmsProfile .button:focused {
+    -fx-border-color: #BD9656;
+    -fx-border-width: 1;
+    -fx-border-radius: 5;
+}
+
+/* ================= SCROLLBAR ================= */
+
+#epmsProfile .scroll-bar:vertical {
+    -fx-background-color: -pf-bg;
+    -fx-pref-width: 9;
+}
+
+#epmsProfile .scroll-bar .thumb {
+    -fx-background-color: -pf-line;
+    -fx-background-radius: 5;
+}

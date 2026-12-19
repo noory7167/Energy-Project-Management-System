@@ -48,7 +48,7 @@ public class NotificationsController {
     private void initialize() {
 
         lblBellIcon.setGraphic(
-                createIcon(Feather.BELL, "#FFFFFF", 30));
+                createIcon(Feather.BELL, "#FFFFFF", 23));
 
         btnRefresh.setGraphic(
                 createIcon(Feather.REFRESH_CW,
@@ -210,169 +210,164 @@ public class NotificationsController {
     }
 
     private HBox createNotificationCard(
-            Notification notification) {
+        Notification notification) {
 
-        boolean read = service.isRead(notification);
+    boolean read = service.isRead(notification);
 
-        String color;
-        String background;
-        Feather icon;
+    String color;
+    String priorityClass;
+    Feather icon;
 
-        switch (notification.getPriority()) {
+    switch (notification.getPriority()) {
 
-            case "Urgent":
+        case "Urgent":
+            color = "#AD3633";
+            priorityClass = "notice-urgent";
+            icon = Feather.ALERT_CIRCLE;
+            break;
 
-                color = "#DC2626";
-                background = "#FEE2E2";
-                icon = Feather.ALERT_CIRCLE;
-                break;
+        case "Warning":
+            color = "#895B16";
+            priorityClass = "notice-warning";
+            icon = Feather.CLOCK;
+            break;
 
-            case "Warning":
+        default:
+            color = "#356D8B";
+            priorityClass = "notice-info";
+            icon = Feather.INFO;
+            break;
+    }
 
-                color = "#D97706";
-                background = "#FFF4DB";
-                icon = Feather.CLOCK;
-                break;
+    HBox card = new HBox(11);
 
-            default:
+    card.setAlignment(Pos.CENTER_LEFT);
 
-                color = "#3478BD";
-                background = "#E8F1FC";
-                icon = Feather.INFO;
-                break;
+    card.getStyleClass().add("notification-item");
+
+    if (!read) {
+        card.getStyleClass().add("notification-unread");
+    }
+
+    StackPane iconBox = new StackPane();
+
+    iconBox.setMinSize(36, 36);
+    iconBox.setPrefSize(36, 36);
+    iconBox.setMaxSize(36, 36);
+
+    iconBox.getStyleClass().addAll(
+            "notice-icon-box",
+            priorityClass);
+
+    iconBox.getChildren().add(
+            createIcon(icon, color, 19));
+
+    Label title = new Label(
+            notification.getTitle());
+
+    title.getStyleClass().add(
+            "notification-item-title");
+
+    title.setWrapText(true);
+
+    Label project = new Label(
+            notification.getProjectName());
+
+    project.getStyleClass().add(
+            "notification-item-description");
+
+    project.setWrapText(true);
+
+    Label date = new Label(
+            notification.getMessage()
+            + " | "
+            + notification.getDueDate());
+
+    date.getStyleClass().addAll(
+            "notification-date",
+            priorityClass);
+
+    date.setWrapText(true);
+
+    Label category = new Label(
+            notification.getCategory());
+
+    category.getStyleClass().add(
+            "notification-category");
+
+    HBox metadata = new HBox(
+            7, category, date);
+
+    metadata.setAlignment(Pos.CENTER_LEFT);
+
+    VBox details = new VBox(
+            3, title, project, metadata);
+
+    HBox.setHgrow(details, Priority.ALWAYS);
+
+    Button btnRead = new Button(
+            read ? "Mark unread" : "Mark read");
+
+    btnRead.getStyleClass().add(
+            "notification-action");
+
+    btnRead.setOnAction(e -> {
+
+        if (service.isRead(notification)) {
+
+            service.markAsUnread(notification);
+
+        } else {
+
+            service.markAsRead(notification);
         }
 
-        HBox card = new HBox(16);
+        updateStatistics();
 
-        card.setAlignment(Pos.CENTER_LEFT);
+        renderNotifications();
 
-        card.getStyleClass().add(
-                "notification-item");
+        refreshBell();
+    });
 
-        if (!read) {
+    Button btnOpen = new Button("View Project");
 
-            card.getStyleClass().add(
-                    "notification-unread");
-        }
+    btnOpen.getStyleClass().add(
+            "notification-action");
 
-        StackPane iconBox = new StackPane();
+    btnOpen.setGraphic(
+            createIcon(Feather.ARROW_RIGHT,
+                    "#168B70", 12));
 
-        iconBox.setMinSize(48, 48);
-        iconBox.setPrefSize(48, 48);
-        iconBox.setMaxSize(48, 48);
+    btnOpen.setOnAction(e -> {
 
-        iconBox.setStyle(
-                "-fx-background-color: "
-                + background
-                + "; -fx-background-radius: 10;");
+        MainLayoutController main =
+                MainLayoutController.getInstance();
 
-        iconBox.getChildren().add(
-                createIcon(icon, color, 23));
+        if (main != null) {
 
-        Label title = new Label(
-                notification.getTitle());
-
-        title.getStyleClass().add(
-                "notification-item-title");
-
-        title.setWrapText(true);
-
-        Label project = new Label(
-                notification.getProjectName());
-
-        project.getStyleClass().add(
-                "notification-item-description");
-
-        project.setWrapText(true);
-
-        Label date = new Label(
-                notification.getMessage()
-                + " | "
-                + notification.getDueDate());
-
-        date.setStyle(
-                "-fx-font-size: 12px;"
-                + "-fx-font-weight: bold;"
-                + "-fx-text-fill: "
-                + color + ";");
-
-        Label category = new Label(
-                notification.getCategory());
-
-        category.getStyleClass().add(
-                "notification-category");
-
-        HBox metadata = new HBox(10, category, date);
-
-        metadata.setAlignment(Pos.CENTER_LEFT);
-
-        VBox details = new VBox(
-                7, title, project, metadata);
-
-        HBox.setHgrow(details, Priority.ALWAYS);
-
-        Button btnRead = new Button(
-                read ? "Mark unread" : "Mark read");
-
-        btnRead.getStyleClass().add(
-                "notification-action");
-
-        btnRead.setOnAction(e -> {
-
-            if (service.isRead(notification)) {
-
-                service.markAsUnread(notification);
-
-            } else {
-
-                service.markAsRead(notification);
-            }
+            service.markAsRead(notification);
 
             updateStatistics();
 
             renderNotifications();
 
             refreshBell();
-        });
 
-        Button btnOpen = new Button("View Project");
+            main.openProjectWorkspace(
+                    notification.getProjectId());
+        }
+    });
 
-        btnOpen.getStyleClass().add(
-                "notification-action");
+    VBox actions = new VBox(
+            2, btnOpen, btnRead);
 
-        btnOpen.setGraphic(
-                createIcon(Feather.ARROW_RIGHT,
-                        "#168B70", 14));
+    actions.setAlignment(Pos.CENTER_RIGHT);
 
-        btnOpen.setOnAction(e -> {
+    card.getChildren().addAll(
+            iconBox, details, actions);
 
-            MainLayoutController main =
-                    MainLayoutController.getInstance();
-
-            if (main != null) {
-
-                service.markAsRead(notification);
-
-                updateStatistics();
-
-                renderNotifications();
-
-                refreshBell();
-
-                main.openProjectWorkspace(
-                        notification.getProjectId());
-            }
-        });
-
-        VBox actions = new VBox(8, btnOpen, btnRead);
-
-        actions.setAlignment(Pos.CENTER_RIGHT);
-
-        card.getChildren().addAll(
-                iconBox, details, actions);
-
-        return card;
-    }
+    return card;
+}
 
     private VBox createEmptyState() {
 

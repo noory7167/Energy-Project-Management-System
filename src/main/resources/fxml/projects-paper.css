@@ -1,319 +1,229 @@
-#epmsProjects, #epmsCreate,
-#epmsEdit {
-    -pr-page: #fffaf3;
-    -pr-sheet: #fffdfa;
-    -pr-title: #074e51;
-    -pr-text: #233f40;
-    -pr-muted: #526664;
-    -pr-rule: #dfd4c4;
-    -pr-tint: #f4ecdf;
-    -pr-hover: #eaf3ef;
-    -pr-selected: #d5eae5;
-    -pr-gold: #b88a48;
-    -pr-red: #ad3937;
-    -fx-background-color: -pr-page;
-    -fx-background-insets: 0;
-    -fx-padding: 0;
-}
-.dark-mode #epmsProjects, .dark-mode #epmsCreate,
-.dark-mode #epmsEdit {
-    -pr-page: #122526;
-    -pr-sheet: #193032;
-    -pr-title: #e3f4ed;
-    -pr-text: #e3efed;
-    -pr-muted: #b7cdc8;
-    -pr-rule: #405758;
-    -pr-tint: #253d3e;
-    -pr-hover: #244747;
-    -pr-selected: #295954;
-    -pr-gold: #dab16f;
-    -pr-red: #ff9690;
-}
-#epmsProjects > .viewport, #epmsCreate > .viewport,
-#epmsProjects .dashboard-content, #epmsCreate .dashboard-content,
-#epmsEdit > .viewport, #epmsEdit .dashboard-content {
-    -fx-background-color: -pr-page;
-}
-#epmsProjects .dashboard-content, #epmsCreate .dashboard-content,
-#epmsEdit .dashboard-content {
-    -fx-spacing: 15;
-    -fx-padding: 18 28 24 28;
-}
-#epmsProjects .projects-page-heading, #epmsProjects .section-title,
-#epmsCreate .section-title, #epmsCreate .projects-page-heading,
-#epmsEdit .section-title, #epmsEdit .projects-page-heading {
-    -fx-font-family: "Georgia";
-    -fx-font-size: 24px;
-    -fx-font-weight: normal;
-    -fx-text-fill: -pr-title;
-}
-#epmsProjects .projects-page-heading { -fx-font-size: 32px; }
-#epmsProjects .section-subtitle, #epmsCreate .section-subtitle,
-#epmsCreate .review-label, #epmsProjects .project-stat-label,
-#epmsEdit .section-subtitle, #epmsEdit .review-label {
-    -fx-text-fill: -pr-muted; -fx-font-size: 13px;
-}
-#epmsProjects .project-stat-card {
-    -fx-background-color: transparent; -fx-effect: null;
-    -fx-background-radius: 0; -fx-border-radius: 0;
-    -fx-border-width: 1 0 1 0; -fx-border-color: -pr-rule transparent -pr-gold transparent;
-    -fx-min-height: 82; -fx-pref-height: 86; -fx-padding: 9 14;
-    -fx-spacing: 3;
-}
-#epmsProjects .project-stat-card:hover { -fx-background-color: -pr-tint; }
-#epmsProjects .project-stat-value, #epmsProjects .project-stat-overdue {
-    -fx-font-family: "Times New Roman"; -fx-font-size: 34px;
-    -fx-font-weight: normal; -fx-text-fill: -pr-title;
-}
-#epmsProjects .project-stat-overdue { -fx-text-fill: -pr-red; }
-#epmsProjects .chart-card, #epmsCreate .wizard-form-card, #epmsCreate .chart-card,
-#epmsEdit .wizard-form-card, #epmsEdit .chart-card {
-    -fx-background-color: -pr-sheet; -fx-background-radius: 6;
-    -fx-border-color: -pr-rule; -fx-border-width: 1; -fx-border-radius: 6;
-    -fx-effect: null; -fx-padding: 18 22; -fx-spacing: 14;
-}
-#epmsProjects .primary-button, #epmsCreate .primary-button,
-#epmsEdit .primary-button {
-    -fx-background-color: #075563; -fx-text-fill: white;
-    -fx-background-radius: 5; -fx-effect: null;
-}
-#epmsProjects .primary-button:hover, #epmsCreate .primary-button:hover,
-#epmsEdit .primary-button:hover {
-    -fx-background-color: #106e70;
-}
-#epmsProjects .secondary-button, #epmsCreate .secondary-button,
-#epmsEdit .secondary-button {
-    -fx-background-color: -pr-sheet; -fx-text-fill: -pr-title;
-    -fx-border-color: -pr-rule; -fx-border-radius: 5; -fx-background-radius: 5;
-}
-#epmsProjects .secondary-button:hover, #epmsCreate .secondary-button:hover,
-#epmsEdit .secondary-button:hover {
-    -fx-background-color: -pr-tint; -fx-border-color: -pr-gold;
-}
-#epmsProjects .project-filter, #epmsCreate .wizard-input, #epmsCreate .wizard-textarea,
-#epmsEdit .wizard-input, #epmsEdit .wizard-textarea {
-    -fx-background-color: -pr-page; -fx-control-inner-background: -pr-page;
-    -fx-text-fill: -pr-text; -fx-prompt-text-fill: -pr-muted;
-    -fx-border-color: -pr-rule; -fx-border-width: 1;
-    -fx-border-radius: 5; -fx-background-radius: 5;
-}
-#epmsCreate .wizard-textarea .content, #epmsCreate .wizard-input .text-field,
-#epmsCreate .wizard-input > .list-cell, #epmsProjects .project-filter > .list-cell,
-#epmsEdit .wizard-textarea .content, #epmsEdit .wizard-input .text-field, #epmsEdit .wizard-input > .list-cell {
-    -fx-background-color: transparent; -fx-text-fill: -pr-text; -fx-prompt-text-fill: -pr-muted;
-}
-#epmsProjects .project-filter:focused, #epmsCreate .wizard-input:focused,
-#epmsCreate .wizard-textarea:focused, #epmsCreate .wizard-input:focus-within,
-#epmsEdit .wizard-input:focused, #epmsEdit .wizard-textarea:focused, #epmsEdit .wizard-input:focus-within {
-    -fx-border-color: -pr-gold;
-}
-#epmsProjects .button:focused, #epmsCreate .button:focused,
-#epmsEdit .button:focused {
-    -fx-effect: dropshadow(gaussian, -pr-gold, 4, 0.55, 0, 0);
-}
-#epmsProjects .projects-table {
-    -fx-background-color: -pr-sheet; -fx-border-color: -pr-rule;
-    -fx-border-width: 1 0; -fx-border-radius: 0; -fx-background-radius: 0;
-    -fx-fixed-cell-size: 38px;
-}
-#epmsProjects .projects-table .column-header-background,
-#epmsProjects .projects-table .column-header, #epmsProjects .projects-table .filler {
-    -fx-background-color: -pr-tint;
-}
-#epmsProjects .projects-table .column-header .label { -fx-text-fill: -pr-title; }
-#epmsProjects .projects-table .table-row-cell {
-    -fx-background-color: -pr-sheet; -fx-border-color: transparent;
-}
-#epmsProjects .projects-table .table-cell {
-    -fx-text-fill: -pr-text; -fx-border-color: transparent; -fx-padding: 0 9;
-}
-#epmsProjects .projects-table .table-row-cell:filled {
-    -fx-border-color: transparent transparent -pr-rule transparent; -fx-border-width: 0 0 1 0;
-}
-#epmsProjects .projects-table .table-row-cell:filled:hover { -fx-background-color: -pr-hover; }
-#epmsProjects .projects-table .table-row-cell:filled:selected { -fx-background-color: -pr-selected; }
-#epmsProjects #colProjectName.table-cell { -fx-font-family: "Georgia"; -fx-font-size: 15px; }
-#epmsCreate .wizard-progress-card,
-#epmsEdit .wizard-progress-card {
-    -fx-background-color: -pr-tint; -fx-border-color: -pr-gold;
-    -fx-border-width: 0 0 1 0; -fx-background-radius: 4; -fx-border-radius: 0;
-    -fx-padding: 14 24; -fx-effect: null;
-}
-#epmsCreate .wizard-step,
-#epmsEdit .wizard-step { -fx-background-color: -pr-sheet; -fx-text-fill: -pr-muted; }
-#epmsCreate .wizard-step-active,
-#epmsEdit .wizard-step-active { -fx-background-color: #075563; -fx-text-fill: white; -fx-effect: null; }
-#epmsCreate .wizard-step-completed,
-#epmsEdit .wizard-step-completed { -fx-background-color: #d7ebe4; -fx-text-fill: #07534b; }
-#epmsCreate .wizard-step-label, #epmsCreate .form-label, #epmsCreate .review-value,
-#epmsEdit .wizard-step-label, #epmsEdit .form-label, #epmsEdit .review-value {
-    -fx-text-fill: -pr-title;
-}
-#epmsCreate .wizard-step-line, #epmsCreate .separator .line,
-#epmsEdit .wizard-step-line, #epmsEdit .separator .line {
-    -fx-background-color: -pr-rule; -fx-border-color: transparent;
-    -fx-min-height: 1; -fx-max-height: 1;
-}
-#epmsCreate .wizard-info-box,
-#epmsEdit .wizard-info-box { -fx-background-color: -pr-tint; -fx-border-color: -pr-rule; }
-#epmsCreate .wizard-input-error, #epmsCreate .wizard-input-error:focused,
-#epmsCreate .wizard-input-error:focus-within,
-#epmsEdit .wizard-input-error, #epmsEdit .wizard-input-error:focused, #epmsEdit .wizard-input-error:focus-within { -fx-border-color: -pr-red; -fx-background-color: -pr-page; }
-#epmsCreate .field-error,
-#epmsEdit .field-error { -fx-text-fill: -pr-red; }
+/* =====================================
+   EPMS - PROJECTS MANAGEMENT
+   ===================================== */
 
-#epmsProjects .project-stat-card { -fx-spacing: 13; -fx-padding: 6 10; -fx-min-height: 76; -fx-pref-height: 78; }
-#epmsProjects .project-stat-value, #epmsProjects .project-stat-overdue { -fx-font-size: 40px; }
-#epmsEdit .workspace-card {
- -fx-background-color: -pr-sheet; -fx-border-color: -pr-rule;
- -fx-border-width: 1; -fx-background-radius: 5; -fx-border-radius: 5;
- -fx-effect: null; -fx-padding: 18 22;
-}
-#epmsEdit .workspace-title {
- -fx-font-family: "Georgia"; -fx-font-size: 28px; -fx-font-weight: normal; -fx-text-fill: -pr-title;
-}
-#epmsEdit .workspace-reference, #epmsEdit .workspace-field-value {
- -fx-background-color: -pr-tint; -fx-text-fill: -pr-title; -fx-background-radius: 4; -fx-padding: 5 10;
-}
-#epmsEdit .workspace-subtitle { -fx-text-fill: -pr-muted; }
-#epmsCreate .wizard-step-active, #epmsEdit .wizard-step-active {
- -fx-border-color: -pr-gold; -fx-border-radius: 50; -fx-border-width: 1;
-}
-/* Compact Projects Layout */
+/* LIGHT MODE */
 
-#epmsProjects .dashboard-content {
-    -fx-spacing: 12;
-    -fx-padding: 16 20 16 20;
+#epmsProjects {
+    -pr-bg: #F8F7F2;
+    -pr-card: #FFFEFA;
+    -pr-ink: #233F40;
+    -pr-title: #075563;
+    -pr-note: #526669;
+    -pr-line: #DFD4C4;
+    -pr-tint: #F2EDE3;
+    -pr-hover: #F3EEE4;
+    -pr-selected: #E8DFCD;
+    -pr-gold: #BC9454;
+    -pr-danger: #B84C43;
 }
 
-#epmsProjects .projects-page-heading {
-    -fx-font-size: 28px;
+/* DARK MODE */
+
+.dark-mode #epmsProjects {
+    -pr-bg: #122526;
+    -pr-card: #193032;
+    -pr-ink: #E3EFED;
+    -pr-title: #A3DCD3;
+    -pr-note: #B7CDC8;
+    -pr-line: #405758;
+    -pr-tint: #253D3E;
+    -pr-hover: #294344;
+    -pr-selected: #345253;
+    -pr-gold: #E8C98D;
+    -pr-danger: #EF9292;
 }
 
-#epmsProjects .section-title {
-    -fx-font-size: 22px;
+/* PAGE BACKGROUND */
+
+#epmsProjects,
+#epmsProjects > .viewport,
+#epmsProjects .dashboard-content,
+.dark-mode #epmsProjects,
+.dark-mode #epmsProjects > .viewport,
+.dark-mode #epmsProjects .dashboard-content {
+    -fx-background-color: -pr-bg !important;
 }
 
-#epmsProjects .project-stat-card {
-    -fx-spacing: 10;
-    -fx-padding: 6 10;
-    -fx-min-height: 64;
-    -fx-pref-height: 64;
-    -fx-max-height: 64;
+/* PAGE TITLE */
+
+#epmsProjects .projects-page-heading,
+.dark-mode #epmsProjects .projects-page-heading {
+    -fx-font-family: "Georgia" !important;
+    -fx-font-size: 30px !important;
+    -fx-font-weight: normal !important;
+    -fx-text-fill: -pr-title !important;
 }
 
-#epmsProjects .project-stat-value,
-#epmsProjects .project-stat-overdue {
-    -fx-font-size: 36px;
+#epmsProjects .section-title,
+.dark-mode #epmsProjects .section-title {
+    -fx-font-family: "Georgia" !important;
+    -fx-font-size: 23px !important;
+    -fx-font-weight: normal !important;
+    -fx-text-fill: -pr-title !important;
 }
 
-#epmsProjects .project-stat-label {
+#epmsProjects .section-subtitle,
+.dark-mode #epmsProjects .section-subtitle {
     -fx-font-size: 12px;
-    -fx-font-weight: normal;
+    -fx-text-fill: -pr-note !important;
 }
 
-#epmsProjects .chart-card {
-    -fx-padding: 14 16;
-    -fx-spacing: 10;
-}
-
-#epmsProjects .primary-button,
-#epmsProjects .secondary-button,
-#epmsProjects .project-filter {
-    -fx-min-height: 34;
-    -fx-pref-height: 34;
-    -fx-max-height: 34;
-    -fx-font-size: 12px;
-}
-
-#epmsProjects .projects-table .column-header,
-#epmsProjects .projects-table .filler {
-    -fx-pref-height: 34;
-}
-
-#epmsProjects .projects-table .table-cell {
-    -fx-font-size: 12px;
-    -fx-padding: 0 9;
-}
-
-#epmsProjects #colProjectName.table-cell {
-    -fx-font-family: "Georgia";
-    -fx-font-size: 15px;
-}
-/* Projects Directory - Final Visual Refinement */
-
-#epmsProjects .dashboard-content {
-    -fx-padding: 18 24 22 24;
-    -fx-spacing: 16;
-}
-
-/* Statistics */
+/* PROJECT STATISTICS */
 
 #epmsProjects .project-stat-card,
 .dark-mode #epmsProjects .project-stat-card {
-    -fx-background-color: -pr-page;
-    -fx-background-radius: 0;
-    -fx-border-radius: 0;
-    -fx-border-color: -pr-rule;
-    -fx-border-width: 1 1 1 0;
-    -fx-effect: null;
-    -fx-min-height: 72;
-    -fx-pref-height: 72;
-    -fx-padding: 8 14;
-    -fx-spacing: 12;
+    -fx-background-color: -pr-card !important;
+
+    -fx-border-color:
+        -pr-line -pr-line -pr-gold -pr-line !important;
+
+    -fx-border-width: 1 1 3 1;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+
+    -fx-padding: 18 20;
+    -fx-min-height: 92;
+    -fx-pref-height: 92;
+
+    -fx-effect: null !important;
 }
 
 #epmsProjects .project-stat-card:hover,
 .dark-mode #epmsProjects .project-stat-card:hover {
-    -fx-background-color: -pr-tint;
+    -fx-background-color: -pr-hover !important;
 }
 
 #epmsProjects .project-stat-value,
-#epmsProjects .project-stat-overdue {
-    -fx-font-family: "Georgia";
-    -fx-font-size: 34px;
-    -fx-font-weight: normal;
+.dark-mode #epmsProjects .project-stat-value {
+    -fx-font-family: "Georgia" !important;
+    -fx-font-size: 32px !important;
+    -fx-font-weight: normal !important;
+    -fx-text-fill: -pr-title !important;
 }
 
-#epmsProjects .project-stat-label {
-    -fx-font-size: 13px;
-    -fx-text-fill: -pr-muted;
+#epmsProjects .project-stat-label,
+.dark-mode #epmsProjects .project-stat-label {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -pr-note !important;
 }
 
-/* Directory panel */
+#epmsProjects .project-stat-overdue,
+.dark-mode #epmsProjects .project-stat-overdue {
+    -fx-font-family: "Georgia" !important;
+    -fx-font-size: 32px !important;
+    -fx-font-weight: normal !important;
+    -fx-text-fill: -pr-danger !important;
+}
+
+/* DIRECTORY PANEL */
 
 #epmsProjects .chart-card,
 .dark-mode #epmsProjects .chart-card {
-    -fx-background-color: -pr-page;
-    -fx-border-color: -pr-rule;
-    -fx-border-width: 1 0 0 0;
-    -fx-background-radius: 0;
-    -fx-border-radius: 0;
+    -fx-background-color: -pr-card !important;
+    -fx-border-color: -pr-line !important;
+    -fx-border-width: 1;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-effect: null !important;
+}
+
+/* SEARCH AND FILTERS */
+
+#epmsProjects .project-filter,
+.dark-mode #epmsProjects .project-filter {
+    -fx-background-color: -pr-bg !important;
+    -fx-text-fill: -pr-ink !important;
+    -fx-prompt-text-fill: -pr-note;
+    -fx-border-color: -pr-line !important;
+    -fx-border-width: 1;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+    -fx-font-size: 12px;
+    -fx-min-height: 36;
+    -fx-pref-height: 36;
+}
+
+#epmsProjects .project-filter:focused,
+.dark-mode #epmsProjects .project-filter:focused {
+    -fx-border-color: -pr-gold !important;
     -fx-effect: null;
-    -fx-padding: 16 0 0 0;
-    -fx-spacing: 12;
 }
 
-#epmsProjects .section-title {
-    -fx-font-family: "Georgia";
-    -fx-font-size: 24px;
-    -fx-font-weight: normal;
+#epmsProjects .combo-box > .list-cell,
+.dark-mode #epmsProjects .combo-box > .list-cell {
+    -fx-background-color: transparent !important;
+    -fx-text-fill: -pr-ink !important;
 }
 
-/* Table */
+#epmsProjects .combo-box .arrow,
+.dark-mode #epmsProjects .combo-box .arrow {
+    -fx-background-color: -pr-title !important;
+}
+
+#epmsProjects .combo-box .arrow-button {
+    -fx-background-color: transparent;
+}
+
+/* BUTTONS */
+
+#epmsProjects .primary-button,
+.dark-mode #epmsProjects .primary-button {
+    -fx-background-color: #E8C98D !important;
+    -fx-text-fill: #20383B !important;
+    -fx-border-color: #D3B47B;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 8 16;
+    -fx-min-height: 36;
+    -fx-cursor: hand;
+}
+
+#epmsProjects .primary-button:hover,
+.dark-mode #epmsProjects .primary-button:hover {
+    -fx-background-color: #F5DDAE !important;
+}
+
+#epmsProjects .secondary-button,
+.dark-mode #epmsProjects .secondary-button {
+    -fx-background-color: -pr-card !important;
+    -fx-text-fill: -pr-title !important;
+    -fx-border-color: -pr-line !important;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 8 14;
+    -fx-min-height: 36;
+    -fx-cursor: hand;
+}
+
+#epmsProjects .secondary-button:hover,
+.dark-mode #epmsProjects .secondary-button:hover {
+    -fx-background-color: -pr-hover !important;
+    -fx-border-color: -pr-gold !important;
+}
+
+/* TABLE CONTAINER */
 
 #epmsProjects .projects-table,
 .dark-mode #epmsProjects .projects-table {
-    -fx-background-color: -pr-page;
-    -fx-control-inner-background: -pr-page;
-    -fx-control-inner-background-alt: -pr-page;
-    -fx-border-color: -pr-rule;
-    -fx-border-width: 1 0;
-    -fx-background-radius: 0;
-    -fx-border-radius: 0;
+    -fx-background-color: -pr-card !important;
+    -fx-control-inner-background: -pr-card;
+    -fx-control-inner-background-alt: -pr-bg;
+    -fx-border-color: -pr-line !important;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
     -fx-padding: 0;
-    -fx-fixed-cell-size: 40px;
+    -fx-table-cell-border-color: transparent;
+    -fx-selection-bar: -pr-selected;
+    -fx-selection-bar-non-focused: -pr-selected;
 }
+
+/* TABLE HEADER */
 
 #epmsProjects .projects-table .column-header-background,
 #epmsProjects .projects-table .column-header,
@@ -321,127 +231,431 @@
 .dark-mode #epmsProjects .projects-table .column-header-background,
 .dark-mode #epmsProjects .projects-table .column-header,
 .dark-mode #epmsProjects .projects-table .filler {
-    -fx-background-color: -pr-tint;
+    -fx-background-color: -pr-tint !important;
 }
 
-#epmsProjects .projects-table .column-header .label {
-    -fx-font-size: 13px;
-    -fx-text-fill: -pr-title;
+#epmsProjects .projects-table .column-header,
+.dark-mode #epmsProjects .projects-table .column-header {
+    -fx-border-color: transparent transparent -pr-gold transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-size: 40;
 }
+
+#epmsProjects .projects-table .column-header .label,
+.dark-mode #epmsProjects .projects-table .column-header .label {
+    -fx-text-fill: -pr-title !important;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+#epmsProjects .projects-table .column-header .arrow {
+    -fx-background-color: -pr-title;
+}
+
+/* TABLE ROWS */
 
 #epmsProjects .projects-table .table-row-cell,
-#epmsProjects .projects-table .table-row-cell:odd,
-#epmsProjects .projects-table .table-row-cell:even,
-.dark-mode #epmsProjects .projects-table .table-row-cell,
-.dark-mode #epmsProjects .projects-table .table-row-cell:odd,
-.dark-mode #epmsProjects .projects-table .table-row-cell:even {
-    -fx-background-color: -pr-page;
-    -fx-background-insets: 0;
+.dark-mode #epmsProjects .projects-table .table-row-cell {
+    -fx-background-color: -pr-card !important;
+    -fx-border-color: transparent transparent -pr-line transparent;
+    -fx-border-width: 0 0 1 0;
 }
 
-#epmsProjects .projects-table .table-row-cell:filled {
-    -fx-border-color: -pr-rule;
-    -fx-border-width: 0 0 1 0;
+#epmsProjects .projects-table .table-row-cell:odd,
+.dark-mode #epmsProjects .projects-table .table-row-cell:odd {
+    -fx-background-color: -pr-bg !important;
 }
 
 #epmsProjects .projects-table .table-row-cell:filled:hover,
 .dark-mode #epmsProjects .projects-table .table-row-cell:filled:hover {
-    -fx-background-color: -pr-hover;
+    -fx-background-color: -pr-hover !important;
 }
 
 #epmsProjects .projects-table .table-row-cell:filled:selected,
 .dark-mode #epmsProjects .projects-table .table-row-cell:filled:selected {
-    -fx-background-color: -pr-selected;
+    -fx-background-color: -pr-selected !important;
 }
+
+#epmsProjects .projects-table .table-row-cell:empty,
+.dark-mode #epmsProjects .projects-table .table-row-cell:empty {
+    -fx-background-color: -pr-card !important;
+    -fx-border-color: transparent;
+}
+
+/* TABLE TEXT */
 
 #epmsProjects .projects-table .table-cell,
 .dark-mode #epmsProjects .projects-table .table-cell {
-    -fx-text-fill: -pr-text;
+    -fx-background-color: transparent !important;
+    -fx-text-fill: -pr-ink !important;
+    -fx-font-size: 12px;
     -fx-border-color: transparent;
-    -fx-padding: 0 12;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 8 12;
 }
 
-#epmsProjects .projects-table .table-row-cell:empty {
-    -fx-border-color: transparent;
+/* SCROLLBARS */
+
+#epmsProjects .scroll-bar,
+.dark-mode #epmsProjects .scroll-bar {
+    -fx-background-color: -pr-bg;
 }
 
-#epmsProjects #colProjectName.table-cell {
-    -fx-font-family: "Georgia";
-    -fx-font-size: 16px;
-    -fx-text-fill: -pr-title;
+#epmsProjects .scroll-bar .track,
+.dark-mode #epmsProjects .scroll-bar .track {
+    -fx-background-color: -pr-bg;
 }
 
-/* Search and filters */
-
-#epmsProjects .project-filter,
-.dark-mode #epmsProjects .project-filter {
-    -fx-background-color: -pr-sheet;
-    -fx-border-color: -pr-rule;
-    -fx-border-radius: 4;
+#epmsProjects .scroll-bar .thumb,
+.dark-mode #epmsProjects .scroll-bar .thumb {
+    -fx-background-color: -pr-line;
     -fx-background-radius: 4;
-    -fx-text-fill: -pr-text;
-    -fx-prompt-text-fill: -pr-muted;
 }
 
-#epmsProjects .project-filter:focused {
+/* FOCUS */
+
+#epmsProjects .button:focused {
+    -fx-effect: null;
     -fx-border-color: -pr-gold;
 }
-/* Projects - Dark Mode Correction */
+/* =========================================
+   EPMS - CREATE NEW PROJECT
+   ========================================= */
 
-.dark-mode #epmsProjects .project-stat-card {
+/* Light Mode */
+
+#epmsCreate {
+    -cr-bg: #F8F7F2;
+    -cr-card: #FFFEFA;
+    -cr-ink: #233F40;
+    -cr-title: #075563;
+    -cr-muted: #526669;
+    -cr-line: #DFD4C4;
+    -cr-tint: #F2EDE3;
+    -cr-input: #F8F7F2;
+    -cr-gold: #BC9454;
+    -cr-error: #AD3633;
+}
+
+/* Dark Mode */
+
+.dark-mode #epmsCreate {
+    -cr-bg: #122526;
+    -cr-card: #193032;
+    -cr-ink: #E3EFED;
+    -cr-title: #A3DCD3;
+    -cr-muted: #B7CDC8;
+    -cr-line: #405758;
+    -cr-tint: #253D3E;
+    -cr-input: #122526;
+    -cr-gold: #E8C98D;
+    -cr-error: #FFAAA3;
+}
+
+/* Page Background */
+
+#epmsCreate,
+#epmsCreate > .viewport,
+#epmsCreate .dashboard-content,
+.dark-mode #epmsCreate,
+.dark-mode #epmsCreate > .viewport,
+.dark-mode #epmsCreate .dashboard-content {
+    -fx-background-color: -cr-bg !important;
+}
+
+#epmsCreate .dashboard-content {
+    -fx-padding: 20 20 24 20;
+    -fx-spacing: 16;
+}
+
+/* Wizard Cards */
+
+#epmsCreate .wizard-progress-card,
+#epmsCreate .wizard-form-card,
+.dark-mode #epmsCreate .wizard-progress-card,
+.dark-mode #epmsCreate .wizard-form-card {
+    -fx-background-color: -cr-card !important;
+    -fx-border-color: -cr-line !important;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-border-width: 1;
+    -fx-effect: null;
+}
+
+#epmsCreate .wizard-progress-card {
+    -fx-padding: 16 24;
+}
+
+#epmsCreate .wizard-form-card {
+    -fx-padding: 22;
+}
+
+/* Wizard Steps */
+
+#epmsCreate .wizard-step,
+.dark-mode #epmsCreate .wizard-step {
+    -fx-background-color: -cr-tint !important;
+    -fx-text-fill: -cr-muted !important;
+    -fx-border-color: -cr-line;
+    -fx-border-radius: 50;
+    -fx-background-radius: 50;
+    -fx-min-width: 34;
+    -fx-min-height: 34;
+    -fx-alignment: center;
+    -fx-font-weight: bold;
+}
+
+#epmsCreate .wizard-step-active,
+.dark-mode #epmsCreate .wizard-step-active {
+    -fx-background-color: #E8C98D !important;
+    -fx-text-fill: #20383B !important;
+    -fx-border-color: #BC9454;
+    -fx-border-radius: 50;
+    -fx-background-radius: 50;
+    -fx-min-width: 34;
+    -fx-min-height: 34;
+    -fx-alignment: center;
+    -fx-font-weight: bold;
+}
+
+#epmsCreate .wizard-step-completed,
+.dark-mode #epmsCreate .wizard-step-completed {
+    -fx-background-color: #075563 !important;
+    -fx-text-fill: white !important;
+    -fx-background-radius: 50;
+    -fx-min-width: 34;
+    -fx-min-height: 34;
+    -fx-alignment: center;
+}
+
+#epmsCreate .wizard-step-label,
+.dark-mode #epmsCreate .wizard-step-label {
+    -fx-text-fill: -cr-ink !important;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+#epmsCreate .wizard-step-line,
+.dark-mode #epmsCreate .wizard-step-line {
+    -fx-background-color: -cr-line !important;
+    -fx-pref-height: 2;
+    -fx-max-height: 2;
+}
+
+#epmsCreate .wizard-step-line-active,
+.dark-mode #epmsCreate .wizard-step-line-active {
+    -fx-background-color: -cr-gold !important;
+}
+
+/* Section Titles */
+
+#epmsCreate .section-title,
+.dark-mode #epmsCreate .section-title {
+    -fx-font-family: "Georgia" !important;
+    -fx-font-size: 24px;
+    -fx-font-weight: normal !important;
+    -fx-text-fill: -cr-title !important;
+}
+
+#epmsCreate .section-subtitle,
+.dark-mode #epmsCreate .section-subtitle {
+    -fx-font-size: 12px;
+    -fx-text-fill: -cr-muted !important;
+}
+
+#epmsCreate .form-label,
+.dark-mode #epmsCreate .form-label {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -cr-ink !important;
+}
+
+/* Input Fields */
+
+#epmsCreate .wizard-input,
+#epmsCreate .wizard-textarea,
+.dark-mode #epmsCreate .wizard-input,
+.dark-mode #epmsCreate .wizard-textarea {
+    -fx-background-color: -cr-input !important;
+    -fx-border-color: -cr-line !important;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+    -fx-text-fill: -cr-ink !important;
+    -fx-prompt-text-fill: -cr-muted;
+    -fx-font-size: 13px;
+    -fx-effect: null;
+}
+
+#epmsCreate .wizard-input {
+    -fx-min-height: 38;
+    -fx-pref-height: 38;
+}
+
+#epmsCreate .wizard-input:focused,
+#epmsCreate .wizard-textarea:focused,
+.dark-mode #epmsCreate .wizard-input:focused,
+.dark-mode #epmsCreate .wizard-textarea:focused {
+    -fx-border-color: -cr-gold !important;
+}
+
+/* Text Area */
+
+#epmsCreate .wizard-textarea .content,
+.dark-mode #epmsCreate .wizard-textarea .content {
+    -fx-background-color: -cr-input !important;
+    -fx-background-radius: 5;
+}
+
+#epmsCreate .wizard-textarea .scroll-pane,
+#epmsCreate .wizard-textarea .viewport,
+.dark-mode #epmsCreate .wizard-textarea .scroll-pane,
+.dark-mode #epmsCreate .wizard-textarea .viewport {
     -fx-background-color: transparent !important;
-    -fx-border-color: #405758 !important;
-    -fx-effect: null;
 }
 
-.dark-mode #epmsProjects .chart-card {
-    -fx-background-color: #122526 !important;
-    -fx-border-color: #405758 !important;
-    -fx-effect: null;
+/* ComboBox and DatePicker */
+
+#epmsCreate .combo-box .text-field,
+#epmsCreate .date-picker .text-field,
+.dark-mode #epmsCreate .combo-box .text-field,
+.dark-mode #epmsCreate .date-picker .text-field {
+    -fx-background-color: -cr-input !important;
+    -fx-text-fill: -cr-ink !important;
+    -fx-prompt-text-fill: -cr-muted;
+    -fx-border-color: transparent;
 }
 
-.dark-mode #epmsProjects .projects-table {
-    -fx-background-color: #122526 !important;
-    -fx-control-inner-background: #122526;
-    -fx-border-color: #405758;
+#epmsCreate .combo-box > .list-cell,
+.dark-mode #epmsCreate .combo-box > .list-cell {
+    -fx-text-fill: -cr-ink !important;
 }
 
-.dark-mode #epmsProjects .projects-table .table-row-cell,
-.dark-mode #epmsProjects .projects-table .table-row-cell:odd {
-    -fx-background-color: #122526 !important;
-    -fx-border-color: transparent transparent #405758 transparent;
+#epmsCreate .combo-box .arrow-button,
+#epmsCreate .date-picker .arrow-button,
+.dark-mode #epmsCreate .combo-box .arrow-button,
+.dark-mode #epmsCreate .date-picker .arrow-button {
+    -fx-background-color: transparent !important;
 }
 
-.dark-mode #epmsProjects .projects-table .table-row-cell:filled:hover {
-    -fx-background-color: #244747 !important;
+#epmsCreate .combo-box .arrow,
+#epmsCreate .date-picker .arrow,
+.dark-mode #epmsCreate .combo-box .arrow,
+.dark-mode #epmsCreate .date-picker .arrow {
+    -fx-background-color: -cr-title !important;
 }
 
-.dark-mode #epmsProjects .projects-table .table-row-cell:filled:selected {
-    -fx-background-color: #295954 !important;
+/* Separators */
+
+#epmsCreate .separator .line,
+.dark-mode #epmsCreate .separator .line {
+    -fx-border-color: -cr-line !important;
+    -fx-border-width: 1 0 0 0;
 }
 
-.dark-mode #epmsProjects .projects-table .column-header-background,
-.dark-mode #epmsProjects .projects-table .column-header,
-.dark-mode #epmsProjects .projects-table .filler {
-    -fx-background-color: #263e3f !important;
+/* Budget and Timeline Information */
+
+#epmsCreate .wizard-info-box,
+.dark-mode #epmsCreate .wizard-info-box {
+    -fx-background-color: -cr-tint !important;
+    -fx-border-color: transparent transparent
+                      transparent -cr-gold !important;
+    -fx-border-width: 0 0 0 3;
+    -fx-background-radius: 4;
+    -fx-border-radius: 4;
+    -fx-padding: 14 16;
 }
 
-.dark-mode #epmsProjects .projects-table .table-cell {
-    -fx-text-fill: #e3efed !important;
+/* Review and Save */
+
+#epmsCreate .review-label,
+.dark-mode #epmsCreate .review-label {
+    -fx-text-fill: -cr-muted !important;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
 }
 
-.dark-mode #epmsProjects .projects-table .column-header .label {
-    -fx-text-fill: #e3f4ed !important;
+#epmsCreate .review-value,
+.dark-mode #epmsCreate .review-value {
+    -fx-text-fill: -cr-ink !important;
+    -fx-font-size: 13px;
 }
 
-.dark-mode #epmsProjects .project-stat-card:hover {
-    -fx-background-color: #193032 !important;
+#epmsCreate .check-box,
+.dark-mode #epmsCreate .check-box {
+    -fx-text-fill: -cr-ink !important;
+    -fx-font-size: 13px;
 }
 
-.dark-mode #epmsProjects .secondary-button .ikonli-font-icon {
-    -fx-icon-color: #b7cdc8;
+#epmsCreate .check-box .box,
+.dark-mode #epmsCreate .check-box .box {
+    -fx-background-color: -cr-input !important;
+    -fx-border-color: -cr-line;
+    -fx-border-radius: 3;
+    -fx-background-radius: 3;
 }
 
-#epmsProjects .secondary-button .ikonli-font-icon {
-    -fx-icon-color: -pr-title;
+#epmsCreate .check-box:selected .box,
+.dark-mode #epmsCreate .check-box:selected .box {
+    -fx-background-color: #075563 !important;
+    -fx-border-color: #075563;
+}
+
+#epmsCreate .check-box:selected .mark,
+.dark-mode #epmsCreate .check-box:selected .mark {
+    -fx-background-color: white !important;
+}
+
+/* Primary Buttons */
+
+#epmsCreate .primary-button,
+.dark-mode #epmsCreate .primary-button {
+    -fx-background-color: #075563 !important;
+    -fx-text-fill: white !important;
+    -fx-background-radius: 5;
+    -fx-border-radius: 5;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+    -fx-padding: 8 16;
+    -fx-min-height: 34;
+}
+
+#epmsCreate .primary-button:hover,
+.dark-mode #epmsCreate .primary-button:hover {
+    -fx-background-color: #106E70 !important;
+}
+
+/* Secondary Buttons */
+
+#epmsCreate .secondary-button,
+.dark-mode #epmsCreate .secondary-button {
+    -fx-background-color: -cr-card !important;
+    -fx-text-fill: -cr-title !important;
+    -fx-border-color: -cr-line !important;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 8 16;
+    -fx-min-height: 34;
+}
+
+#epmsCreate .secondary-button:hover,
+.dark-mode #epmsCreate .secondary-button:hover {
+    -fx-border-color: -cr-gold !important;
+}
+
+/* Validation Messages */
+
+#epmsCreate .field-error,
+.dark-mode #epmsCreate .field-error {
+    -fx-text-fill: -cr-error !important;
+    -fx-font-size: 11px;
+}
+
+/* Focus */
+
+#epmsCreate .button:focused {
+    -fx-effect: dropshadow(
+        gaussian, #BC9454, 4, 0.4, 0, 0
+    );
 }

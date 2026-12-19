@@ -1,179 +1,453 @@
-/* EPMS Notifications */
+/* =========================================
+   EPMS - NOTIFICATIONS
+   ========================================= */
+
+/* LIGHT MODE */
+
 #epmsNotices {
-    -nt-bg: #fff9f1;
-    -nt-paper: #fffefa;
-    -nt-ink: #142d49;
+    -nt-bg: #F8F7F2;
+    -nt-paper: #FFFEFA;
+    -nt-ink: #233F40;
     -nt-teal: #075563;
-    -nt-muted: #516465;
-    -nt-line: #ded6c6;
-    -nt-tint: #f4eddf;
-    -nt-readmark: #e5f3ee;
-    -nt-red: #ad3633;
-    -nt-amber: #895b16;
+    -nt-muted: #526669;
+    -nt-line: #DFD4C4;
+    -nt-tint: #F2EDE3;
+    -nt-readmark: #E4EFEB;
+
+    -nt-red: #AD3633;
+    -nt-amber: #895B16;
+    -nt-info: #356D8B;
+
+    -nt-urgent-bg: #F8E8E5;
+    -nt-warning-bg: #F5ECD7;
+    -nt-info-bg: #E5EDF1;
+
+    -nt-banner: #12474B;
 }
+
+/* DARK MODE */
+
 .dark-mode #epmsNotices {
-    -nt-bg: #101820;
-    -nt-paper: #1c2935;
-    -nt-ink: #fff9f1;
-    -nt-teal: #8adcd2;
-    -nt-muted: #c5d1d5;
-    -nt-line: #425362;
-    -nt-tint: #293c4b;
-    -nt-readmark: #1c4144;
-    -nt-red: #ffaaa3;
-    -nt-amber: #f5d699;
+    -nt-bg: #122526;
+    -nt-paper: #193032;
+    -nt-ink: #E3EFED;
+    -nt-teal: #A3DCD3;
+    -nt-muted: #B7CDC8;
+    -nt-line: #405758;
+    -nt-tint: #253D3E;
+    -nt-readmark: #244344;
+
+    -nt-red: #FFAAA3;
+    -nt-amber: #E8C98D;
+    -nt-info: #9BC5DB;
+
+    -nt-urgent-bg: #492D30;
+    -nt-warning-bg: #413B2B;
+    -nt-info-bg: #263E49;
+
+    -nt-banner: #203D3E;
 }
+
+/* PAGE BACKGROUND */
+
+#epmsNotices,
 #epmsNotices > .viewport,
-#epmsNotices .dashboard-content {
-    -fx-background-color: -nt-bg;
+#epmsNotices .dashboard-content,
+.dark-mode #epmsNotices,
+.dark-mode #epmsNotices > .viewport,
+.dark-mode #epmsNotices .dashboard-content {
+    -fx-background-color: -nt-bg !important;
 }
+
 #epmsNotices .dashboard-content {
-    -fx-padding: 16 20 20 20;
+    -fx-padding: 12 20 16 20;
 }
-#epmsNotices .notification-banner {
-    -fx-background-color: linear-gradient(to right,#093e45,#14615e);
-    -fx-border-color: transparent transparent #bd9656 transparent;
+
+/* BANNER */
+
+#epmsNotices .notification-banner,
+.dark-mode #epmsNotices .notification-banner {
+    -fx-background-color: -nt-banner !important;
+    -fx-border-color: transparent transparent #BC9454 transparent;
     -fx-border-width: 0 0 2 0;
-    -fx-background-radius: 4;
-    -fx-padding: 20 26;
-    -fx-min-height: 125;
+    -fx-background-radius: 5;
+    -fx-padding: 10 18;
+    -fx-min-height: 88;
+    -fx-pref-height: 88;
 }
+
 #epmsNotices .notification-banner-icon {
     -fx-background-color: rgba(255,255,255,0.13);
-    -fx-background-radius: 16;
+    -fx-background-radius: 10;
 }
-#epmsNotices .account-banner-name {
+
+#epmsNotices .account-banner-name,
+.dark-mode #epmsNotices .account-banner-name {
     -fx-font-family: "Georgia";
     -fx-font-weight: normal;
-    -fx-font-size: 28px;
-    -fx-text-fill: white;
+    -fx-font-size: 25px;
+    -fx-text-fill: #FFFEFA !important;
 }
-#epmsNotices .account-banner-caption {
-    -fx-text-fill: #f5d699;
+
+#epmsNotices .account-banner-caption,
+.dark-mode #epmsNotices .account-banner-caption {
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #E8C98D !important;
 }
-#epmsNotices .account-banner-subtitle {
-    -fx-text-fill: #edf8f6;
+
+#epmsNotices .account-banner-subtitle,
+.dark-mode #epmsNotices .account-banner-subtitle {
+    -fx-font-size: 12px;
+    -fx-text-fill: #D5E8E4 !important;
 }
-#epmsNotices .notice-strip {
-    -fx-border-color: transparent transparent #ba9353 transparent;
+
+/* STATISTICS */
+
+#epmsNotices .notice-strip,
+.dark-mode #epmsNotices .notice-strip {
+    -fx-background-color: transparent !important;
+    -fx-border-color: transparent transparent #BC9454 transparent;
     -fx-border-width: 0 0 1 0;
-    -fx-padding: 0 0 12 0;
+    -fx-padding: 0 0 6 0;
 }
-#epmsNotices .notification-stat-card {
-    -fx-background-color: transparent;
-    -fx-border-color: transparent -nt-line transparent transparent;
+
+#epmsNotices .notification-stat-card,
+.dark-mode #epmsNotices .notification-stat-card {
+    -fx-background-color: transparent !important;
+    -fx-border-color: transparent -nt-line transparent transparent !important;
     -fx-border-width: 0 1 0 0;
     -fx-border-radius: 0;
-    -fx-min-height: 70;
+    -fx-background-radius: 0;
+    -fx-min-height: 52;
+    -fx-pref-height: 52;
     -fx-padding: 2 6;
     -fx-effect: null;
 }
-#epmsNotices #metric3 {
-    -fx-border-color: transparent;
+
+#epmsNotices #metric3,
+.dark-mode #epmsNotices #metric3 {
+    -fx-border-color: transparent !important;
 }
+
 #epmsNotices #lblTotal,
 #epmsNotices #lblUnread,
 #epmsNotices #lblUrgent,
 #epmsNotices #lblUpcoming {
     -fx-font-family: "Georgia";
     -fx-font-weight: normal;
-    -fx-font-size: 32px;
-    -fx-text-fill: -nt-ink;
+    -fx-font-size: 25px;
 }
-#epmsNotices #lblUnread {
-    -fx-text-fill: -nt-teal;
+
+#epmsNotices #lblTotal,
+.dark-mode #epmsNotices #lblTotal {
+    -fx-text-fill: -nt-ink !important;
 }
-#epmsNotices #lblUrgent {
-    -fx-text-fill: -nt-red;
+
+#epmsNotices #lblUnread,
+.dark-mode #epmsNotices #lblUnread {
+    -fx-text-fill: -nt-teal !important;
 }
-#epmsNotices #lblUpcoming {
-    -fx-text-fill: -nt-amber;
+
+#epmsNotices #lblUrgent,
+.dark-mode #epmsNotices #lblUrgent {
+    -fx-text-fill: -nt-red !important;
 }
+
+#epmsNotices #lblUpcoming,
+.dark-mode #epmsNotices #lblUpcoming {
+    -fx-text-fill: -nt-amber !important;
+}
+
 #epmsNotices .account-field-label,
-#epmsNotices .notification-item-description,
-#epmsNotices .section-subtitle {
-    -fx-text-fill: -nt-muted;
+.dark-mode #epmsNotices .account-field-label {
+    -fx-font-size: 11px;
+    -fx-text-fill: -nt-muted !important;
 }
-#epmsNotices .account-card {
-    -fx-background-color: -nt-paper;
-    -fx-border-color: -nt-line;
-    -fx-border-radius: 7;
-    -fx-background-radius: 7;
-    -fx-padding: 18;
-    -fx-effect: null;
-}
-#epmsNotices .account-section-title {
-    -fx-font-family: "Georgia";
-    -fx-font-weight: normal;
-    -fx-font-size: 22px;
-    -fx-text-fill: -nt-teal;
-}
-#epmsNotices .separator .line {
-    -fx-border-color: -nt-line;
-    -fx-border-width: 1 0 0 0;
-}
-#epmsNotices .secondary-button,
-#epmsNotices .text-field,
-#epmsNotices .combo-box {
-    -fx-background-color: -nt-bg;
-    -fx-border-color: -nt-line;
+
+/* MAIN PANEL */
+
+#epmsNotices .account-card,
+.dark-mode #epmsNotices .account-card {
+    -fx-background-color: -nt-paper !important;
+    -fx-border-color: -nt-line !important;
+    -fx-border-width: 1;
     -fx-border-radius: 6;
     -fx-background-radius: 6;
-    -fx-text-fill: -nt-ink;
+    -fx-padding: 12;
+    -fx-spacing: 8;
+    -fx-effect: null;
 }
+
+#epmsNotices .account-section-title,
+.dark-mode #epmsNotices .account-section-title {
+    -fx-font-family: "Georgia";
+    -fx-font-weight: normal;
+    -fx-font-size: 21px;
+    -fx-text-fill: -nt-teal !important;
+}
+
+#epmsNotices .section-subtitle,
+.dark-mode #epmsNotices .section-subtitle {
+    -fx-font-size: 11px;
+    -fx-text-fill: -nt-muted !important;
+}
+
+#epmsNotices .separator .line,
+.dark-mode #epmsNotices .separator .line {
+    -fx-border-color: -nt-line !important;
+    -fx-border-width: 1 0 0 0;
+}
+
+/* SEARCH AND FILTERS */
+
+#epmsNotices .text-field,
+#epmsNotices .combo-box,
+.dark-mode #epmsNotices .text-field,
+.dark-mode #epmsNotices .combo-box {
+    -fx-background-color: -nt-bg !important;
+    -fx-border-color: -nt-line !important;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+    -fx-text-fill: -nt-ink !important;
+    -fx-min-height: 34;
+    -fx-pref-height: 34;
+    -fx-font-size: 12px;
+}
+
 #epmsNotices .text-field {
     -fx-prompt-text-fill: -nt-muted;
+    -fx-highlight-fill: #075563;
+    -fx-highlight-text-fill: white;
 }
-#epmsNotices .combo-box > .list-cell {
-    -fx-text-fill: -nt-ink;
+
+#epmsNotices .combo-box > .list-cell,
+.dark-mode #epmsNotices .combo-box > .list-cell {
+    -fx-background-color: transparent !important;
+    -fx-text-fill: -nt-ink !important;
 }
-#epmsNotices .secondary-button:hover,
-#epmsNotices .secondary-button:focused,
-#epmsNotices .text-field:focused,
-#epmsNotices .combo-box:focused {
-    -fx-border-color: #b58a48;
+
+#epmsNotices .combo-box .arrow,
+.dark-mode #epmsNotices .combo-box .arrow {
+    -fx-background-color: -nt-muted !important;
 }
-#epmsNotices .primary-button {
-    -fx-background-color: #075563;
-    -fx-text-fill: white;
-    -fx-background-radius: 6;
+
+#epmsNotices .combo-box-popup .list-view,
+.dark-mode #epmsNotices .combo-box-popup .list-view {
+    -fx-background-color: -nt-paper !important;
+    -fx-border-color: -nt-line !important;
 }
-#epmsNotices .primary-button:hover {
-    -fx-background-color: #142d49;
+
+#epmsNotices .combo-box-popup .list-cell,
+.dark-mode #epmsNotices .combo-box-popup .list-cell {
+    -fx-background-color: -nt-paper !important;
+    -fx-text-fill: -nt-ink !important;
 }
-#epmsNotices .primary-button:focused {
-    -fx-effect: dropshadow(gaussian,#c79b52,5,0.6,0,0);
+
+#epmsNotices .combo-box-popup .list-cell:hover,
+#epmsNotices .combo-box-popup .list-cell:selected,
+.dark-mode #epmsNotices .combo-box-popup .list-cell:hover,
+.dark-mode #epmsNotices .combo-box-popup .list-cell:selected {
+    -fx-background-color: -nt-tint !important;
 }
-#epmsNotices #notificationList .notification-item {
-    -fx-background-color: -nt-paper;
-    -fx-border-color: -nt-line;
-    -fx-border-width: 1 1 1 3;
-    -fx-padding: 11 15;
+
+/* BUTTONS */
+
+#epmsNotices .secondary-button,
+.dark-mode #epmsNotices .secondary-button {
+    -fx-background-color: -nt-paper !important;
+    -fx-border-color: -nt-line !important;
+    -fx-text-fill: -nt-teal !important;
     -fx-border-radius: 5;
     -fx-background-radius: 5;
 }
-#epmsNotices #notificationList .notification-item:hover {
-    -fx-background-color: -nt-bg;
-    -fx-border-color: #b58a48;
+
+#epmsNotices .primary-button,
+.dark-mode #epmsNotices .primary-button {
+    -fx-background-color: #075563 !important;
+    -fx-text-fill: white !important;
+    -fx-background-radius: 5;
+    -fx-border-color: transparent;
 }
+
+#epmsNotices .primary-button,
+#epmsNotices .secondary-button {
+    -fx-min-height: 32;
+    -fx-pref-height: 32;
+    -fx-padding: 5 12;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+#epmsNotices .secondary-button:hover,
+#epmsNotices .secondary-button:focused,
+#epmsNotices .text-field:focused,
+#epmsNotices .combo-box:focused,
+.dark-mode #epmsNotices .secondary-button:hover,
+.dark-mode #epmsNotices .secondary-button:focused,
+.dark-mode #epmsNotices .text-field:focused,
+.dark-mode #epmsNotices .combo-box:focused {
+    -fx-border-color: #BC9454 !important;
+}
+
+#epmsNotices .primary-button:hover,
+.dark-mode #epmsNotices .primary-button:hover {
+    -fx-background-color: #106E70 !important;
+}
+
+#epmsNotices .primary-button:focused {
+    -fx-effect: dropshadow(gaussian,#BC9454,4,0.4,0,0);
+}
+
+/* NOTIFICATION LIST */
+
+#epmsNotices #notificationList {
+    -fx-spacing: 6;
+    -fx-background-color: transparent;
+}
+
+#epmsNotices #notificationList .notification-item,
+.dark-mode #epmsNotices #notificationList .notification-item {
+    -fx-background-color: -nt-paper !important;
+    -fx-border-color: -nt-line !important;
+    -fx-border-width: 1 1 1 3;
+    -fx-padding: 7 11;
+    -fx-min-height: 72;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+    -fx-effect: null;
+}
+
+#epmsNotices #notificationList .notification-item:hover,
+.dark-mode #epmsNotices #notificationList .notification-item:hover {
+    -fx-background-color: -nt-tint !important;
+    -fx-border-color: #BC9454 !important;
+}
+
+/* UNREAD NOTIFICATIONS */
+
 #epmsNotices #notificationList .notification-unread,
-#epmsNotices #notificationList .notification-unread:hover {
-    -fx-background-color: -nt-readmark;
-    -fx-border-color: -nt-line -nt-line -nt-line -nt-teal;
+#epmsNotices #notificationList .notification-unread:hover,
+.dark-mode #epmsNotices #notificationList .notification-unread,
+.dark-mode #epmsNotices #notificationList .notification-unread:hover {
+    -fx-background-color: -nt-readmark !important;
+    -fx-border-color: -nt-line -nt-line -nt-line -nt-teal !important;
 }
-#epmsNotices .notification-item-title {
-    -fx-text-fill: -nt-ink;
-    -fx-font-size: 15px;
+
+#epmsNotices .notification-item-title,
+.dark-mode #epmsNotices .notification-item-title {
+    -fx-text-fill: -nt-ink !important;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
 }
-#epmsNotices .notification-category {
-    -fx-background-color: -nt-tint;
-    -fx-text-fill: -nt-ink;
+
+#epmsNotices .notification-item-description,
+.dark-mode #epmsNotices .notification-item-description {
+    -fx-font-size: 11px;
+    -fx-text-fill: -nt-muted !important;
 }
-#epmsNotices .notification-action {
-    -fx-text-fill: -nt-teal;
+
+/* CATEGORY LABELS */
+
+#epmsNotices .notification-category,
+.dark-mode #epmsNotices .notification-category {
+    -fx-background-color: -nt-tint !important;
+    -fx-text-fill: -nt-ink !important;
+    -fx-font-size: 10px;
+    -fx-padding: 2 7;
+    -fx-background-radius: 4;
 }
+
+/* NOTIFICATION ACTIONS */
+
+#epmsNotices .notification-action,
+.dark-mode #epmsNotices .notification-action {
+    -fx-background-color: transparent !important;
+    -fx-text-fill: -nt-teal !important;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 3 7;
+    -fx-min-height: 24;
+    -fx-pref-height: 24;
+    -fx-cursor: hand;
+}
+
 #epmsNotices .notification-action:hover,
-#epmsNotices .notification-action:focused {
+#epmsNotices .notification-action:focused,
+.dark-mode #epmsNotices .notification-action:hover,
+.dark-mode #epmsNotices .notification-action:focused {
     -fx-underline: true;
-    -fx-background-color: -nt-tint;
+    -fx-background-color: -nt-tint !important;
+}
+
+/* PRIORITY COLORS */
+
+#epmsNotices .notification-date {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+#epmsNotices .notice-icon-box {
+    -fx-background-radius: 7;
+}
+
+#epmsNotices .notice-urgent.notice-icon-box,
+.dark-mode #epmsNotices .notice-urgent.notice-icon-box {
+    -fx-background-color: -nt-urgent-bg !important;
+}
+
+#epmsNotices .notice-warning.notice-icon-box,
+.dark-mode #epmsNotices .notice-warning.notice-icon-box {
+    -fx-background-color: -nt-warning-bg !important;
+}
+
+#epmsNotices .notice-info.notice-icon-box,
+.dark-mode #epmsNotices .notice-info.notice-icon-box {
+    -fx-background-color: -nt-info-bg !important;
+}
+
+#epmsNotices .notification-date.notice-urgent,
+.dark-mode #epmsNotices .notification-date.notice-urgent {
+    -fx-text-fill: -nt-red !important;
+}
+
+#epmsNotices .notification-date.notice-warning,
+.dark-mode #epmsNotices .notification-date.notice-warning {
+    -fx-text-fill: -nt-amber !important;
+}
+
+#epmsNotices .notification-date.notice-info,
+.dark-mode #epmsNotices .notification-date.notice-info {
+    -fx-text-fill: -nt-info !important;
+}
+
+#epmsNotices .notice-urgent .ikonli-font-icon {
+    -fx-icon-color: -nt-red;
+}
+
+#epmsNotices .notice-warning .ikonli-font-icon {
+    -fx-icon-color: -nt-amber;
+}
+
+#epmsNotices .notice-info .ikonli-font-icon {
+    -fx-icon-color: -nt-info;
+}
+
+/* SCROLLBAR */
+
+#epmsNotices .scroll-bar,
+.dark-mode #epmsNotices .scroll-bar {
+    -fx-background-color: -nt-bg !important;
+}
+
+#epmsNotices .scroll-bar .track,
+.dark-mode #epmsNotices .scroll-bar .track {
+    -fx-background-color: -nt-bg !important;
+}
+
+#epmsNotices .scroll-bar .thumb,
+.dark-mode #epmsNotices .scroll-bar .thumb {
+    -fx-background-color: -nt-line !important;
+    -fx-background-radius: 5;
 }

@@ -1,28 +1,32 @@
-/* Reports.fxml only */
+/* Reports.fxml - EPMS Color Identity */
+
 #epmsReports {
-    -rp-bg: #fff9f1;
-    -rp-paper: #fffefa;
+    -rp-bg: #F8F6ED;
+    -rp-paper: #FAF9F4;
     -rp-muted: #536466;
     -rp-teal: #075563;
-    -rp-ink: #142d49;
-    -rp-line: #ded6c6;
-    -rp-tint: #f4eddf;
-    -rp-selection: #d9ebe6;
-    -rp-alert: #a43532;
+    -rp-ink: #20383D;
+    -rp-line: #DCD8CA;
+    -rp-tint: #F0E9DA;
+    -rp-selection: #DCEBE8;
+    -rp-alert: #B83232;
     -rp-gold: #805414;
+
     -fx-background-color: -rp-bg;
 }
+
 .dark-mode #epmsReports {
-    -rp-bg: #101820;
-    -rp-paper: #1c2935;
-    -rp-muted: #c1cdd2;
-    -rp-teal: #85dcd1;
-    -rp-ink: #fff9f1;
-    -rp-line: #415261;
-    -rp-tint: #273b48;
-    -rp-selection: #255451;
-    -rp-alert: #ffaaa3;
-    -rp-gold: #f5d699;
+    -rp-bg: #132627;
+    -rp-paper: #192F34;
+    -rp-muted: #AEC5C8;
+    -rp-teal: #A4D5D0;
+    -rp-ink: #F5F3EA;
+    -rp-line: #344B50;
+    -rp-tint: #233D42;
+    -rp-selection: #294B4C;
+    -rp-alert: #FF8585;
+    -rp-gold: #EAC980;
+
     -fx-background-color: -rp-bg;
 }
 #epmsReports > .viewport,
@@ -128,7 +132,7 @@
     -fx-background-radius: 6;
 }
 #epmsReports #btnExportOverview:hover {
-    -fx-background-color: #142d49;
+    -fx-background-color: #06434D;
 }
 #epmsReports #btnExportOverview:focused {
     -fx-effect: dropshadow(gaussian,#d4aa63,6,0.6,0,0);
@@ -232,4 +236,32 @@
 #epmsReports .chart-bar {
     -fx-background-insets: 0;
     -fx-background-radius: 3;
+}
+/* Reports - Dark Mode Consistency */
+
+.dark-mode #epmsReports .report-surface,
+.dark-mode #epmsReports .report-metrics {
+    -fx-background-color: #192F34 !important;
+    -fx-border-color: #344B50 !important;
+}
+
+.dark-mode #epmsReports #tblReportPreview {
+    -fx-background-color: #192F34 !important;
+    -fx-control-inner-background: #192F34;
+}
+
+.dark-mode #epmsReports .table-row-cell {
+    -fx-background-color: #192F34 !important;
+}
+
+.dark-mode #epmsReports .table-row-cell:filled:hover {
+    -fx-background-color: #233D42 !important;
+}
+
+.dark-mode #epmsReports .table-row-cell:filled:selected {
+    -fx-background-color: #294B4C !important;
+}
+
+.dark-mode #epmsReports .table-cell {
+    -fx-text-fill: #F5F3EA !important;
 }

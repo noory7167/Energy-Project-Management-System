@@ -1143,24 +1143,30 @@ if (workspaceProject != null) {
                 + " " + safe(currency);
     }
 
-    private void styleDialog(Dialog<?> dialog) {
+   private void styleDialog(Dialog<?> dialog) {
 
-        dialog.initOwner(
-                fundingTable.getScene().getWindow()
-        );
+    dialog.initOwner(
+            fundingTable.getScene().getWindow()
+    );
 
-        dialog.setResizable(true);
+    dialog.setResizable(true);
 
-        dialog.getDialogPane().getStylesheets().add(
-                getClass().getResource(
-                        "/com/energy/pmu/styles/theme.css"
-                ).toExternalForm()
-        );
+    DialogPane pane = dialog.getDialogPane();
 
-        dialog.getDialogPane().getStyleClass().addAll(
-                "org-dialog", "funding-dialog"
-        );
+    pane.getStylesheets().add(
+            getClass().getResource(
+                    "/com/energy/pmu/styles/theme.css"
+            ).toExternalForm()
+    );
+
+    pane.getStyleClass().addAll(
+            "org-dialog", "funding-dialog"
+    );
+
+    if (com.energy.pmu.App.isDarkMode()) {
+        pane.getStyleClass().add("dark-mode");
     }
+}
 
     private void showMessage(String title, String message) {
 

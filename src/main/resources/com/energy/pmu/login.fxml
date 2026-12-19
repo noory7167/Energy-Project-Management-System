@@ -2,137 +2,279 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.Cursor?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.CheckBox?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.PasswordField?>
-<?import javafx.scene.control.Separator?>
-<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.*?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
-<?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Region?>
-<?import javafx.scene.layout.StackPane?>
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.text.Font?>
+<?import javafx.scene.layout.*?>
 
-<StackPane prefHeight="750.0" prefWidth="1200.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.energy.pmu.LoginController">
-   <children>
-      <ImageView fitHeight="750.0" fitWidth="1200.0" pickOnBounds="true">
-         <image>
-            <Image url="@images/solar.png" />
-         </image>
-      </ImageView>
+<StackPane fx:id="loginRoot"
+           prefHeight="750.0"
+           prefWidth="1200.0"
+           xmlns="http://javafx.com/javafx/21"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.energy.pmu.LoginController">
 
-      <Region prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: rgba(10, 30, 40, 0.45);" />
+    <children>
 
-      <BorderPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="650.0" minWidth="1000.0" prefHeight="720.0" prefWidth="1200.0" style="-fx-background-color: transparent;">
+        <!-- Background Image -->
 
-         <left>
-            <StackPane maxWidth="600.0" minWidth="600.0" prefHeight="150.0" prefWidth="600.0" style="-fx-background-color: transparent;" BorderPane.alignment="CENTER">
-               <children>
-                  <VBox alignment="CENTER" maxHeight="-Infinity" prefWidth="100.0" spacing="12.0" StackPane.alignment="CENTER">
-                     <children>
+        <ImageView fitHeight="${loginRoot.height}"
+                   fitWidth="${loginRoot.width}"
+                   preserveRatio="false"
+                   mouseTransparent="true">
 
-                        <Label contentDisplay="TEXT_ONLY" maxHeight="-Infinity" maxWidth="500.0" minHeight="-Infinity" prefHeight="94.0" prefWidth="578.0" style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #FFFFFF;" text="Energy Project Management System" textAlignment="CENTER" textFill="WHITE" wrapText="true">
-                           <font>
-                              <Font size="24.0" />
-                           </font>
-                        </Label>
+            <image>
+                <Image url="@images/solar.png"/>
+            </image>
 
-                        <Separator maxHeight="3.0" maxWidth="65.0" minHeight="3.0" prefHeight="3.0" prefWidth="65.0" style="-fx-background-color: #E8B84D; -fx-background-radius: 2;" />
+        </ImageView>
 
-                        <Label alignment="CENTER" contentDisplay="TOP" prefHeight="20.0" prefWidth="516.0" style="-fx-font-weight: bold; -fx-text-fill: #E8B84D; -fx-font-size: 20;" text="Ministry of Energy" textAlignment="JUSTIFY" textFill="#64748b" wrapText="true">
-                           <font>
-                              <Font size="14.0" />
-                           </font>
-                        </Label>
+        <!-- Background Overlay -->
 
-                        <Label alignment="CENTER_RIGHT" prefHeight="20.0" prefWidth="100.0" style="-fx-font-weight: normal; -fx-text-fill: #D9E9ED; -fx-font-size: 14;" text="Internal System" textAlignment="CENTER" textFill="#64748b" wrapText="true">
-                           <font>
-                              <Font size="14.0" />
-                           </font>
-                        </Label>
+        <Region mouseTransparent="true"
+                style="-fx-background-color: rgba(10,30,40,0.45);"/>
 
-                     </children>
-                     <padding>
-                        <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
-                     </padding>
-                  </VBox>
-               </children>
+        <!-- Main Layout -->
+
+        <GridPane alignment="CENTER">
+
+            <columnConstraints>
+                <ColumnConstraints percentWidth="50"
+                                   hgrow="ALWAYS"/>
+                <ColumnConstraints percentWidth="50"
+                                   hgrow="ALWAYS"/>
+            </columnConstraints>
+
+            <!-- Left Section -->
+
+            <StackPane GridPane.columnIndex="0"
+                       GridPane.rowIndex="0">
+
+                <padding>
+                    <Insets top="30" bottom="30"
+                            left="35" right="35"/>
+                </padding>
+
+                <VBox alignment="CENTER"
+                      spacing="16"
+                      maxWidth="520"
+                      maxHeight="-Infinity">
+
+                    <Label text="Energy Project Management System"
+                           wrapText="true"
+                           textAlignment="CENTER"
+                           alignment="CENTER"
+                           maxWidth="500"
+                           style="-fx-font-family: 'Georgia';
+                                  -fx-font-size: 32px;
+                                  -fx-text-fill: #FFFFFF;"/>
+
+                    <Region minHeight="3"
+                            prefHeight="3"
+                            maxHeight="3"
+                            maxWidth="65"
+                            style="-fx-background-color: #E8C98D;
+                                   -fx-background-radius: 2;"/>
+
+                    <Label text="Ministry of Energy"
+                           alignment="CENTER"
+                           style="-fx-font-size: 20px;
+                                  -fx-font-weight: bold;
+                                  -fx-text-fill: #E8C98D;"/>
+
+                    <Label text="Internal System"
+                           alignment="CENTER"
+                           style="-fx-font-size: 14px;
+                                  -fx-text-fill: #D9E9ED;"/>
+
+                </VBox>
+
             </StackPane>
-         </left>
 
-         <center>
-            <VBox alignment="CENTER" maxWidth="1.7976931348623157E308" scaleX="1.01" spacing="10.0" style="-fx-background-color: transparent;" BorderPane.alignment="CENTER">
-               <padding>
-                  <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
-               </padding>
+            <!-- Right Section -->
 
-               <children>
-                  <VBox alignment="CENTER" maxWidth="380.0" prefHeight="370.0" prefWidth="380.0" spacing="16.0" style="-fx-background-color: #FFFFFFBF; -fx-background-radius: 24; -fx-border-color: #FFFFFFD9; -fx-border-radius: 24; -fx-border-width: 1;">
+            <StackPane GridPane.columnIndex="1"
+                       GridPane.rowIndex="0">
 
-                     <padding>
-                        <Insets bottom="24.0" left="24.0" right="24.0" top="24.0" />
-                     </padding>
+                <padding>
+                    <Insets top="30" bottom="30"
+                            left="30" right="30"/>
+                </padding>
 
-                     <children>
+                <!-- Login Card -->
 
-                        <Label alignment="CENTER" contentDisplay="CENTER" style="-fx-font-size: 22px; -fx-font-weight: bold;" text="Welcome Back" textAlignment="CENTER" />
+                <VBox alignment="CENTER"
+                      maxWidth="380"
+                      prefWidth="380"
+                      maxHeight="-Infinity"
+                      prefHeight="370"
+                      spacing="16"
+                      style="-fx-background-color: rgba(248,247,242,0.93);
+                             -fx-background-radius: 24;
+                             -fx-border-color: #DFD4C4;
+                             -fx-border-radius: 24;
+                             -fx-border-width: 1;">
 
-                        <Label alignment="CENTER" contentDisplay="CENTER" style="-fx-font-size: 13px; -fx-text-fill: #64748B;" text="Sign in to continue" />
+                    <padding>
+                        <Insets top="24" bottom="24"
+                                left="24" right="24"/>
+                    </padding>
 
-                        <HBox alignment="CENTER_LEFT" prefHeight="44.0" prefWidth="200.0" spacing="8.0" style="-fx-background-color: #FFFFFFE6; -fx-background-radius: 8; -fx-border-color: #D5DFE2; -fx-border-radius: 8;">
-                           <children>
+                    <!-- Welcome Title -->
 
-                              <TextField fx:id="usernameField" maxWidth="310.0" prefHeight="44.0" prefWidth="310.0" promptText="Username" style="-fx-background-radius: 8; -fx-border-radius: 8; -fx-border-color: transparent; -fx-background-color: transparent; -fx-font-size: 14;" HBox.hgrow="ALWAYS" />
+                    <Label text="Welcome Back"
+                           alignment="CENTER"
+                           style="-fx-font-family: 'Georgia';
+                                  -fx-font-size: 28px;
+                                  -fx-text-fill: #075563;"/>
 
-                              <ImageView fitHeight="18.0" fitWidth="18.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@images/username.png" />
-                                 </image>
-                                 <cursor>
-                                    <Cursor fx:constant="HAND" />
-                                 </cursor>
-                              </ImageView>
+                    <Label text="Sign in to continue"
+                           alignment="CENTER"
+                           style="-fx-font-size: 13px;
+                                  -fx-text-fill: #526669;"/>
 
-                           </children>
-                           <padding>
-                              <Insets bottom="12.0" />
-                           </padding>
-                        </HBox>
+                    <!-- Username -->
 
-                        <HBox prefHeight="44.0" prefWidth="200.0" style="-fx-background-color: #FFFFFFE6; -fx-background-radius: 8; -fx-border-color: #D5DFE2; -fx-border-radius: 8;">
-                           <children>
-                              <StackPane HBox.hgrow="ALWAYS">
-                                 <children>
-      
-                                    <PasswordField fx:id="passwordField" maxWidth="310.0" prefHeight="44.0" prefWidth="310.0" promptText="Password" style="-fx-background-color: transparent; -fx-background-radius: 8; -fx-font-size: 14; -fx-border-radius: 8; -fx-border-color: transparent;" />
-                                    <TextField fx:id="visiblePasswordField" prefHeight="44.0" promptText="Password" style="-fx-background-color: transparent; -fx-background-radius: 8; -fx-font-size: 14; -fx-border-radius: 8; -fx-border-color: transparent;" visible="false" />
-                                 </children>
-                              </StackPane>
+                    <HBox alignment="CENTER_LEFT"
+                          spacing="8"
+                          minHeight="44"
+                          prefHeight="44"
+                          style="-fx-background-color: #FFFEFA;
+                                 -fx-background-radius: 8;
+                                 -fx-border-color: #DFD4C4;
+                                 -fx-border-radius: 8;">
 
-                              <ImageView fx:id="eyeIcon" fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@images/eye_off.png" />
-                                 </image>
-                              </ImageView>
+                        <padding>
+                            <Insets top="0" bottom="0"
+                                    left="0" right="12"/>
+                        </padding>
 
-                           </children>
-                        </HBox>
+                        <TextField fx:id="usernameField"
+                                   promptText="Username"
+                                   prefHeight="44"
+                                   HBox.hgrow="ALWAYS"
+                                   style="-fx-background-color: transparent;
+                                          -fx-border-color: transparent;
+                                          -fx-text-fill: #233F40;
+                                          -fx-prompt-text-fill: #829091;
+                                          -fx-highlight-fill: #075563;
+                                          -fx-highlight-text-fill: white;
+                                          -fx-font-size: 14px;"/>
 
-                        <CheckBox fx:id="rememberUsername" mnemonicParsing="false" text="Remember Username" />
+                        <ImageView fitHeight="18"
+                                   fitWidth="18"
+                                   preserveRatio="true">
 
-                        <Button fx:id="signInButton" maxWidth="310.0" mnemonicParsing="false" prefHeight="44.0" prefWidth="310.0" style="-fx-background-color: #075563; -fx-text-fill: #FFFFFF; -fx-font-size: 15px; -fx-font-weight: bold; -fx-background-radius: 6;" text="SIGN IN" />
-                        <Label fx:id="errorLabel" alignment="CENTER" maxWidth="1.7976931348623157E308" minHeight="30.0" style="-fx-text-fill: #DC2626; -fx-font-size: 12px;" text="Invalid username or password" wrapText="true" />
+                            <image>
+                                <Image url="@images/username.png"/>
+                            </image>
 
-                     </children>
-                  </VBox>
-               </children>
-            </VBox>
-         </center>
+                        </ImageView>
 
-      </BorderPane>
-   </children>
+                    </HBox>
+
+                    <!-- Password -->
+
+                    <HBox alignment="CENTER_LEFT"
+                          spacing="8"
+                          minHeight="44"
+                          prefHeight="44"
+                          style="-fx-background-color: #FFFEFA;
+                                 -fx-background-radius: 8;
+                                 -fx-border-color: #DFD4C4;
+                                 -fx-border-radius: 8;">
+
+                        <padding>
+                            <Insets top="0" bottom="0"
+                                    left="0" right="12"/>
+                        </padding>
+
+                        <StackPane HBox.hgrow="ALWAYS">
+
+                            <PasswordField fx:id="passwordField"
+                                           promptText="Password"
+                                           prefHeight="44"
+                                           style="-fx-background-color: transparent;
+                                                  -fx-border-color: transparent;
+                                                  -fx-text-fill: #233F40;
+                                                  -fx-prompt-text-fill: #829091;
+                                                  -fx-highlight-fill: #075563;
+                                                  -fx-highlight-text-fill: white;
+                                                  -fx-font-size: 14px;"/>
+
+                            <TextField fx:id="visiblePasswordField"
+                                       promptText="Password"
+                                       prefHeight="44"
+                                       visible="false"
+                                       managed="false"
+                                       style="-fx-background-color: transparent;
+                                              -fx-border-color: transparent;
+                                              -fx-text-fill: #233F40;
+                                              -fx-prompt-text-fill: #829091;
+                                              -fx-highlight-fill: #075563;
+                                              -fx-highlight-text-fill: white;
+                                              -fx-font-size: 14px;"/>
+
+                        </StackPane>
+
+                        <ImageView fx:id="eyeIcon"
+                                   fitHeight="20"
+                                   fitWidth="20"
+                                   preserveRatio="true"
+                                   pickOnBounds="true">
+
+                            <image>
+                                <Image url="@images/eye_off.png"/>
+                            </image>
+
+                            <cursor>
+                                <Cursor fx:constant="HAND"/>
+                            </cursor>
+
+                        </ImageView>
+
+                    </HBox>
+
+                    <!-- Remember Username -->
+
+                    <CheckBox fx:id="rememberUsername"
+                              mnemonicParsing="false"
+                              text="Remember Username"
+                              style="-fx-text-fill: #526669;
+                                     -fx-font-size: 12px;"/>
+
+                    <!-- Sign In Button -->
+
+                    <Button fx:id="signInButton"
+                            text="SIGN IN"
+                            mnemonicParsing="false"
+                            maxWidth="Infinity"
+                            minHeight="44"
+                            prefHeight="44"
+                            style="-fx-background-color: #075563;
+                                   -fx-text-fill: #FFFFFF;
+                                   -fx-font-size: 15px;
+                                   -fx-font-weight: bold;
+                                   -fx-background-radius: 6;
+                                   -fx-cursor: hand;"/>
+
+                    <!-- Error Message -->
+
+                    <Label fx:id="errorLabel"
+                           alignment="CENTER"
+                           textAlignment="CENTER"
+                           maxWidth="Infinity"
+                           minHeight="30"
+                           wrapText="true"
+                           style="-fx-text-fill: #DC2626;
+                                  -fx-font-size: 12px;"/>
+
+                </VBox>
+
+            </StackPane>
+
+        </GridPane>
+
+    </children>
+
 </StackPane>

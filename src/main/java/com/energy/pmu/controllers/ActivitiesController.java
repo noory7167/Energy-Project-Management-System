@@ -175,26 +175,26 @@ private Project workspaceProject;
         }
     }
 
-    private String activityColor(String type) {
+   private String activityColor(String type) {
 
-        switch (safe(type)) {
+    switch (safe(type)) {
 
-            case "Site Visit":
-                return "#2563EB";
+        case "Site Visit":
+            return "#3977B8";
 
-            case "Assessment":
-                return "#D97706";
+        case "Assessment":
+            return "#B58A42";
 
-            case "Progress":
-                return "#168B70";
+        case "Progress":
+            return "#398F7E";
 
-            case "Handover":
-                return "#7C3AED";
+        case "Handover":
+            return "#9271B5";
 
-            default:
-                return "#64748B";
-        }
+        default:
+            return "#84949A";
     }
+}
 
     // Filters
 
@@ -582,11 +582,33 @@ private void handleReset() {
 
         lblDetailType.setText(safe(type));
 
-        lblDetailType.setStyle(
-                "-fx-background-color: "
-                + activityColor(type) + "18;"
-                + "-fx-text-fill: "
-                + activityColor(type) + ";");
+        lblDetailType.setStyle("");
+
+lblDetailType.getStyleClass().removeAll(
+        "activity-site-visit",
+        "activity-assessment",
+        "activity-progress",
+        "activity-handover"
+);
+
+switch (safe(type)) {
+
+    case "Site Visit":
+        lblDetailType.getStyleClass().add("activity-site-visit");
+        break;
+
+    case "Assessment":
+        lblDetailType.getStyleClass().add("activity-assessment");
+        break;
+
+    case "Progress":
+        lblDetailType.getStyleClass().add("activity-progress");
+        break;
+
+    case "Handover":
+        lblDetailType.getStyleClass().add("activity-handover");
+        break;
+}
 
         lblDetailStatus.setText(
                 safe(activity.getActivityStatus()));
